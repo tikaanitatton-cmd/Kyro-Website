@@ -1,0 +1,202 @@
+<!doctype html><html><head><meta charset="utf-8"><title>3D detailing ad, built around the track (9:16, 14.8 s + 0.3 s stinger)</title>
+<style>
+  :root{--accent:#ff5a1f;--font:'Inter','Helvetica Neue',Arial,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#fff;font-family:var(--font)}
+  canvas#gl{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  .abs{position:absolute}
+  .kick{position:absolute;left:70px;font-weight:800;font-size:40px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);text-shadow:0 3px 18px rgba(0,0,0,.9)}
+  .t{position:absolute;left:70px;right:70px;font-weight:900;letter-spacing:-.035em;line-height:.9;text-transform:uppercase;text-shadow:0 6px 40px rgba(0,0,0,.6)}
+  .mask{overflow:hidden;display:block;padding-bottom:.06em}.mask>span{display:inline-block}
+  .ov{position:absolute;inset:0;display:none}
+  #vig{inset:0;background:radial-gradient(120% 90% at 50% 50%,transparent 52%,rgba(0,0,0,.62) 100%);pointer-events:none}
+  #grain{inset:-100px;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.1 -.2'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");mix-blend-mode:overlay;pointer-events:none}
+  #flash{inset:0;background:#fff;opacity:0;pointer-events:none}
+  #scrimB{left:0;right:0;bottom:0;height:900px;background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,0));pointer-events:none}
+  #scrimT{left:0;right:0;top:0;height:700px;background:linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,0));pointer-events:none}
+  #bar{left:70px;top:70px;width:940px;height:5px;border-radius:3px;background:rgba(255,255,255,.2)}#bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);border-radius:3px}
+  #cta{left:70px;right:70px;top:1480px;height:150px;border-radius:40px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:900;box-shadow:0 20px 60px rgba(255,90,31,.5)}
+  #final{inset:0;background:#05060a;display:none;align-items:center;justify-content:center;flex-direction:column}
+</style></head><body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div id="scrimT" class="abs"></div><div id="scrimB" class="abs"></div>
+
+<div class="ov" id="o1"><div class="t" id="h1" style="top:170px;font-size:208px"><span class="mask"><span>Swirl</span></span><span class="mask"><span style="color:var(--accent)">marks?</span></span></div></div>
+<div class="ov" id="o2"><div class="kick" id="k2" style="top:1510px">Every wash</div><div class="t" id="h2" style="top:1570px;font-size:120px"><span class="mask"><span>leaves more.</span></span></div></div>
+<div class="ov" id="o3"><div class="kick" id="k3" style="top:1230px">Drop the swirls</div><div class="t" id="h3" style="top:1290px;font-size:132px"><span class="mask"><span>Paint</span></span><span class="mask"><span style="color:var(--accent)">corrected.</span></span></div></div>
+<div class="ov" id="o4"><div class="t w1" style="top:1480px;font-size:150px"><span class="mask"><span>Deep <span style="color:var(--accent)">clean.</span></span></span></div></div>
+<div class="ov" id="o5"><div class="t w1" style="top:1480px;font-size:150px"><span class="mask"><span>Restored<span style="color:var(--accent)">.</span></span></span></div></div>
+<div class="ov" id="o6"><div class="t w1" style="top:1480px;font-size:150px"><span class="mask"><span>Polished<span style="color:var(--accent)">.</span></span></span></div></div>
+<div class="ov" id="o7"><div class="t w1" style="top:1480px;font-size:150px"><span class="mask"><span>Corrected<span style="color:var(--accent)">.</span></span></span></div></div>
+<div class="ov" id="o8"><div class="t w1" style="top:1480px;font-size:150px"><span class="mask"><span>Coated<span style="color:var(--accent)">.</span></span></span></div></div>
+<div class="ov" id="o9"><div class="t w1" style="top:1480px;font-size:130px"><span class="mask"><span>Every <span style="color:var(--accent)">detail.</span></span></span></div></div>
+<div class="ov" id="o10"><div class="kick" id="k10" style="top:1230px">Sealed</div><div class="t w1" style="top:1290px;font-size:170px"><span class="mask"><span>Mirror</span></span><span class="mask"><span style="color:var(--accent)">gloss.</span></span></div></div>
+<div class="ov" id="o11"><div class="kick" id="k11" style="top:1090px">Your Brand Name</div><div class="t" id="h11" style="top:1150px;font-size:118px"><span class="mask"><span>Book</span></span><span class="mask"><span style="color:var(--accent)">your detail.</span></span></div>
+  <div class="abs" id="cta">GET A FREE QUOTE</div>
+  <div class="abs" id="ph" style="left:70px;right:70px;top:1670px;text-align:center;font-size:50px;font-weight:700;color:#e8ecf2">0400 000 000 &nbsp;·&nbsp; Your Suburb</div></div>
+<div class="ov" id="final" style="flex"><div style="font-size:64px;font-weight:800;letter-spacing:.3em;color:var(--accent)">YOUR BRAND</div><div id="fin2" style="font-size:150px;font-weight:900;letter-spacing:-.03em;text-transform:uppercase;margin-top:20px;text-align:center;line-height:.9">Book<br>now.</div></div>
+
+<div id="vig" class="abs"></div><div id="grain" class="abs"></div><div id="flash" class="abs"></div>
+<div id="bar" class="abs"><i id="prog"></i></div>
+
+<script src="../../html-video-engine/scripts/engine.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from './vendor/addons/loaders/GLTFLoader.js';
+
+// ---------- timing (all from analysis of the track: BPM 81.05, drop at 2.961 s of the window) ----------
+const B=0.7403, DROP=2.961, FIN=14.806, DUR=15.1;
+const T=Timeline({duration:DUR});
+const ease={lin:x=>x,io:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,out:x=>1-Math.pow(1-x,3),in:x=>x*x*x,expo:x=>x>=1?1:1-Math.pow(2,-10*x)};
+const V=(a)=>new THREE.Vector3(...a);
+
+// ---------- renderer / scene ----------
+const W=1080,H=1920, canvas=document.getElementById('gl');
+const r=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+r.setPixelRatio(1); r.setSize(W,H,false); r.toneMapping=THREE.ACESFilmicToneMapping; r.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x030409); scene.fog=new THREE.Fog(0x030409,9,30);
+const cam=new THREE.PerspectiveCamera(32,W/H,0.05,80);
+
+// studio environment: dark room with emissive strip lights, baked to PMREM; rotated per frame for moving reflections
+function studio(){
+  const e=new THREE.Scene(); e.background=new THREE.Color(0x040508);
+  const mk=(w,h,x,y,z,rx,ry,col,k)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(col).multiplyScalar(k),side:THREE.DoubleSide,toneMapped:false}));m.position.set(x,y,z);m.rotation.set(rx,ry,0);e.add(m);};
+  for(let i=-3;i<=3;i++) mk(0.5,14,i*2.0,9,0,Math.PI/2,0,0xffffff,14);          // overhead long strips
+  mk(0.7,10,-12,3,0,0,Math.PI/2,0xffffff,10); mk(0.7,10,12,3,0,0,Math.PI/2,0xffffff,10);   // tall side strips
+  mk(0.5,10,0,3,-12,0,0,0xffe2c4,9); mk(0.5,10,6,3,12,0,0,0xbfe3ff,7);
+  mk(8,0.5,0,1.2,-12,0,0,0xff5a1f,14);                                                  // warm accent bar behind
+  mk(8,0.4,-4,1.2,12,0,0,0x5fd0ff,10);                                                  // cool accent bar in front
+  mk(30,30,0,-4,0,-Math.PI/2,0,0x0a0c12,0.6);
+  return e;
+}
+const pm=new THREE.PMREMGenerator(r); scene.environment=pm.fromScene(studio(),0.02,0.1,100).texture;
+
+// ---------- textures: swirl marks + water beads as clearcoat normal maps ----------
+function heightToNormal(h,size,strength){
+  const out=document.createElement('canvas'); out.width=out.height=size; const c=out.getContext('2d'), img=c.createImageData(size,size), d=img.data;
+  const g=(x,y)=>h[((y+size)%size)*size+((x+size)%size)];
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+    const dx=(g(x+1,y)-g(x-1,y))*strength, dy=(g(x,y+1)-g(x,y-1))*strength, l=Math.hypot(dx,dy,1);
+    const i=(y*size+x)*4; d[i]=(-dx/l*.5+.5)*255; d[i+1]=(dy/l*.5+.5)*255; d[i+2]=(1/l*.5+.5)*255; d[i+3]=255;
+  } c.putImageData(img,0,0); const t=new THREE.CanvasTexture(out); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=8; t.colorSpace=THREE.NoColorSpace; return t;
+}
+function rnd(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function swirlTex(){
+  const S=1024,R=rnd(5),cv=document.createElement('canvas');cv.width=cv.height=S;const c=cv.getContext('2d');c.fillStyle='#000';c.fillRect(0,0,S,S);
+  c.lineCap='round'; 
+  for(let i=0;i<900;i++){const cx=R()*S,cy=R()*S,rad=24+R()*150,a0=R()*6.28,len=1.2+R()*3.4; c.strokeStyle=`rgba(255,255,255,${.12+R()*.3})`; c.lineWidth=.7+R()*1.5;
+    for(const ox of [-S,0,S])for(const oy of [-S,0,S]){c.beginPath();c.arc(cx+ox,cy+oy,rad,a0,a0+len);c.stroke();}}
+  const d=c.getImageData(0,0,S,S).data,h=new Float32Array(S*S);for(let i=0;i<S*S;i++)h[i]=d[i*4]/255;
+  // blur a touch so scratches have soft shoulders
+  const h2=new Float32Array(S*S);for(let y=0;y<S;y++)for(let x=0;x<S;x++){let s=0;for(let k=-1;k<=1;k++)for(let l=-1;l<=1;l++)s+=h[((y+k+S)%S)*S+((x+l+S)%S)];h2[y*S+x]=s/9;}
+  return heightToNormal(h2,S,5);
+}
+function beadTex(){
+  const S=1024,R=rnd(9),h=new Float32Array(S*S);
+  const drops=[];for(let i=0;i<1500;i++){const rad=3+Math.pow(R(),2.2)*20;drops.push([R()*S,R()*S,rad]);}
+  drops.sort((a,b)=>a[2]-b[2]);
+  for(const [cx,cy,rad] of drops){const x0=Math.floor(cx-rad),x1=Math.ceil(cx+rad),y0=Math.floor(cy-rad),y1=Math.ceil(cy+rad);
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const dx=x-cx,dy=y-cy,q=1-(dx*dx+dy*dy)/(rad*rad);if(q>0){const v=Math.sqrt(q)*rad*.55;const xi=(x+S)%S,yi=(y+S)%S;if(v>h[yi*S+xi])h[yi*S+xi]=v;}}}
+  return heightToNormal(h,S,2.4);
+}
+const swirl=swirlTex(), beads=beadTex();
+
+// ---------- model ----------
+const gltf=await new GLTFLoader().loadAsync('./assets/car.glb');
+const car=gltf.scene; scene.add(car);
+const paints=[], glass=[], parts={};
+car.traverse(o=>{ if(!o.isMesh) return; const m=o.material, n=(m&&m.name)||'';
+  if(/^Paint \d Carmine$/.test(n)&&!paints.includes(m)) paints.push(m);
+  if(n==='Glass') glass.push(m);
+  if(n==='Tireside'){ m.map=null; m.color.set(0x0b0b0d); m.emissiveMap=null; m.emissive.set(0x000000); m.needsUpdate=true; }
+  if(/Wheel|Rim|Tire/i.test(o.name)) (parts.wheels=parts.wheels||[]).push(o);
+  if(/Khronos|Logo/i.test(o.name)) o.visible=false;
+});
+glass.forEach(m=>{ m.envMap=scene.environment; m.envMapIntensity=0.22; m.needsUpdate=true; });
+paints.forEach(m=>{ m.clearcoatNormalMap=swirl; m.clearcoatNormalScale=new THREE.Vector2(1,1); m.needsUpdate=true; });
+// mirrored copy under a dark glossy floor for a showroom reflection
+const mirror=car.clone(true); mirror.scale.y=-1; mirror.position.y=-0.32; scene.add(mirror);
+const floorY=-0.16;
+const floor=new THREE.Mesh(new THREE.CircleGeometry(40,64),new THREE.MeshBasicMaterial({color:0x040509,transparent:true,opacity:.80})); floor.rotation.x=-Math.PI/2; floor.position.y=floorY+0.002; scene.add(floor);
+// contact shadow blob + soft pool of light
+const cvs=document.createElement('canvas');cvs.width=cvs.height=256;const cc=cvs.getContext('2d');const gr=cc.createRadialGradient(128,128,10,128,128,128);gr.addColorStop(0,'rgba(0,0,0,.95)');gr.addColorStop(1,'rgba(0,0,0,0)');cc.fillStyle=gr;cc.fillRect(0,0,256,256);
+const blob=new THREE.Mesh(new THREE.PlaneGeometry(4.6,6.2),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cvs),transparent:true,depthWrite:false}));blob.rotation.x=-Math.PI/2;blob.position.set(0,floorY+0.004,0.25);scene.add(blob);
+// rim lights
+const rimO=new THREE.DirectionalLight(0xff6a2a,0); rimO.position.set(-6,3,-6); scene.add(rimO);
+const rimC=new THREE.DirectionalLight(0x6fd6ff,0); rimC.position.set(7,3,-3); scene.add(rimC);
+const key=new THREE.DirectionalLight(0xffffff,0); key.position.set(4,7,5); scene.add(key);
+
+// ---------- shots: camera path per cut (positions in car space; front = +z) ----------
+const S=[ // t0,t1, posA,posB, tgtA,tgtB, fovA,fovB, ease, envA, envB
+ [0,1.481,   [0.95,1.30,3.0],[0.62,1.18,2.55],   [0.45,0.80,1.9],[0.35,0.80,1.8],     30,24, 'io', 0.2,0.5],
+ [1.481,2.221,[2.4,0.95,3.5],[2.9,1.05,4.0],    [0,0.5,0.6],[0,0.5,0.6],            34,34, 'lin',0.5,0.9],
+ [2.221,DROP,[2.9,1.05,4.0],[1.6,0.7,2.6],      [0,0.5,0.6],[0.3,0.5,1.0],          34,24, 'in', 0.9,1.4],
+ [DROP,4.442,[3.3,0.36,4.4],[2.6,0.42,3.5],     [0,0.55,0.8],[0.1,0.55,0.9],        36,30, 'out',0.0,0.9],
+ [4.442,5.182,[2.7,0.30,2.3],[2.35,0.30,2.0],   [1.1,0.35,1.45],[1.1,0.35,1.45],    26,22, 'out',0.8,1.4],
+ [5.182,5.922,[1.2,0.80,4.0],[0.7,0.75,3.5],    [0.3,0.66,2.2],[0.1,0.66,2.2],      24,20, 'out',1.0,1.8],
+ [5.922,7.403,[0.5,3.3,2.8],[0.3,3.0,0.6],      [0,1.0,0.4],[0,1.0,0.1],            36,36, 'io', 0.0,1.4],
+ [7.403,8.884,[3.6,0.55,3.0],[3.6,0.6,-2.2],    [0.9,0.5,2.0],[0.9,0.5,-1.2],       28,28, 'io', 0.5,2.6],
+ [8.884,9.624,[-3.0,0.9,-4.2],[-2.4,0.8,-3.6],  [0,0.7,-1.0],[0,0.7,-1.0],          34,28, 'out',1.0,2.0],
+ [9.624,10.364,[0.7,1.75,3.3],[0.35,1.5,2.8],   [0.1,0.7,0.8],[0.1,0.7,0.8],        28,24, 'out',0.3,1.0],
+ [10.364,11.845,[0.95,0.92,3.6],[0.55,0.88,3.1],[0.2,0.80,2.2],[0.15,0.80,2.0],    26,22, 'io', 0.2,2.6],
+ [11.845,DUR,[4.4,1.0,5.4],[5.1,1.1,4.8],       [0,-0.12,0.5],[0,-0.12,0.5],        30,30, 'io', 1.6,2.3]];
+function shotAt(t){ for(const s of S) if(t>=s[0]&&t<s[1]) return s; return S[S.length-1]; }
+
+// ---------- per-frame update: everything is a function of t ----------
+const colDull=new THREE.Color(0x1c2230), colGloss=new THREE.Color(0x06101f);
+function update(t){
+  const s=shotAt(t), p=Math.min(1,Math.max(0,(t-s[0])/(s[1]-s[0]))), e=ease[s[8]](p);
+  cam.position.lerpVectors(V(s[2]),V(s[3]),e); const tg=new THREE.Vector3().lerpVectors(V(s[4]),V(s[5]),e); cam.lookAt(tg);
+  let fov=s[6]+(s[7]-s[6])*e; 
+  // beat pulse after the drop, heartbeat before
+  const ph=(t-DROP+100*B)%B; if(t>=DROP) fov*=1-0.035*Math.exp(-ph*7);
+  else if(t>0.2) fov*=1-0.012*Math.exp(-((t)%B)*6);
+  cam.fov=fov; cam.updateProjectionMatrix();
+  // roll wobble (dutch) on some macro shots
+  cam.rotateZ((s[0]===0?0.04:s[0]===4.442?-0.05:s[0]===5.182?0.04:0)*(1-p));
+  // environment rotation = moving strip reflections
+  scene.environmentRotation.y=s[9]+(s[10]-s[9])*e; mirror.visible=true;
+  const post=t>=DROP;
+  scene.environmentIntensity=post?1.25:0.55; scene.backgroundIntensity=1;
+  rimO.intensity=post?3.2:0.0; rimC.intensity=post?2.6:0.5; key.intensity=post?1.2:0.9;
+  // paint state
+  const beadState=false;
+  for(const m of paints){
+    if(!post){ m.roughness=0.62; m.clearcoat=0.55; m.clearcoatRoughness=0.55; m.clearcoatNormalMap=swirl; m.clearcoatNormalScale.set(1.8,1.8); m.color.copy(colDull); }
+    else if(beadState){ m.roughness=0.2; m.clearcoat=1; m.clearcoatRoughness=0.02; m.clearcoatNormalMap=beads; m.clearcoatNormalScale.set(1.0,1.0); m.color.copy(colGloss); }
+    else { m.roughness=0.2; m.clearcoat=1; m.clearcoatRoughness=0.02; m.clearcoatNormalScale.set(0,0); m.color.copy(colGloss); }
+    const rep=(!post)?3.0:(beadState?26.0:1);
+    for(const k of ['clearcoatNormalMap']) if(m[k]){ m[k].repeat.set(rep,rep); }
+  }
+  r.toneMappingExposure=post?1.05:0.9;
+  r.render(scene,cam);
+  // overlays
+  const f=document.getElementById('flash'); let fl=0; for(const c of [DROP,FIN]){const d=t-c; if(d>=0&&d<0.22) fl=Math.max(fl,(1-d/0.22)*(c===DROP?0.95:0.85));}
+  for(const c of [4.442,5.182,5.922,7.403,8.884,9.624,10.364,11.845]){const d=t-c; if(d>=0&&d<0.08) fl=Math.max(fl,(1-d/0.08)*0.28);}
+  f.style.opacity=fl;
+  let k=0; for(const [c,a] of [[DROP,1],[FIN,.9],[0.0,.5],[4.442,.35],[5.922,.3],[7.403,.3],[11.845,.35]]){const d=t-c; if(d>=0&&d<0.26) k=Math.max(k,a*(1-d/0.26));}
+  document.body.style.transform=k>0?`translate(${Math.sin(t*150)*12*k}px,${Math.cos(t*120)*9*k}px)`:'none';
+  document.getElementById('prog').style.width=Math.min(100,t/FIN*100)+'%';
+  const fr=Math.floor(t*24); document.getElementById('grain').style.transform=`translate(${(fr*37%100)}px,${(fr*53%100)}px)`;
+}
+
+// ---------- overlay schedule (cut times from the beat grid) ----------
+const OV=[['o1',0,1.481],['o2',1.481,DROP],['o3',DROP,4.442],['o4',4.442,5.182],['o5',5.182,5.922],['o6',5.922,7.403],['o7',7.403,8.884],['o8',8.884,9.624],['o9',9.624,10.364],['o10',10.364,11.845],['o11',11.845,FIN],['final',FIN,DUR]];
+OV.forEach(([id,a,b])=>{ T.show('#'+id,a,b,id==='final'?'flex':'block'); });
+function rise(sel,t0,gap){ T.to(sel+' .mask>span',{y:0},t0,0.5,{from:{y:300},ease:'expoOut',delayEach:gap||0.09}); }
+T.to('#scrimT',{opacity:1},0,0.01,{from:{opacity:1}});
+rise('#h1',0.02); rise('#h2',1.55); T.to('#k2',{opacity:1,x:0},1.5,0.35,{from:{opacity:0,x:-30}});
+rise('#h3',DROP+0.02); T.to('#k3',{opacity:1,x:0},DROP+0.1,0.3,{from:{opacity:0,x:-30}});
+[['o4',4.442],['o5',5.182],['o6',5.922],['o7',7.403],['o8',8.884],['o9',9.624]].forEach(([id,t0])=>rise('#'+id,t0+0.01));
+rise('#o10',10.364+0.01); T.to('#k10',{opacity:1,x:0},10.4,0.3,{from:{opacity:0,x:-30}});
+rise('#h11',11.845+0.02,0.12); T.to('#k11',{opacity:1,x:0},11.9,0.3,{from:{opacity:0,x:-30}});
+T.to('#cta',{opacity:1,scale:1},12.55,0.45,{from:{opacity:0,scale:.75},ease:'backOut'});
+T.to('#cta',{scale:1.06},13.34,0.2,{from:{scale:1},ease:'easeOut'}); T.to('#cta',{scale:1},13.54,0.2,{from:{scale:1.06},ease:'easeIn'});
+T.to('#cta',{scale:1.06},14.08,0.2,{from:{scale:1},ease:'easeOut'}); T.to('#cta',{scale:1},14.28,0.2,{from:{scale:1.06},ease:'easeIn'});
+T.to('#ph',{opacity:1},13.0,0.4,{from:{opacity:0}});
+T.to('#fin2',{scale:1},FIN,0.25,{from:{scale:1.35},ease:'expoOut'});
+window.__dbg={car,THREE};
+T.on(update);
+T.ready();
+</script></body></html>

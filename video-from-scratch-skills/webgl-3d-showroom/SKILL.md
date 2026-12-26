@@ -1,0 +1,34 @@
+---
+name: webgl-3d-showroom
+description: Render photoreal-looking 3D product/vehicle shots with no photos or stock images, using three.js in headless Chromium (software WebGL) and the html-video-engine renderer. Use when a video needs a hero car/product that must look real, when stock and photos are not available, or for cinematic camera moves, moving studio reflections and before/after paint states. Includes the working car-detailing scene.
+---
+
+# WebGL 3D showroom (verified)
+
+Working project: `example/car-3d/` (index.html + vendored three.js + CC-BY car model). It renders a 15 s 9:16 ad in 3D, beat-locked to a supplied track.
+
+## Why this beats code-drawn art
+A glTF model with PBR materials (clearcoat, metal flakes, transmission glass) lit by an HDR-style studio environment looks like a real render. Hand-drawn SVG cars looked cartoonish and were rejected.
+
+## Pipeline
+1. Serve the project folder: `python3 -m http.server 8777` (ES modules and glTF need http, not file://).
+2. Page loads three.js from `vendor/`, the model from `assets/`, builds the scene, and registers `T.on(update)` with the engine so every frame is a pure function of time `t` (camera, materials, lights, overlays). Call `T.ready()` after `await`ing the model.
+3. Render: `node html-video-engine/scripts/render.js http://localhost:8777/example/car-3d/index.html chunk.mp4 --from A --to B`. Launch flags for software WebGL are built in (`--use-angle=swiftshader`). Measured 1.4-3.6 s per 1080x1920 frame; 450 frames takes about 25 min on one process, so **render 3 chunks in parallel** then `ffmpeg -f concat -safe 0 -i list.txt -c copy video.mp4` and mux the audio.
+4. Preview stills first (`__seek(t)` + screenshot, about 2 s each): check 8-12 timestamps on a contact sheet before the long render.
+
+## Look recipe (what made it work)
+- Environment: a dark room made of emissive plane strips (overhead long strips, tall side strips, one warm and one cool accent bar), baked with `PMREMGenerator.fromScene`, then `scene.environmentRotation.y` animated per shot so reflections sweep across the paint. That sweep is the "gloss" look.
+- Tone mapping ACES, exposure about 1.0; rim lights (warm orange behind-left, cool cyan behind-right); a mirrored clone of the car under a 80% black floor plane for a showroom reflection; a radial contact-shadow blob.
+- Paint before/after: before = high clearcoat roughness (0.55), lower clearcoat, a generated **swirl-scratch clearcoat normal map**, greyer colour, dim environment (0.55). After = clearcoat roughness 0.02, no clearcoat normal, deep colour, environment 1.25. Switch exactly on the music drop with a white flash and shake.
+- Camera: per-shot position/target/fov lerps with easing; cut on beats; fov "beat pulse" (about 3.5% on every beat after the drop); small roll (dutch) on macro shots.
+- Overlays (HTML over the canvas): kinetic type rising from masks, flashes on cuts, grain, vignette, progress bar.
+
+## Pitfalls found
+- Water-bead normal maps on a clearcoat read as black gravel at any scale; do not use them without real refraction. Use gloss sweeps instead.
+- Glass with transmission blows out under bright strips: set `envMap=scene.environment` and `envMapIntensity=0.22` on glass materials.
+- Models can carry third-party text/logos (this one has a Khronos mark on the tyre sidewalls): remove the map or hide the mesh before using in a client ad.
+- Check part positions with Box3 on named meshes before framing macros (front is +z in this model).
+- Clip text to the frame: uppercase 900-weight Inter is about 0.66 em per character.
+
+## Licences
+three.js MIT. Car: Khronos "Car Concept" (CC BY 4.0; source model CC0 by Unity Fan): keep `ATTRIBUTION.md` and give credit when asked. Music is the user's and is never committed.
