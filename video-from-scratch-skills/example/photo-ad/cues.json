@@ -1,0 +1,6 @@
+[{"file":"sfx/hit.wav","t":0.25,"db":-5},{"file":"sfx/whoosh.wav","t":2.25,"db":-8},{"file":"sfx/hit.wav","t":2.4,"db":-7},
+ {"file":"sfx/whoosh.wav","t":4.05,"db":-8},{"file":"sfx/hit.wav","t":4.2,"db":-7},{"file":"sfx/ding.wav","t":4.5,"db":-18},
+ {"file":"sfx/whoosh.wav","t":5.85,"db":-8},{"file":"sfx/hit.wav","t":6.0,"db":-7},
+ {"file":"sfx/whoosh.wav","t":7.65,"db":-8},{"file":"sfx/hit.wav","t":7.8,"db":-7},{"file":"sfx/pop.wav","t":8.4,"db":-18},{"file":"sfx/pop.wav","t":8.7,"db":-20},
+ {"file":"sfx/whoosh.wav","t":9.45,"db":-8},{"file":"sfx/hit.wav","t":9.6,"db":-7},{"file":"sfx/click.wav","t":10.1,"db":-12},{"file":"sfx/click.wav","t":10.22,"db":-12},{"file":"sfx/click.wav","t":10.34,"db":-12},
+ {"file":"sfx/riser.wav","t":9.5,"db":-14},{"file":"sfx/whoosh.wav","t":11.25,"db":-8},{"file":"sfx/hit.wav","t":11.4,"db":-6},{"file":"sfx/hit.wav","t":12.2,"db":-8},{"file":"sfx/ding.wav","t":12.3,"db":-12}]

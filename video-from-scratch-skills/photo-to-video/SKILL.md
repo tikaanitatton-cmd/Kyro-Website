@@ -25,3 +25,12 @@ Use real, same-angle, same-light pairs. Hard cut or a wipe at 50%; hold each sta
 
 ## Rhythm
 2.0-3.2 s per photo at 9:16; cut on the voiceover phrase; vary scale of shot (wide, mid, detail). Last photo plus CTA card holds 2.5 s.
+
+## Getting photos when the client has none: stock (verified method)
+1. Prefer the client's own photos. Otherwise use free-licence stock, via the **official API**, not page scraping: Pexels, Unsplash and Pixabay pages return 403 or an anti-bot challenge to automated clients (do not try to get around that). A free Pexels API key takes about a minute to create; in a Claude Code cloud session save it with `request_credential` for host `api.pexels.com`, then call `curl -H "Authorization: proxy-injected" "https://api.pexels.com/v1/search?query=car%20detailing&orientation=portrait&size=large&per_page=8"`. Download `src.large2x`.
+2. Pull 60-80 candidates across 8-10 varied queries (e.g. car detailing, car polishing, ceramic coating car, car wash foam, water beads car paint, car wheel close up, glossy car paint reflection), build numbered contact sheets with ffmpeg (fixed-size crops so `hstack` works), and choose by eye.
+3. Choose for the story, not the subject: a hook image with visible texture/problem, a process shot, 2-3 glossy results, a detail triptych, one calm dark image for the CTA background. Prefer images without recognisable faces or dominant third-party badges; if a person or brand is visible, say so.
+4. Record photographer, page URL and licence (`credits.json`). Pexels licence: free for commercial use, attribution optional, but no implying endorsement and no reselling unaltered. **Stock photos are not the client's work**: never present them as their jobs or results. Swap in real photos before publishing.
+5. Template: `html-video-engine/templates/photo-ad.html` (15 s, 100 BPM, cuts on beats every 1.8 s, push-up transitions, slow push on every photo, flash + light sweep on each cut, grain and vignette, triptych, CTA). Replace the images and text, keep the structure.
+
+Layout lessons from rendering it: uppercase 900-weight Inter is about 0.66 em per character, so `max font-size = 940 / (0.66 x longest line chars)`; put headlines in the lower third over a dark scrim for photos; kicker labels need 40 px+ with a shadow to read on photos.

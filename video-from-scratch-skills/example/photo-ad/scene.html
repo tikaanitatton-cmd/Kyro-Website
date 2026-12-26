@@ -1,0 +1,107 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Photo-driven detailing ad, 9:16, 15 s, 100 BPM beat-synced cuts</title>
+<style>
+  :root{--accent:#ff5a1f;--ink:#fff;--font:'Inter','Helvetica Neue',Arial,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:var(--ink);font-family:var(--font)}
+  .abs{position:absolute}
+  .scene{position:absolute;inset:0;display:none;overflow:hidden;background:#000}
+  .kb{position:absolute;inset:-6%;}
+  .kb img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.08) saturate(1.12) brightness(.92)}
+  .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 45%,rgba(0,0,0,.78) 100%)}
+  .kick{position:absolute;left:70px;font-weight:800;font-size:42px;letter-spacing:.2em;text-shadow:0 3px 18px rgba(0,0,0,.8);text-transform:uppercase;color:var(--accent)}
+  .t{position:absolute;left:70px;right:70px;font-weight:900;letter-spacing:-.035em;line-height:.9;text-transform:uppercase;text-shadow:0 6px 40px rgba(0,0,0,.45)}
+  .w{display:inline-block;margin-right:.16em}
+  .mask{overflow:hidden;display:block;padding-bottom:.06em}
+  .mask>span{display:inline-block}
+  .bar{position:absolute;left:70px;width:120px;height:10px;background:var(--accent);border-radius:5px}
+  #vig{inset:0;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%);pointer-events:none}
+  #grain{inset:-100px;opacity:.09;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.1 -.2'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");mix-blend-mode:overlay;pointer-events:none}
+  #sweep{top:-100px;width:260px;height:2200px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);opacity:0;mix-blend-mode:screen;pointer-events:none}
+  #flash{inset:0;background:#fff;opacity:0;pointer-events:none}
+  #bar{left:70px;top:70px;width:940px;height:5px;border-radius:3px;background:rgba(255,255,255,.22)}
+  #bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);border-radius:3px}
+  .tri{position:absolute;left:0;width:360px;height:1920px;overflow:hidden}
+  .tri .kb{inset:-8%}
+  .tri span{position:absolute;left:24px;bottom:300px;font-weight:900;font-size:56px;letter-spacing:-.01em;text-transform:uppercase;text-shadow:0 4px 24px rgba(0,0,0,.7)}
+  #cta{left:70px;right:70px;top:1500px;height:150px;border-radius:40px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:900;box-shadow:0 20px 60px rgba(255,90,31,.5)}
+</style></head><body>
+
+<!-- S1 hook 0-2.4 -->
+<section class="scene" id="s1"><div class="kb" id="k1"><img src="img/hook-swirl-foam.jpg"></div><div class="scrim"></div>
+  <div class="kick" id="k1k" style="top:880px">Car owners</div>
+  <div class="t" id="h1" style="top:940px;font-size:230px"><span class="mask"><span class="w">Swirl</span></span><span class="mask"><span class="w" style="color:var(--accent)">marks?</span></span></div>
+</section>
+<!-- S2 2.4-4.2 -->
+<section class="scene" id="s2"><div class="kb" id="k2"><img src="img/polish-silhouette.jpg"></div><div class="scrim"></div>
+  <div class="kick" id="k2k" style="top:1180px">Step one</div>
+  <div class="t" id="h2" style="top:1240px;font-size:128px"><span class="mask"><span>Paint</span></span><span class="mask"><span style="color:var(--accent)">correction.</span></span></div>
+</section>
+<!-- S3 4.2-6.0 -->
+<section class="scene" id="s3"><div class="kb" id="k3"><img src="img/gloss-garage.jpg"></div><div class="scrim"></div>
+  <div class="kick" id="k3k" style="top:1180px">The result</div>
+  <div class="t" id="h3" style="top:1240px;font-size:200px"><span class="mask"><span>Mirror</span></span><span class="mask"><span style="color:var(--accent)">gloss.</span></span></div>
+</section>
+<!-- S4 6.0-7.8 -->
+<section class="scene" id="s4"><div class="kb" id="k4"><img src="img/beads-studio.jpg"></div><div class="scrim"></div>
+  <div class="kick" id="k4k" style="top:1180px">Step two</div>
+  <div class="t" id="h4" style="top:1240px;font-size:150px"><span class="mask"><span>Sealed with</span></span><span class="mask"><span style="color:var(--accent)">ceramic.</span></span></div>
+</section>
+<!-- S5 7.8-9.6 -->
+<section class="scene" id="s5"><div class="kb" id="k5"><img src="img/beads-orange.jpg"></div><div class="scrim"></div>
+  <div class="kick" id="k5k" style="top:1180px">The payoff</div>
+  <div class="t" id="h5" style="top:1240px;font-size:138px"><span class="mask"><span>Water</span></span><span class="mask"><span style="color:var(--accent)">beads off.</span></span></div>
+</section>
+<!-- S6 triptych 9.6-11.4 -->
+<section class="scene" id="s6">
+  <div class="tri" id="p1" style="left:0"><div class="kb" id="k6a"><img src="img/wheel-garage.jpg" style="filter:contrast(1.08) saturate(1.1) brightness(.9)"></div><span>Wheels</span></div>
+  <div class="tri" id="p2" style="left:360px"><div class="kb" id="k6b"><img src="img/foam-headlight.jpg" style="filter:contrast(1.08) saturate(1.1) brightness(.9)"></div><span>Lights</span></div>
+  <div class="tri" id="p3" style="left:720px"><div class="kb" id="k6c"><img src="img/beads-red.jpg" style="filter:contrast(1.08) saturate(1.1) brightness(.9)"></div><span>Paint</span></div>
+  <div class="scrim" style="opacity:.8"></div>
+  <div class="t" id="h6" style="top:300px;font-size:160px"><span class="mask"><span>Every</span></span><span class="mask"><span style="color:var(--accent)">detail.</span></span></div>
+</section>
+<!-- S7 CTA 11.4-15 -->
+<section class="scene" id="s7"><div class="kb" id="k7"><img src="img/red-gloss.jpg" style="filter:contrast(1.05) saturate(1.1) brightness(.55) blur(3px)"></div><div class="scrim" style="background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,.2) 40%,rgba(0,0,0,.8))"></div>
+  <div class="kick" id="k7k" style="top:380px">Your Brand Name</div>
+  <div class="t" id="h7" style="top:440px;font-size:200px"><span class="mask"><span>Book</span></span><span class="mask"><span style="color:var(--accent)">your detail.</span></span></div>
+  <div class="abs" id="cta">GET A FREE QUOTE</div>
+  <div class="abs" id="ph" style="left:70px;right:70px;top:1690px;text-align:center;font-size:50px;font-weight:700;color:#e8ecf2">0400 000 000 &nbsp;·&nbsp; Your Suburb</div>
+</section>
+
+<div id="sweep" class="abs"></div><div id="flash" class="abs"></div><div id="vig" class="abs"></div><div id="grain" class="abs"></div>
+<div id="bar" class="abs"><i id="prog"></i></div>
+
+<script src="../../html-video-engine/scripts/engine.js"></script>
+<script>
+  const DUR=15, BEAT=0.6, T=Timeline({duration:DUR});
+  const cuts=[0,2.4,4.2,6.0,7.8,9.6,11.4,15];
+  const ids=['s1','s2','s3','s4','s5','s6','s7'];
+  // scenes overlap by 0.4 s so the next one pushes up over the previous
+  ids.forEach((id,i)=>{ T.show('#'+id, cuts[i], cuts[i+1]+(i<6?0.45:0)); if(i>0) T.to('#'+id,{y:0},cuts[i],0.42,{from:{y:1920},ease:'expoOut'}); });
+  // slow push on every photo (continuous, linear)
+  const kb=[['k1',1.00,1.14,-20,30],['k2',1.14,1.00,30,0],['k3',1.02,1.16,0,-40],['k4',1.16,1.02,-30,20],['k5',1.0,1.15,20,-30],['k6a',1.1,1.2,0,0],['k6b',1.2,1.1,0,0],['k6c',1.1,1.2,0,0],['k7',1.0,1.1,0,-20]];
+  const kbStart={k1:0,k2:2.4,k3:4.2,k4:6.0,k5:7.8,k6a:9.6,k6b:9.6,k6c:9.6,k7:11.4}, kbEnd={k1:2.9,k2:4.7,k3:6.5,k4:8.3,k5:10.1,k6a:11.9,k6b:11.9,k6c:11.9,k7:15};
+  kb.forEach(([id,s0,s1,x,y])=>T.to('#'+id,{scale:s1,x:y?0:0,y:0},kbStart[id],kbEnd[id]-kbStart[id],{from:{scale:s0,x:0,y:0},ease:'linear'}));
+  // triptych panels slide up staggered
+  T.to('#p1',{y:0},9.6,0.5,{from:{y:1920},ease:'expoOut'}); T.to('#p2',{y:0},9.75,0.5,{from:{y:1920},ease:'expoOut'}); T.to('#p3',{y:0},9.9,0.5,{from:{y:1920},ease:'expoOut'});
+  // headline text: lines rise out of a mask
+  function head(id,k,t0){ T.to('#'+k,{opacity:1,x:0},t0+0.15,0.35,{from:{opacity:0,x:-30}}); T.to(`#${id} .mask>span`,{y:0},t0+0.18,0.55,{from:{y:260},ease:'expoOut',delayEach:0.1}); }
+  head('h1','k1k',0.0); head('h2','k2k',2.4); head('h3','k3k',4.2); head('h4','k4k',6.0); head('h5','k5k',7.8); head('h7','k7k',11.4);
+  T.to('#h6 .mask>span',{y:0},9.85,0.55,{from:{y:260},ease:'expoOut',delayEach:0.1});
+  T.to('.tri span',{opacity:1,y:0},10.1,0.4,{from:{opacity:0,y:30},delayEach:0.12});
+  // CTA
+  T.to('#cta',{opacity:1,scale:1},12.2,0.5,{from:{opacity:0,scale:.75},ease:'backOut'});
+  T.to('#cta',{scale:1.05},13.2,0.3,{from:{scale:1},ease:'easeInOut'}); T.to('#cta',{scale:1},13.5,0.3,{from:{scale:1.05},ease:'easeInOut'});
+  T.to('#cta',{scale:1.05},14.1,0.3,{from:{scale:1},ease:'easeInOut'}); T.to('#cta',{scale:1},14.4,0.3,{from:{scale:1.05},ease:'easeInOut'});
+  T.to('#ph',{opacity:1},12.7,0.5,{from:{opacity:0}});
+  // overlays: grain jitter, cut flash + light sweep, shake on hook slam, progress
+  T.on(t=>{
+    document.getElementById('prog').style.width=(t/DUR*100)+'%';
+    const f=Math.floor(t*24); document.getElementById('grain').style.transform=`translate(${(f*37%100)}px,${(f*53%100)}px)`;
+    let fl=0,sp=-1; for(const c of cuts.slice(1,7)){ const d=t-c; if(d>=0&&d<0.14) fl=Math.max(fl,(1-d/0.14)*0.35); if(d>=-0.02&&d<0.55) sp=(d+0.02)/0.57; }
+    document.getElementById('flash').style.opacity=fl;
+    const s=document.getElementById('sweep'); if(sp>=0){ s.style.opacity=.55*Math.sin(sp*Math.PI); s.style.left=(-300+sp*1700)+'px'; } else s.style.opacity=0;
+    let k=0; for(const c of [0.25,2.4,4.2,6.0,7.8,9.6,11.4,12.2]){ const d=t-c; if(d>=0&&d<0.22) k=Math.max(k,1-d/0.22); }
+    document.body.style.transform=k>0?`translate(${Math.sin(t*140)*10*k}px,${Math.cos(t*110)*8*k}px)`:'none';
+  });
+  T.ready();
+</script></body></html>

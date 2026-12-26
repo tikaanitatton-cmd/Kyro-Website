@@ -27,7 +27,7 @@ for n, c in enumerate(cues):
     i = add(c['file']); ms = int(c['t'] * 1000)
     fl.append(f'[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={c.get("db",-8)}dB,adelay={ms}|{ms}[s{n}]'); labels.append(f'[s{n}]')
 if not labels: sys.exit('nothing to mix')
-fl.append(''.join(labels) + f'amix=inputs={len(labels)}:normalize=0:duration=longest,atrim=0:{dur},loudnorm=I={lufs+1.0}:TP=-1.5:LRA=9,alimiter=limit=0.76:level=disabled[out]')
+fl.append(''.join(labels) + f'amix=inputs={len(labels)}:normalize=0:duration=longest,atrim=0:{dur},loudnorm=I={lufs+0.5}:TP=-1.5:LRA=9,alimiter=limit=0.70:level=disabled[out]')
 cmd = ['ffmpeg', '-y', '-loglevel', 'error'] + inputs + ['-filter_complex', ';'.join(fl), '-map', '[out]', '-ar', '48000', '-ac', '2', out]
 r = subprocess.run(cmd, capture_output=True, text=True)
 if r.returncode: print(r.stderr); sys.exit(1)

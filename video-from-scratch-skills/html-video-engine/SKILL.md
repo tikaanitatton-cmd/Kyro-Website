@@ -11,7 +11,7 @@ Everything visual is a pure function of time `t`. The renderer sets `t` itself, 
 - `scripts/engine.js`: `Timeline({duration})` with `show`, `to`, `stagger`, `counter`, `on`, `ready`.
 - `scripts/captions.js`: word-by-word caption helper (feeds on `words.json`).
 - `scripts/render.js`: renders `scene.html` to MP4.
-- `templates/detailing-ad.html`: 15 s 9:16 ad with a drawn car, swirl-to-gloss light sweep, water beads, slam-in headlines, service chips and CTA (the quality bar: study it). `templates/vertical-ad.html` is only a minimal 3-scene skeleton.
+- `templates/photo-ad.html`: the quality bar (real photos, beat-synced cuts, push transitions). `templates/detailing-ad.html`: 15 s 9:16 ad with a drawn car, swirl-to-gloss light sweep, water beads, slam-in headlines, service chips and CTA (the quality bar: study it). `templates/vertical-ad.html` is only a minimal 3-scene skeleton.
 - `references/recipes.md`: patterns (wipe, shake, parallax, logo reveal, split text, progress bar, glitch).
 
 ## Quick start
