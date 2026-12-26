@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=1080,height=1920">
+<title>Vertical ad template (9:16, 12 s)</title>
+<style>
+  /* Safe zone: keep text between 13% and 75% of height (y 250-1440) and out of the right 14% (x > 930). */
+  :root{--bg:#0b0d12;--ink:#f5f7fa;--accent:#ff5a1f;--muted:#9aa4b2;--font:'Inter','Helvetica Neue',Arial,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font)}
+  .scene{position:absolute;inset:0;display:none}
+  .bg{position:absolute;inset:-120px;background:radial-gradient(60% 40% at 30% 25%,#26324a 0%,transparent 70%),radial-gradient(50% 40% at 80% 80%,#3a1d12 0%,transparent 70%),var(--bg)}
+  .stack{position:absolute;left:90px;right:150px;top:520px}
+  .kicker{font-size:40px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-size:128px;line-height:1.02;font-weight:800;letter-spacing:-.02em;margin-top:28px}
+  h1 .w{display:inline-block;margin-right:.22em}
+  p.sub{font-size:52px;line-height:1.25;color:var(--muted);margin-top:40px}
+  .big{font-size:300px;font-weight:800;color:var(--accent);letter-spacing:-.04em}
+  .label{font-size:54px;color:var(--ink);margin-top:10px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:64px;padding:34px 64px;border-radius:24px;margin-top:60px}
+  .bar{position:absolute;left:90px;top:110px;height:6px;width:900px;background:#ffffff22;border-radius:3px}
+  .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);border-radius:3px}
+  #caps{position:absolute;left:90px;right:150px;top:1230px;text-align:center;font:800 88px Inter,sans-serif;line-height:1.1}
+  .cw{color:#fff;text-shadow:0 4px 18px #000b}.cw.on{color:var(--accent)}
+</style></head><body>
+<div class="bg" id="bg"></div>
+<div class="bar"><i id="prog"></i></div>
+
+<!-- Scene 1: hook 0-3.2 s -->
+<section class="scene" id="s1"><div class="stack">
+  <div class="kicker" id="k1">Melbourne drivers</div>
+  <h1 id="h1"><span class="w">Your</span><span class="w">paint</span><span class="w">is</span><span class="w">aging</span><span class="w">fast.</span></h1>
+</div></section>
+
+<!-- Scene 2: proof / stat 3.2-7.6 s -->
+<section class="scene" id="s2"><div class="stack">
+  <div class="kicker">The problem</div>
+  <div class="big" id="num">0</div>
+  <div class="label" id="lab">Placeholder statistic: replace with a verified client number</div>
+</div></section>
+
+<!-- Scene 3: offer + CTA 7.6-12 s -->
+<section class="scene" id="s3"><div class="stack">
+  <div class="kicker">The fix</div>
+  <h1 id="h3">Protect it before it shows.</h1>
+  <p class="sub" id="sub3">One sentence of client-supplied proof goes here.</p>
+  <div class="btn" id="cta">Book a free quote</div>
+</div></section>
+
+<div id="caps"></div>
+<script src="../html-video-engine/scripts/engine.js"></script>
+<script src="../html-video-engine/scripts/captions.js"></script>
+<script>
+  const T=Timeline({duration:12});
+  T.show('#s1',0,3.2).show('#s2',3.2,7.6).show('#s3',7.6,12);
+  // background drift (pure function of t)
+  T.on(t=>{ const bg=document.getElementById('bg'); bg.style.transform=`translate(${Math.sin(t*.4)*40}px,${Math.cos(t*.3)*40}px) scale(${1.08+Math.sin(t*.2)*.03})`;
+            document.getElementById('prog').style.width=(t/12*100)+'%'; });
+  // scene 1
+  T.to('#k1',{opacity:1,y:0},0.1,0.5,{from:{opacity:0,y:20}});
+  T.stagger('#h1 .w',{opacity:1,y:0},0.25,0.5,0.12,{from:{opacity:0,y:70},ease:'expoOut'});
+  T.to('#s1',{opacity:0},3.0,0.2,{from:{opacity:1}});
+  // scene 2
+  T.to('#s2',{opacity:1},3.2,0.2,{from:{opacity:0}});
+  T.counter('#num',0,64,3.4,1.6,{suffix:'%',ease:'expoOut'});
+  T.to('#lab',{opacity:1,y:0},4.2,0.6,{from:{opacity:0,y:30}});
+  T.to('#s2',{opacity:0},7.4,0.2,{from:{opacity:1}});
+  // scene 3
+  T.to('#s3',{opacity:1},7.6,0.2,{from:{opacity:0}});
+  T.to('#h3',{opacity:1,y:0},7.7,0.6,{from:{opacity:0,y:50},ease:'expoOut'});
+  T.to('#sub3',{opacity:1,y:0},8.4,0.6,{from:{opacity:0,y:30}});
+  T.to('#cta',{opacity:1,scale:1},9.2,0.5,{from:{opacity:0,scale:.8},ease:'backOut'});
+  const words=[{"w": "Your", "s": 0.3, "e": 0.661}, {"w": "paint", "s": 0.661, "e": 1.022}, {"w": "is", "s": 1.022, "e": 1.383}, {"w": "aging", "s": 1.383, "e": 2.106}, {"w": "fast.", "s": 2.106, "e": 2.781}, {"w": "Protect", "s": 7.7, "e": 8.31}, {"w": "it", "s": 8.31, "e": 8.615}, {"w": "before", "s": 8.615, "e": 9.224}, {"w": "it", "s": 9.224, "e": 9.529}, {"w": "shows.", "s": 9.529, "e": 10.099}, {"w": "Book", "s": 10.4, "e": 10.669}, {"w": "a", "s": 10.669, "e": 10.938}, {"w": "free", "s": 10.938, "e": 11.208}, {"w": "quote.", "s": 11.208, "e": 11.711}]; T.on(Captions({words,el:"#caps",maxWords:3,maxChars:18}));
+  T.ready();
+</script></body></html>
