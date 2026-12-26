@@ -4,7 +4,7 @@ What is in this folder:
 
 | File / folder | What it is |
 |---|---|
-| `skills/` | 301 agent skills (SKILL.md plus their text references) from 32 open-source GitHub repositories, MIT or Apache-2.0 licensed. One folder per source repo, one sub-folder per skill, LICENSE kept in each. |
+| `skills/` | 405 agent skills (SKILL.md plus their text references) from 54 open-source GitHub repositories, MIT or Apache-2.0 licensed. One folder per source repo, one sub-folder per skill, LICENSE kept in each. |
 | `QUICK-REFERENCE.md` | Two-page cheat sheet of the rules the sources agree on. Best single file to give another agent. |
 | `MASTER-PLAYBOOK.md` | Full distilled playbook in four parts (long-form, short-form, technical craft, motion graphics) with `[source/skill]` tags and the places where sources disagree. |
 | `SKILL-CATALOG.md` / `catalog.json` | Every skill: what it does, category, tier (core / useful / niche / unrated), tools needed, path, licence. Also lists repos that were NOT bundled and why. |
@@ -12,7 +12,7 @@ What is in this folder:
 | `Video-Editing-Skills-Guide.pdf` | All of the above in one PDF for pasting or uploading into another agent. |
 
 ## How to plug it into another agent
-1. **Agents with a skills folder (Claude Code, Codex, Cursor, Gemini CLI):** copy the skill folders you want from `skills/<repo>/<skill>/` into the agent's skills directory (for Claude Code: `~/.claude/skills/` or `<project>/.claude/skills/`). Start with the `core` tier in the catalog. Do not install all 301 at once: many overlap and each adds to the agent's context.
+1. **Agents with a skills folder (Claude Code, Codex, Cursor, Gemini CLI):** copy the skill folders you want from `skills/<repo>/<skill>/` into the agent's skills directory (for Claude Code: `~/.claude/skills/` or `<project>/.claude/skills/`). Start with the `core` tier in the catalog. Do not install all 405 at once: many overlap and each adds to the agent's context.
 2. **Agents without skills support:** upload `Video-Editing-Skills-Guide.pdf` or paste `QUICK-REFERENCE.md` plus the Part you need from `MASTER-PLAYBOOK.md`.
 3. **Always tell the agent:** read skill files as reference, ask before sending any media off the machine, never upload or publish without approval.
 

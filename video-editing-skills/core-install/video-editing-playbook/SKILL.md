@@ -7,7 +7,7 @@ description: Consensus rules and sourced numbers for editing long-form (YouTube,
 
 Read the quick reference below first. For depth, open the matching reference file (they tag every rule with its source skill and show where sources disagree). Numbers are starting defaults, not laws: check against the creator's own retention data. Never upload or publish without the human saying so, and ask before sending media off the machine.
 
-References: `references/long-form.md`, `references/short-form.md`, `references/technical.md`, `references/motion-graphics.md`, `references/skill-catalog.md` (all 301 skills and what they do), `references/safety-notes.md`.
+References: `references/long-form.md`, `references/short-form.md`, `references/technical.md`, `references/motion-graphics.md`, `references/extra-techniques.md`, `references/skill-catalog.md` (all skills and what they do), `references/safety-notes.md`.
 
 
 ## 1. Universal workflow (every video)

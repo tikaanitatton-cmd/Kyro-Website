@@ -1,0 +1,41 @@
+# PART E. EXTRA TECHNIQUES FROM THE SECOND SKILL SWEEP (motion design, B-roll systems, faceless shorts, film looks)
+
+### Notes
+- [favstash-film-looks/edit-video] Conservative 9:16 working mask at 1080x1920: essential text and UI inside x=108..900, y=269..1248; tall phones crop sides (19.5:9 shows ~x=52..1028, 20:9 ~x=108..972), so keep text-bearing cards inside x=108..972. Centered critical box max 720 px wide.
+- [favstash-film-looks/edit-video] Type floor on a 1080-wide frame: main captions >=72 px heavy with shadow/backing, other must-read text >=48 px; shorten lines rather than shrink (Instagram can serve 720p at first).
+- [favstash-film-looks/edit-video] Find retakes by splitting at pauses and transcribing chunks separately; keep the later complete attempt. Put each SFX on the first frame showing its event (struck sounds on attack), merge nearby cues, keep caption changes silent.
+- [favstash-film-looks/write-script] Opening is ~5 s: emotional hook, super hook (real number/attribution), open loop; text hook ~6 words, ~4% frame height, readable by 0.5 s, held ~3 s; frame 1 must already show the subject. Pace ~4 words/s explainers, 2.5-3 for stories; any line >~4 s needs a visual change; re-hook every 2-3 sentences. Add a ~7-word stakes clause when the hook names no one.
+- [favstash-film-looks/publish-and-analyze] Hook variants sharing one body get held as duplicates; post the best untouched, give others a whole-frame treatment (~8% punch-in anchored high, new grade, own cover, own end-card background). Deliver one encode per platform from a ProRes master (x264 crf16, keyint 60, bt709, faststart); both streams' start_pts must be 0. YouTube Shorts rewards native 4K uploads. Judge formats on medians over 5+ posts.
+- [favstash-film-looks/text-over-footage] Static text from frame 1, held ~6-10 s for short copy; ~42 px glyph height, ~700 px line width, shadow not stroke; reused clips get ~10% punch-in plus new grade.
+- [favstash-film-looks/breakout-card] Layout alternates every 4-10 s on jump cuts; head breaks ~150-180 px above card top at y=1395; captions 1-2 words, 0.3-0.7 s each, 60 px; re-hook beats get a slow 1.2->1.27 push.
+- [favstash-film-looks/clip-stream] Highlight finder puts the peak ~60% into the clip so setup precedes payoff; request ~1.5x needed clips; trim so action starts within the first second.
+- [favstash-film-looks/product-motion-ads] Keep voice pauses under ~0.9 s in the first ~10 s; a hold >~1.5 s with nothing moving reads as a stall; ASR timestamps can drift ~0.4 s, so verify cuts against audio.
+- [iart-motion-design/beat-sync-editing] frames_per_beat=(60/BPM)*fps; cut on 2/4/8-beat phrases, accents on the eighth grid; J-cut audio 4-12 f early, L-cut audio 12-24 f late, whip blend 6-10 f; pacing arc cut every 8-16 beats -> 1-2 at climax -> one long hold; speed ramp to ~25% over ~8 f with impact on the beat.
+- [iart-motion-design/animation-principles] Durations: micro 100-200 ms, UI 200-400, hero 400-800, camera 800-2000; stagger 40-80 ms per item capped ~700 ms; anticipation 60-120 ms; follow-through settles 40-80 ms later.
+- [iart-motion-design/shot-composition] 9:16 title-safe: top ~12-14%, bottom ~18-20%, sides ~6%; 16:9 ~5%; restack vertically rather than crop; parallax layers bg 0.2x / mid 0.6x / fg 1.2x.
+- [iart-motion-design/color-motion] QuickTime applies an extra ~1.96 gamma, so never grade to QuickTime; tag Rec.709 on export; verify with a 50% grey patch (128 rising to 150+ means mismatch); interpolate gradients in OKLCH.
+- [iart-motion-design/after-effects] H.264/MP4 cannot hold alpha (black fill); delivery H.264 ~10-16 Mbps 1080p, ~35-45 Mbps 4K; masters in ProRes 422 HQ/4444.
+- [favstash-film-looks/capture-style] A style can be measured: cuts/min, 10th-90th percentile shot length, cuts in first 3 s, share of cuts landing on new lines, SFX hit level vs voice.
+- [papercut-explainer/papercut-script] 75-95 words for 22-30 s with a new set/banner every 1.5-3 s, a 10-beat spine, stacks of exactly three, one honest limitation, CTA repeating the hook's key word.
+- [papercut-explainer/papercut-hook] Frame-0 title 2-5 words (ideally a number), shares no words with the spoken line, held ~2.4 s; hook scene ends on an accelerating ~10-frame push into an impact.
+- [erduo-broll-loop/broll-director] Semantic shot length ~5-12 s; shots >15 s need a written rationale.
+
+- Hook beat grammar ~38-42 s: hook 0-3.4 s with frame 0 fully composed (payoff visible, no fade from black), setup, optional quiz pause ~2.5 s, 2-4 reveals each synced to a VO word, twist, then loop where last frame equals first. [hassancs91-faceless-shorts/make-short]
+- End shorts on the payoff, not "comment below" CTAs; trim the tail so no dead air follows the payoff. [hassancs91-faceless-shorts/make-short]
+- VO pacing: plan ~2.7 words/s for short VO windows (3.3 wps needed a 1.3x squeeze); ~2.3 wps (140 wpm) for explainers, 2.0 for technical lines; scene length = words/2.3 + ~0.4 s; silent visual beat needs at least 1.0 s. [make-short; iart-motion-skills/explainer-video]
+- Caption spec: max 2 lines, 42 chars per line, on screen at least 1.0 s, gone before the next line starts. [iart-motion-skills/explainer-video]
+- 9:16 safe zones: keep top 285 px and bottom 400 px clear, margins 80 px left/120 px right; body text at least 48 px (heditor: nothing important above y=270, bottom ~350 px and right ~120 px free). Phone text floor 28 px at 1080p. [maartenlouis-remotion-ads/remotion-ads; pycodebr-heditor/heditor; digitalsamba-agent-video-toolkit/video-design]
+- No pause longer than 0.45 s after pause removal; check junctions on the clean voice, not the music mix. [pycodebr-heditor/heditor]
+- Music about 21 dB under voice (median) and at least 12 dB under at p95 for organic reels; paid ads use a more present mix. [pycodebr-heditor/heditor]
+- Paid-ad hook: frame 0 concrete and readable, title up to 6 words, first spoken word is the object/pain/question, voice at least 90% and 38+ words in the first 15 s. [pycodebr-heditor/heditor]
+- Cut padding: keep 30-200 ms around cut edges with ~30 ms audio fades; never cut inside a word. [jaycheng-video-editing/chatgpt-short-video-editor]
+- Pick a self-contained 30-70 s argument (hook, thesis, explanation, conclusion) when clipping from long talk. [pycodebr-heditor/heditor]
+- Neighbouring colour fields should differ in lightness not just hue; hard cut between fields; one data accent; five type sizes (display 200-260, figure 112-132, title 64-72, label 32-36, note 28 at 1080p); tracking -0.03 to -0.05em; titles two lines max, about 32 chars/line. [digitalsamba-agent-video-toolkit/video-design]
+- Delivery loudness -14 LUFS and -1.5 dBTP; YouTube turns quiet audio down, never up. [video_toolkit; zenstory-video-recap/video-recap]
+- SFX library clips normalised to about -20 LUFS with -1.5 dBFS ceiling; transient-only clips need 3-5 dB more gain; ducking hides quiet cues, so audition voice-only vs. mixed. [hassancs91-faceless-shorts/suggest-sfx]
+- B-roll overlay rhythm checks: warn when a cover graphic is shorter than 3 s or longer than 8 s, covers sit back-to-back, speaker-only stretch is long, or edit does not open/close on speaker; keep text 3% from edges; graphics lead audio by ~6 frames. [iart-motion-skills/talking-head-b-roll]
+- Chart pacing: hold first frame 1-1.5 s, 0.3-0.6 s per data row, add 0.5-1 s dwell on key moment, hold final state 2-3 s. [iart-motion-skills/chart-animation]
+- Text reveal timing: per-fragment 400-600 ms; stagger lines 60-100 ms, words 40-70 ms, chars 20-40 ms; cap total reveal near 800 ms. [iart-kinetic-typography/kinetic-typography]
+- Lower third: name about 50-80 px tall at 1080p, role about half; deliver as WebM alpha or ProRes 4444. [iart-motion-skills/lower-thirds]
+- Reference-analysis metrics worth measuring: cuts in first 3 s, first shot size, speech density (chars/s), median gap, gaps over 1 s, source compression ratio. [zenstory-video-recap/video-reference]
+- Most supporting on-screen text should cut on rather than animate; vary durations by travel distance. [hughminhphan-motion-kit/motion-designer]

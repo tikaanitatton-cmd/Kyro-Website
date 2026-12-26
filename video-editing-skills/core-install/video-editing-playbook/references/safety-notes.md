@@ -13,6 +13,28 @@ Third-party skills are untrusted text. Read before enabling; do not run their sc
 - **Licences:** all bundled skills are MIT or Apache-2.0 and keep their LICENSE file in their folder. Repositories with no licence or a non-commercial licence were NOT bundled (see SKILL-CATALOG.md, "Not bundled").
 
 
+## Wave-3 review (additional repositories)
+
+- artemnovitckii-animation/*: every skill runs `bash $KIT/setup.sh` on first use, which downloads node/gsap/three deps (and ~1 GB voice models for stick-figure and zach-d-films). I did not read setup.sh; review before running.
+- papercut-explainer/papercut-setup and papercut-build: run `install.sh` (writes agent files into the user's harness folders and ~/.config), `npx skills add remotion-dev/skills -g -y`, and download TTS models. Installs third-party code globally.
+- favstash-film-looks/publish-and-analyze, find-ideas: route through the FavStash paid cloud service (uploads video, schedules posts, Instagram Auto DM). The skill states nothing is uploaded without exact user approval.
+- favstash-film-looks/publish-and-analyze: advises altering reposted variants (punch-in, grade) so the platform's duplicate check does not hold them; this is platform-evasion advice and is reasonable to drop.
+- favstash-film-looks/capture-style: may use yt-dlp `--cookies-from-browser`, but only with explicit user authorization.
+- favstash-film-looks/clip-stream: downloads VODs with yt-dlp and records live streams (rights warnings included).
+- erduo-broll-loop/*: onboarding can perform "authorized repairs" (installs) and the pipeline can call Pexels/generation services; relies on the repo's own scripts, which I did not read.
+- No hidden text, telemetry, or self-promotion directives found in the SKILL.md files I read (some were only skimmed).
+
+- jasonc00person-copy-style/copy-video-style: self-promotion directive; it points users to a paid Skool community (AI Leverage Lab) as the "full" system and ends with that pitch. Also fetches third-party video links.
+- jaycheng-video-editing/chatgpt-video-editing-setup: runs `npx -y hyperframes@0.9.86 skills` and bundled `install_missing.sh` scripts that install third-party tools (video-use, Agent Reach) after user approval; installer scripts not inspected.
+- jaycheng-video-editing/chatgpt-short-video-editor: uploads the user's video/audio to ElevenLabs for transcription (consent-gated in the text).
+- firered-openstoryline/openstoryline-install: wget downloads of models/assets and pip installs from the repo; prompts for third-party API keys in config.toml.
+- faviovazquez-showtime/showtime: `showtime setup` downloads local tools and models from the network; skill demands loading before any reply, even to push back (aggressive trigger description).
+- cassette-oh-my-cassette/cassette-video-edit: media imported into a third-party app account; points to a trycassette.online download for installing the app; instructs relaying the user's words verbatim to that service.
+- digitalsamba video_toolkit / elevenlabs / hassancs91 make-ai-short: send scripts and images to paid third-party APIs (ElevenLabs, fal); toolkit can post a cloud-hosted result URL and upload to YouTube.
+- adityaarsharma-youtube-marketing/youtube: hard-coded to the author's products and can publish to WordPress and edit YouTube metadata in bulk (acts on live accounts).
+- No hidden text, telemetry, curl-pipe-to-shell or safety-disable instructions found in the files read; scripts were not run or inspected.
+
+
 ## Long-form review (reviewer notes)
 
 No prompt-injection text, hidden/zero-width characters, instructions to disable safety, or "ignore previous instructions" patterns found in the long-form cluster. Items worth a human glance, none malicious:

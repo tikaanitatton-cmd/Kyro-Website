@@ -1,6 +1,6 @@
 # Core install
 
-56 skills: the 55 skills rated core plus `video-editing-playbook` (start there).
+63 skills: the 62 skills rated core plus `video-editing-playbook` (start there).
 
 ## Install (Claude Code)
     mkdir -p ~/.claude/skills && cp -r core-install/* ~/.claude/skills/
@@ -12,7 +12,7 @@
 - vidmoat skills were written for a hosted editor API: the rules transfer, the commands do not. viprasol skills need `video-studio-core` (included).
 - HyperFrames skills ask the agent to send usage reports; tell the agent to skip that.
 - Folders that had a name clash were prefixed with their repo (for example `agricidaniel-shorts`, `js-shorts`).
-- Do not install the other ~245 skills in `../skills/` unless a job needs one: each adds to the agent context.
+- Do not install the other skills in `../skills/` unless a job needs one: each adds to the agent context.
 
 ## Contents
 - audio-cleanup (vidmoat) Audio, music & sound
@@ -27,6 +27,7 @@
 - finishing-pro (viprasol-video-studio) Color & finishing
 - stabilize-clips (js-commit-video-editing) Color & finishing
 - aroll-draft (js-commit-video-editing) Cut craft, pacing & B-roll
+- beat-sync-editing (iart-motion-design) Cut craft, pacing & B-roll
 - cut-mistakes (nateherk-edit-kit) Cut craft, pacing & B-roll
 - cut-silences (nateherk-edit-kit) Cut craft, pacing & B-roll
 - dead-air-cleanup (vidmoat) Cut craft, pacing & B-roll
@@ -39,6 +40,7 @@
 - editing-coach (js-commit-video-editing) Hooks, titles, thumbnails & strategy
 - storytelling-hooks (yaxeen-storytelling) Hooks, titles, thumbnails & strategy
 - viral-hooks (rediumvex-viral-hooks) Hooks, titles, thumbnails & strategy
+- write-script (favstash-film-looks) Hooks, titles, thumbnails & strategy
 - youtube-thumbnails (js-commit-video-editing) Hooks, titles, thumbnails & strategy
 - doc-storyteller (vidmoat) Long-form (YouTube, podcast, talks, tutorials)
 - interview-doc (viprasol-video-studio) Long-form (YouTube, podcast, talks, tutorials)
@@ -59,11 +61,14 @@
 - video-shotcraft (vincentwei-video-shotcraft) Motion graphics & programmatic video
 - ghost-editor (kurbaitaev-ghost-editor) Orchestrators & pipelines
 - make-a-video (nateherk-edit-kit) Orchestrators & pipelines
+- showtime (faviovazquez-showtime) Orchestrators & pipelines
 - video-studio-core (viprasol-video-studio) Orchestrators & pipelines
 - video-editing-playbook ((this pack)) Playbook
 - agricidaniel-shorts (agricidaniel-claude-shorts) Short-form, clips & ads
 - clip-forge (lowdevco-clip-forge) Short-form, clips & ads
 - clip-miner-pro (viprasol-video-studio) Short-form, clips & ads
+- clip-stream (favstash-film-looks) Short-form, clips & ads
+- edit-video (favstash-film-looks) Short-form, clips & ads
 - js-shorts (js-commit-video-editing) Short-form, clips & ads
 - retention-reel (viprasol-video-studio) Short-form, clips & ads
 - short-form-edit (nateherk-edit-kit) Short-form, clips & ads
@@ -71,3 +76,5 @@
 - shortform-strategist (vidmoat) Short-form, clips & ads
 - ugc-ad-matrix (viprasol-video-studio) Short-form, clips & ads
 - ugc-creator (vidmoat) Short-form, clips & ads
+- heditor (pycodebr-heditor) Talking-head reel formats
+- talking-head-b-roll (iart-motion-skills) Talking-head reel formats

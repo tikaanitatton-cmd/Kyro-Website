@@ -1,20 +1,24 @@
 # Skill catalog
 
-301 skills from 32 repositories, bundled in `skills/<source-folder>/<skill>/SKILL.md`. Tier = core (start here), useful, niche, unrated (not individually reviewed; description only).
+405 skills from 54 repositories, bundled in `skills/<source-folder>/<skill>/SKILL.md`. Tier = core (start here), useful, niche, unrated (not individually reviewed; description only).
 
 
-## Orchestrators & pipelines (27)
+## Orchestrators & pipelines (47)
 
 - **ghost-editor** [core] (kurbaitaev/ghost-editor, MIT): Very deep raw-phone-take → styled reel system: take selection, pause trimming, word-timed captions, 21 named style recipes, B-roll rules, many hard-won QA rules. _Needs: ffmpeg, HyperFrames (Node), whisper (mlx or CPU), mediapipe/opencv, Gemini API key (B-roll checks, frames sent to Google), optional ElevenLabs key, Zernio for posting; Opus-class model; macOS-leaning_  
   Path: `skills/kurbaitaev-ghost-editor/ghost-editor`
 - **make-a-video** [core] (nateherkai/herk-edit-kit, MIT): Gated beginner workflow (interview → BRIEF.md → STORYBOARD.md → build → lint/preview → frame verification → final) with composition scaffold and checklists. _Needs: hyperframes toolchain; MOTION_PHILOSOPHY.md (external, optional)_  
   Path: `skills/nateherk-edit-kit/make-a-video`
+- **showtime** [core] (FavioVazquez/showtime, MIT): Full video director skill: staged pipeline (understand, plan, first look, build, QA with LUFS/true-peak, deliver) covering footage cleanup (ums/silences), captions, vertical reframes, voice-over, music, and generated promos, with many topic guides. _Needs: Python 3.8+ or uv, Node 20+, ffmpeg; one-time `showtime setup` downloads local tools/models_  
+  Path: `skills/faviovazquez-showtime/showtime`
 - **video-studio-core** [core] (Viprasol-Tech/claude-video-editing-skills, MIT): The engine + editor-brain: auto-cut, reframe, grade, overlays, mix, deliver, QC; plan.json schema, motion/colour/audio references. _Needs: Python, ffmpeg, faster-whisper, playwright+chromium, mediapipe/opencv; model downloads_  
   Path: `skills/viprasol-video-studio/video-studio-core`
 - **boring-tools** [useful] (brookejlacey/boring-tools, MIT): "Edit as text" toolkit (cuts.tsv, rebuild.sh) with strict measure-don't-guess rules and a great list of paid-for ffmpeg/vision failure modes; short on short-form-specific craft numbers. _Needs: ffmpeg, whisper, python (opencv, torch models via download-models.py), Pillow_  
   Path: `skills/brookejlacey-boring-tools/boring-tools`
 - **edit-video** [useful] (nateherkai/herk-edit-kit, MIT): Orchestrator that chains transcription, silence, mistakes, beat sheet, HyperFrames render and VERIFY.md; mostly pointers to other skills in the kit _Needs: whole nateherk kit, Node, ElevenLabs/Whisper, HyperFrames_  
   Path: `skills/nateherk-edit-kit/edit-video`
+- **erduo-broll-loop-engineering** [useful] (erduo1998-cell/erduo-broll-loop-engineering, MIT): Parent workflow that turns an SRT plus design brief into editable B-roll via an independent Director, chapter creators and visual review in fresh contexts. _Needs: Node, HyperFrames, ffmpeg/ffprobe, multi-agent host; optional Pexels search or media generation_  
+  Path: `skills/erduo-broll-loop/erduo-broll-loop-engineering`
 - **targeted-tweak** [useful] (vidmoat/skills, Apache-2.0): The scalpel discipline for small edits, repairs and undo. _Needs: none_  
   Path: `skills/vidmoat/targeted-tweak`
 - **versions-review** [useful] (Viprasol-Tech/claude-video-editing-skills, MIT): Post-house version and notes workflow. _Needs: video-studio-core, Pillow_  
@@ -23,16 +27,52 @@
   Path: `skills/viprasol-video-studio/video-director`
 - **video-pipeline** [useful] (mg-studio-india/video-editing-skill, MIT): End-to-end approval-gated edit pipeline with cleaned audio, tight cut and sourced graphics; Hinglish-centric defaults. _Needs: local engine + venv, ffmpeg, whisper.cpp, DeepFilterNet, HyperFrames CLI/catalog_  
   Path: `skills/mg-studio-pipeline/video-pipeline`
+- **video-recap** [useful] (zenstory-ai/video-recap-skills, MIT): Four-layer recap/montage/dialogue-fastcut/commentary editor around a timeline.json contract with local probe/transcribe/render/check tools, 3-second hook rule, -14 LUFS/-1.5 dBTP render and CapCut-draft export. _Needs: Python, ffmpeg, optional cloud ASR/TTS, optional Jianying draft export_  
+  Path: `skills/zenstory-video-recap/video-recap`
 - **video-researcher** [useful] (mg-studio-india/video-editing-skill, MIT): Sourced fact-finding that ties every on-screen number/claim to a URL and a speech segment; scaffold script is local-only. _Needs: web search; video-pipeline workspace_  
   Path: `skills/mg-studio-pipeline/video-researcher`
+- **video_toolkit** [useful] (digitalsamba/agent-video-toolkit, MIT): Unattended brief-to-MP4 explainer pipeline (scene spec, voiceover, images, clips, captions, QC at -14 LUFS, 9:16 cut-downs, highlight reels from transcripts) with cost estimates before spending. _Needs: uv, ffmpeg, Node, ElevenLabs and other generation API keys (paid services), optional cloud-hosted output URL, Blender for idents_  
+  Path: `skills/digitalsamba-agent-video-toolkit/video_toolkit`
+- **ai_transition_editing_skill** [niche] (FireRedTeam/FireRed-OpenStoryline, Apache-2.0): Joins clips with AI-generated transitions (N clips yields N-1 generated transitions) and warns about the cost before running; no subtitles or voice-over. _Needs: OpenStoryline stack, paid generation service_  
+  Path: `skills/firered-openstoryline/ai_transition_editing_skill`
+- **broll-assets** [niche] (erduo1998-cell/erduo-broll-loop-engineering, MIT): Freezes shared media, fonts, licences and derivatives for a B-roll production while keeping per-shot routes (provided/search/generate/mixed) open. _Needs: optional Pexels search / generation (external services)_  
+  Path: `skills/erduo-broll-loop/broll-assets`
+- **broll-hybrid-integrate** [niche] (erduo1998-cell/erduo-broll-loop-engineering, MIT): Legacy read-only checker for pre-v0.9 hybrid B-roll integration records; never used in new productions. _Needs: nothing new (reads old project files)_  
+  Path: `skills/erduo-broll-loop/broll-hybrid-integrate`
+- **broll-hybrid-render** [niche] (erduo1998-cell/erduo-broll-loop-engineering, MIT): Legacy read-only verifier for old hybrid render/delivery records. _Needs: nothing new_  
+  Path: `skills/erduo-broll-loop/broll-hybrid-render`
+- **broll-master-integrate** [niche] (erduo1998-cell/erduo-broll-loop-engineering, MIT): Legacy read-only verifier for old HyperFrames integrator records. _Needs: nothing new_  
+  Path: `skills/erduo-broll-loop/broll-master-integrate`
+- **broll-onboarding** [niche] (erduo1998-cell/erduo-broll-loop-engineering, MIT): Diagnoses and, with explicit authorization, repairs machine/tool readiness for the B-roll pipeline only when cached first-run evidence is missing. _Needs: Node, HyperFrames/Remotion toolchain, preflight scripts_  
+  Path: `skills/erduo-broll-loop/broll-onboarding`
+- **broll-remotion-integrate** [niche] (erduo1998-cell/erduo-broll-loop-engineering, MIT): Legacy read-only checker for pre-v0.9 Remotion integration records. _Needs: nothing new_  
+  Path: `skills/erduo-broll-loop/broll-remotion-integrate`
+- **broll-remotion-render** [niche] (erduo1998-cell/erduo-broll-loop-engineering, MIT): Legacy read-only verifier for old Remotion render/delivery records. _Needs: nothing new_  
+  Path: `skills/erduo-broll-loop/broll-remotion-render`
+- **broll-render** [niche] (erduo1998-cell/erduo-broll-loop-engineering, MIT): Legacy read-only verifier for pre-v0.9 HyperFrames render/delivery records. _Needs: nothing new_  
+  Path: `skills/erduo-broll-loop/broll-render`
+- **broll-runtime-plan** [niche] (erduo1998-cell/erduo-broll-loop-engineering, MIT): Legacy read-only verifier for old runtime-plan handoffs; v1 uses a script instead. _Needs: nothing new_  
+  Path: `skills/erduo-broll-loop/broll-runtime-plan`
 - **claude-edit** [niche] (ctskool/claude-edit, MIT): One creator's local OBS editor orchestrator (cut-listen gate, player notes, sound, exports); process ideas (approval gates, preflight) useful but personal _Needs: ctskool/claude-edit checkout (tools/*.py not included), Python venv, Windows+NVIDIA GPU preferred, HyperFrames 0.9.13, Codex CLI for image/review_  
   Path: `skills/ctskool-claude-edit/claude-edit`
 - **claude-edit-v3** [niche] (ctskool/claude-edit, MIT): Thin Codex-side launcher pointing at the same checkout; redundant with claude-edit _Needs: same checkout, Codex_  
   Path: `skills/ctskool-claude-edit/claude-edit-v3`
+- **create_profile_style_skill** [niche] (FireRedTeam/FireRed-OpenStoryline, Apache-2.0): Meta-skill that interviews the user about their editing habits (pacing, SFX density, captions, LUTs) and writes them into a new reusable style skill file. _Needs: OpenStoryline agent (.storyline/skills directory)_  
+  Path: `skills/firered-openstoryline/create_profile_style_skill`
+- **default_editing_workflow_skill** [niche] (FireRedTeam/FireRed-OpenStoryline, Apache-2.0): Generic vlog workflow for OpenStoryline: load media, split shots, caption clips, filter, group, script, voice-over, BGM, timeline, render. _Needs: OpenStoryline MCP stack, LLM/TTS API keys_  
+  Path: `skills/firered-openstoryline/default_editing_workflow_skill`
 - **general-edit** [niche] (vidmoat/skills, Apache-2.0): Generic plan→build→check procedure with a few gotchas; very thin. _Needs: Vidmoat_  
   Path: `skills/vidmoat/general-edit`
 - **media-sourcing** [niche] (vidmoat/skills, Apache-2.0): Media-library, stock and generation order, plus a paid-generation warning. _Needs: Vidmoat platform, credits_  
   Path: `skills/vidmoat/media-sourcing`
+- **openstoryline-use** [niche] (FireRedTeam/FireRed-OpenStoryline, Apache-2.0): Runbook for starting a local OpenStoryline MCP + FastAPI server, creating sessions, sending edit prompts, and verifying re-edited outputs. _Needs: OpenStoryline install, local servers on 127.0.0.1, model API keys in config.toml_  
+  Path: `skills/firered-openstoryline/openstoryline-use`
+- **papercut-explainer** [niche] (0xS4N4TG/papercut-explainer, MIT): Orchestrator for making a 9:16 cut-paper explainer reel from a link, idea to mp4, routing to the stage skills below. _Needs: Node 20+, Remotion, ffmpeg, Python, Chrome; the papercut library repo_  
+  Path: `skills/papercut-explainer/papercut-explainer`
+- **papercut-qa** [niche] (0xS4N4TG/papercut-explainer, MIT): Renders contact sheets from a papercut reel at set timestamps and checks them against the style checklist before delivery. _Needs: Remotion, Python numpy/Pillow_  
+  Path: `skills/papercut-explainer/papercut-qa`
+- **papercut-setup** [niche] (0xS4N4TG/papercut-explainer, MIT): Runs the papercut install.sh doctor/installer in minimal, standard or full mode (Node, ffmpeg, Remotion skills, TTS venv). _Needs: bash, brew/apt, npx (installs packages and models from the internet)_  
+  Path: `skills/papercut-explainer/papercut-setup`
 - **setup** [niche] (js-commit/video-editing-skills, MIT): First-run onboarding for that toolkit. _Needs: the js-commit repo_  
   Path: `skills/js-commit-video-editing/setup`
 - **video-edit** [niche] (yerinsabraham/video-edit-skill, Apache-2.0): Orchestration wrapper around a script suite (edit.py, takes.py, captions.py…) for turning raw talking-head clips into a reel with three looks; only SKILL.md was provided so the referenced editing-rules and scripts are missing here. _Needs: python scripts not present in download, HyperFrames, ffmpeg, optional Apify token_  
@@ -60,7 +100,7 @@
 - **style-sampling** [unrated] (heygen-com/hyperframes, Apache-2.0): Make a new episode in a proven video style - Collage Explainer, Finance Explainer, Animated Science Explainer, 3D Brand Explainer, 3D True Crime - on the person's topic. Use for "an episode of", "in the style of", "sample this style", 「用这个风格做一集」. One video to copy is reverse-any-video.  
   Path: `skills/heygen-hyperframes/style-sampling`
 
-## Long-form (YouTube, podcast, talks, tutorials) (42)
+## Long-form (YouTube, podcast, talks, tutorials) (44)
 
 - **doc-storyteller** [core] (vidmoat/skills, Apache-2.0): Radio-cut method, no-speech pockets, ethics, cutaway timing _Needs: vidmoat API_  
   Path: `skills/vidmoat/doc-storyteller`
@@ -96,6 +136,8 @@
   Path: `skills/coleygrantham-youtube-editing/edit-longform`
 - **editing-glossary** [useful] (vidmoat/skills, Apache-2.0): Maps editing slang to technique, handy as a vocabulary index (command names are Vidmoat-only). _Needs: none for the vocabulary_  
   Path: `skills/vidmoat/editing-glossary`
+- **explainer-video** [useful] (iart-ai/motion-skills, MIT): Script-first 30-90 s animated explainer pipeline with scene length from word count, caption limits and a one-core-idea structure, plus advice to avoid templated look. _Needs: rendering stack (HTML/canvas or Remotion), TTS optional_  
+  Path: `skills/iart-motion-skills/explainer-video`
 - **first-cut-davinci-dialogue** [useful] (Forward-Future/alexs-davinci-editing-skills, MIT): A tight first dialogue pass from a word-timed transcript. _Needs: DaVinci Resolve, transcript_  
   Path: `skills/forward-future-davinci/first-cut-davinci-dialogue`
 - **long-form-youtube** [useful] (yaxeen/storytelling-skills, MIT): Script/structure skill: hook, open-loop chain, sag-point re-hook, chapter naming, one CTA _Needs: none_  
@@ -120,6 +162,8 @@
   Path: `skills/forward-future-davinci/edit-davinci-video`
 - **edit-screen-recording** [niche] (Forward-Future/alexs-davinci-editing-skills, MIT): Native Inspector framing for screen recordings. _Needs: DaVinci Resolve_  
   Path: `skills/forward-future-davinci/edit-screen-recording`
+- **speech_rough_cut_skill** [niche] (FireRedTeam/FireRed-OpenStoryline, Apache-2.0): Talking-video rough cut: ASR with timestamps, automatic speech_rough_cut node to drop filler, then check that the remaining sentences read complete. _Needs: OpenStoryline stack, ASR service (likely cloud)_  
+  Path: `skills/firered-openstoryline/speech_rough_cut_skill`
 - **brand-film** [unrated] (Viprasol-Tech/claude-video-editing-skills, MIT): Brand film editor for Claude: turns founder and team interviews, product and place B-roll and a licensed track into a 2-3 min mission-driven hero film plus 60 s and 30 s cutdowns and social verticals, with brand-guide lower thirds and colour-matched cameras. Use when the user says 'make our brand film', 'company story video', 'about us video', 'manifesto film', 'founder story', 'corporate film for the website', 'cut   
   Path: `skills/viprasol-video-studio/brand-film`
 - **explainer-producer** [unrated] (vidmoat/skills, Apache-2.0): Explainer Producer specialist, consulted for a narration-led teaching structure: pace sets length, one idea per segment, multimedia learning principles. Use when the user tags @explainer-producer or wants an explainer, article-to-video or training lesson planned; editing a screen recording is screen-tutorial.  
@@ -147,12 +191,16 @@
 - **youtube-editing** [unrated] (Melvynx/video-agent-skills, MIT): Edits a full YouTube video from its two rushes (the screen recording and the camera recording, as separate files) into a simple, clean, efficient 1080p edit on a white background. Silences cut from the sound itself, filler words, retakes, mistakes and dead moments removed, then three views picked by what is said - the screen big with the face in a small rounded square, split screen, the face big - rounded cards with   
   Path: `skills/melvynx-video-agent/youtube-editing`
 
-## Short-form, clips & ads (27)
+## Short-form, clips & ads (35)
 
 - **clip-forge** [core] (lowdevco/Clip-Forge, MIT): Mode-based clipper (podcast, gameplay, sports, tutorial, general, edit-only) with 100-point scoring, real editing treatments (beats, punch, slowmo, captions) and a strict frame QC loop. _Needs: ffmpeg (libass), faster-whisper or sherpa-onnx, yt-dlp for links, Python, face tracking libs; also a Windows .bat helper to download on user's PC_  
   Path: `skills/lowdevco-clip-forge/clip-forge`
 - **clip-miner-pro** [core] (Viprasol-Tech/claude-video-editing-skills, MIT): Strong rules for what makes a stand-alone clip, timing table, CTA back to full episode, two-speaker stack and QC checks. _Needs: video-studio-core, ffmpeg, whisper_  
   Path: `skills/viprasol-video-studio/clip-miner-pro`
+- **clip-stream** [core] (alisadiq-ai/favstash-ai-video-editing-skills, Apache-2.0): Finds highlight moments in a long stream/VOD from loudness, speech, chat and scene cuts, then cuts them to 1080x1920 clips (center, fill or facecam-split layouts), also live. _Needs: ffmpeg, Node, local transcriber (hyperframes transcribe); yt-dlp/streamlink for downloads; no upload_  
+  Path: `skills/favstash-film-looks/clip-stream`
+- **edit-video** [core] (alisadiq-ai/favstash-ai-video-editing-skills, Apache-2.0): Base guide for short-form edits: retake detection, phone safe-area mask, caption/type floors, event-matched SFX, encoded-export review, and style-skill selection. _Needs: ffmpeg, optional HyperFrames, local helper scripts; Whisper-type transcription_  
+  Path: `skills/favstash-film-looks/edit-video`
 - **retention-reel** [core] (Viprasol-Tech/claude-video-editing-skills, MIT): Clear percent-based structure and rules for talking-head reels (hook by 1.5 s, ASL 1.5-3 s, caption cps, zoom rules) plus review/QC steps. _Needs: video-studio-core engine (in same pack), Python, ffmpeg, whisper_  
   Path: `skills/viprasol-video-studio/retention-reel`
 - **short-form-edit** [core] (nateherkai/herk-edit-kit, MIT): Process-heavy creative-direction skill: open loops, three rough openings, separate first-3-s edit, event-mapped SFX, and a long verification gate list. _Needs: HyperFrames, GSAP, ffmpeg, Whisper or ElevenLabs Scribe; optional Kie.ai (paid generation); many companion skills and reference files not all present_  
@@ -181,14 +229,26 @@
   Path: `skills/aminulzisan-kinetic-reel/kinetic-reel-editor`
 - **long-to-shorts** [useful] (vidmoat/skills, Apache-2.0): Concise 6-step find/trim/reframe/caption/hook/audio recipe. _Needs: Vidmoat Director API_  
   Path: `skills/vidmoat/long-to-shorts`
+- **make-short** [useful] (hassancs91/claude-faceless-shorts-creator, MIT): Builds a fully code-drawn 1080x1920 ~40 s short from a topic: hook-first beat grammar, ~2.7 words/s VO windows, loop ending, word-synced ElevenLabs captions and SFX pass. _Needs: Remotion/Node, Python, ffmpeg, ElevenLabs key (paid service), the author's repo layout_  
+  Path: `skills/hassancs91-faceless-shorts/make-short`
 - **platform-pack** [useful] (Viprasol-Tech/claude-video-editing-skills, MIT): Per-platform export presets, loudness and safe-zone percentage table, multi-platform delivery + QC. _Needs: video-studio-core_  
   Path: `skills/viprasol-video-studio/platform-pack`
+- **product-motion-ads** [useful] (alisadiq-ai/favstash-ai-video-editing-skills, Apache-2.0): Builds a vertical motion-graphics ad from a product's own app, screenshots or photos with optional voiceover and frame-accurate SFX, no camera footage. _Needs: HyperFrames/ffmpeg, product assets; optional TTS (ElevenLabs = paid service)_  
+  Path: `skills/favstash-film-looks/product-motion-ads`
+- **remotion-ads** [useful] (Maartenlouis/remotion-ads, MIT): Remotion recipe for Reels ads (9:16, 4 scenes Hook-Problem-Solution-CTA), 16:9 explainers and carousels with ElevenLabs word-level captions, safe zones and copy frameworks. _Needs: Remotion, ElevenLabs key (paid service); Meta campaign management is optional_  
+  Path: `skills/maartenlouis-remotion-ads/remotion-ads`
 - **saas-launch-demo** [useful] (Viprasol-Tech/claude-video-editing-skills, MIT): Product demo structure (outcome first, three features, cut waits, hide PII). _Needs: video-studio-core, screen recording_  
   Path: `skills/viprasol-video-studio/saas-launch-demo`
+- **make-ai-short** [niche] (hassancs91/claude-faceless-shorts-creator, MIT): Generative short with a locked recurring character animated by a video model, voiced and captioned, with cost stated first and a seamless first-frame/last-frame loop. _Needs: fal (FAL_KEY) and ElevenLabs keys (paid services), Remotion, author's repo_  
+  Path: `skills/hassancs91-faceless-shorts/make-ai-short`
+- **make-vox** [niche] (hassancs91/claude-faceless-shorts-creator, MIT): Builds Vox-style paper-collage documentary shorts by splitting scenes into image layers (cutouts, maps, chips) and animating them with a virtual camera. _Needs: Remotion, Python pillow/rembg/playwright, image-generation API, author's repo_  
+  Path: `skills/hassancs91-faceless-shorts/make-vox`
 - **micro-drama** [niche] (Viprasol-Tech/claude-video-editing-skills, MIT): Vertical drama episode structure and cliffhanger rules. _Needs: video-studio-core_  
   Path: `skills/viprasol-video-studio/micro-drama`
 - **short-form-video** [niche] (nateherkai/herk-edit-kit, MIT): Legacy scaffold for one author's "May Shorts" compositions (face-mode choreography, karaoke captions); the skill itself says use short-form-edit for new work. _Needs: HyperFrames, GSAP, ffmpeg, ElevenLabs Scribe or alt_  
   Path: `skills/nateherk-edit-kit/short-form-video`
+- **stick-figure** [niche] (artemnovitckii/claude-animation-skills, MIT): Builds a 30-45 s 9:16 stick-figure explainer reel in code from a topic, with voiceover, 1-2 word captions, whip transitions and cartoon SFX. _Needs: Node, ffmpeg, Python venv + ~1 GB local voice models (Kokoro); optional ElevenLabs API key (paid service)_  
+  Path: `skills/artemnovitckii-animation/stick-figure`
 - **trailer-teaser** [niche] (Viprasol-Tech/claude-video-editing-skills, MIT): Three-act trailer/teaser cutting to music with card timing rules. _Needs: video-studio-core, licensed music_  
   Path: `skills/viprasol-video-studio/trailer-teaser`
 - **clips** [unrated] (Melvynx/video-agent-skills, MIT): Turns one long video (YouTube link, podcast, webinar, livestream, or a local file) into finished vertical shorts. Use when the user says long to short, repurpose, long video to shorts, clips from my video, podcast clips, cut my YouTube video into shorts, or gives a long video link. Finds clips that stand alone (one idea, 20 to 60 seconds), scores them, cuts them and edits each one with short-editing (split-screen pap  
@@ -204,8 +264,24 @@
 - **trailer-editor** [unrated] (vidmoat/skills, Apache-2.0): Trailer Editor specialist, consulted for a trailer structure: three acts, cut lengths that halve into a hard stop, silence before the title, a button after it. Use when the user tags @trailer-editor or asks for a trailer or teaser cut from footage.  
   Path: `skills/vidmoat/trailer-editor`
 
-## Talking-head reel formats (12)
+## Talking-head reel formats (20)
 
+- **heditor** [core] (pycodebr/heditor, MIT): Turns talking-head, class, live or podcast footage into 1080x1920 reels or 16:9/1:1/4:5 long-form with pause removal, chapters, captions, lower thirds, SFX, music mix and many named styles, plus safe-zone and QA rules. _Needs: heditor CLI, ffmpeg, Node/Remotion, transcription; some styles use generation APIs; free Mixkit stock search_  
+  Path: `skills/pycodebr-heditor/heditor`
+- **talking-head-b-roll** [core] (iart-ai/motion-skills, MIT): Transcribes a talking-head recording, decides line by line when to show the speaker, overlay a graphic or cover with a full-frame graphic, and renders a layer over the untouched original with automated checks (face box, cover length, edge margins). _Needs: Node, ffmpeg, local transcription (whisper-style), headless browser_  
+  Path: `skills/iart-motion-skills/talking-head-b-roll`
+- **adaptive-glass** [useful] (alisadiq-ai/favstash-ai-video-editing-skills, Apache-2.0): Style for talking-head product/tool reels: speaker plus moving proof in footage-matched glass panels, with half/third/full-proof layouts at 1080x1920, centered captions and event-matched sound. _Needs: ffmpeg/HyperFrames, edit-video base_  
+  Path: `skills/favstash-film-looks/adaptive-glass`
+- **breakout-card** [useful] (alisadiq-ai/favstash-ai-video-editing-skills, Apache-2.0): Style with the speaker in a bottom rounded card, head breaking out above it, dark pills and 1-2 word captions, alternating with full-camera beats. _Needs: Python, ffmpeg, bundled Montserrat font_  
+  Path: `skills/favstash-film-looks/breakout-card`
+- **chatgpt-short-video-editor** [useful] (Jaycheng1103/chatgpt-video-editing-skills, MIT): Guided flow that transcribes a video with ElevenLabs Scribe, lets the user pick transcript parts to delete, studies a reference short, then cuts a vertical 1080x1920 subtitled short with 720p preview and verification. _Needs: video-use, ffmpeg, HyperFrames, ElevenLabs key (paid service, cloud upload with consent), Agent Reach_  
+  Path: `skills/jaycheng-video-editing/chatgpt-short-video-editor`
+- **motion-effects** [useful] (alisadiq-ai/favstash-ai-video-editing-skills, Apache-2.0): Library of 33 named motion effects for talking-head reels (kinetic hook, gravity drop, orbit, paper cut, rewind) with one design system and words placed behind the speaker. _Needs: Python/Node, HyperFrames (incl. remove-background), ffmpeg, edit-video base_  
+  Path: `skills/favstash-film-looks/motion-effects`
+- **paper-grid** [useful] (alisadiq-ai/favstash-ai-video-editing-skills, Apache-2.0): Style with a white grid pane above the speaker showing one animated UI artifact per spoken line, for tool/repo/feature explainers. _Needs: Python, Playwright + Chrome, ffmpeg, edit-video_  
+  Path: `skills/favstash-film-looks/paper-grid`
+- **text-over-footage** [useful] (alisadiq-ai/favstash-ai-video-editing-skills, Apache-2.0): Style for one readable line of text over matching B-roll (jokes, POV, setup/payoff) with specific type, position and hold-time defaults. _Needs: ffmpeg or HyperFrames, edit-video_  
+  Path: `skills/favstash-film-looks/text-over-footage`
 - **split-screen** [niche] (vidmoat/skills, Apache-2.0): Layout and audio hierarchy for split screen and PiP. _Needs: Vidmoat applyLayout_  
   Path: `skills/vidmoat/split-screen`
 - **behind-the-person** [unrated] (artemnovitckii/claude-editing-skills, MIT): Edits a talking-head clip so the graphics sit BEHIND the speaker. The speaker is cut out and stays in front of a panel (a grid of posts, a bar chart or a screenshot), big words land on the chest as they are said, and a profile card counts a number up. Use when the user runs /behind-the-person or asks for "visuals behind me", "graphs behind the person" or a professional depth effect on a 9:16 clip.  
@@ -231,10 +307,12 @@
 - **visual-notes** [unrated] (artemnovitckii/claude-editing-skills, MIT): An image above the isolated speaker changes from a complete view to a deliberate close-up detail. Use for /visual-notes or to apply this specific portrait-video treatment.  
   Path: `skills/artemnovitckii-reel-editing/visual-notes`
 
-## Cut craft, pacing & B-roll (21)
+## Cut craft, pacing & B-roll (25)
 
 - **aroll-draft** [core] (js-commit/video-editing-skills, MIT): Hands-off first cut of a talking-head take: chunked LLM edit, waveform-snapped cuts, hidden-retake flags, Resolve/XML output; tuning table of silence flags _Needs: Python 3, ffmpeg, a transcription engine (local "voz" on Apple silicon or ElevenLabs API), DaVinci Resolve Studio for timeline build, Claude subagents_  
   Path: `skills/js-commit-video-editing/aroll-draft`
+- **beat-sync-editing** [core] (iart-ai/motion-design-skills, MIT): Editing rhythm craft: BPM-to-frames maths, phrase-based cuts, cut-on-action, J/L cuts with frame offsets, speed-ramp templates and a pacing arc, expressible as NLE or Remotion frame numbers. _Needs: none (NLE or Remotion optional)_  
+  Path: `skills/iart-motion-design/beat-sync-editing`
 - **cut-mistakes** [core] (nateherkai/herk-edit-kit, MIT): Review-gated stutter/false-start/retake finder and approved-cut applier _Needs: Node, ffmpeg, transcript_  
   Path: `skills/nateherk-edit-kit/cut-mistakes`
 - **cut-silences** [core] (nateherkai/herk-edit-kit, MIT): Deterministic silence trimmer with concrete defaults (0.55/0.14-0.24/0.22/0.34) emitting EDL + retimed transcript _Needs: Node, ffmpeg, word-level transcript (ElevenLabs Scribe by default = paid API key; Whisper alternatives)_  
@@ -249,14 +327,20 @@
   Path: `skills/vidmoat/reframing`
 - **broll-brick-layer** [useful] (js-commit/video-editing-skills, MIT): Matches b-roll to words and places it on a Resolve track with flicker/seam audits (rules apply anywhere) _Needs: DaVinci Resolve Studio with scripting, Python; optional free stock downloads_  
   Path: `skills/js-commit-video-editing/broll-brick-layer`
+- **broll-director** [useful] (erduo1998-cell/erduo-broll-loop-engineering, MIT): Turns a full SRT and design into millisecond shot truth (normal shot 5-12 s), semantic chapters, a visual world and revisable per-shot creative proposals. _Needs: pipeline JSON schemas/scripts from the erduo repo_  
+  Path: `skills/erduo-broll-loop/broll-director`
 - **camera-motion** [useful] (vidmoat/skills, Apache-2.0): Punch-ins, Ken Burns, shake, rack focus and easing, with numbers. _Needs: Vidmoat motion tools_  
   Path: `skills/vidmoat/camera-motion`
 - **editorial-cut-craft** [useful] (Batu1-1an/editorial-cut-craft, MIT): 24 numbered editorial rules plus a pre-export review gate, with symptom triage. Many numbers are tagged heuristic and derived from a few ad analyses. _Needs: none (tool-adapters needs ffmpeg)_  
   Path: `skills/batu1-1an-editorial-cut-craft/editorial-cut-craft`
 - **multicam-angles** [useful] (js-commit/video-editing-skills, MIT): Assigns camera A/B/PiP per segment from the transcript with min run 2 s and anti-flicker pass _Needs: DaVinci Resolve Studio scripting, two synced cameras_  
   Path: `skills/js-commit-video-editing/multicam-angles`
+- **shot-composition** [useful] (iart-ai/motion-design-skills, MIT): Frame composition guide: 12-col grid, thirds focal point, parallax layer speeds, camera-move specs and per-aspect title-safe margins incl. 9:16 top ~13% / bottom ~19%. _Needs: none (guidance)_  
+  Path: `skills/iart-motion-design/shot-composition`
 - **speed-ramps** [useful] (vidmoat/skills, Apache-2.0): Speed-curve integral, ramp shapes and slow-mo numbers. _Needs: Vidmoat keyframe tool_  
   Path: `skills/vidmoat/speed-ramps`
+- **video-reference** [useful] (zenstory-ai/video-recap-skills, MIT): Locally measures finished reference videos (first-3-second frame strip, layout, shot count, speech density, gap stats) and writes REFERENCE_NOTES.md and reference_metrics.json as soft baselines. _Needs: Python 3.10+, ffmpeg/ffprobe, all local_  
+  Path: `skills/zenstory-video-recap/video-reference`
 - **broll-library** [niche] (js-commit/video-editing-skills, MIT): Builds a searchable b-roll index from past projects and describes clips from contact sheets _Needs: Python, ffmpeg, Resolve .drp optionally_  
   Path: `skills/js-commit-video-editing/broll-library`
 - **edit-review-notes** [niche] (js-commit/video-editing-skills, MIT): Turns timestamped review notes into edits (additive first, structural second); tied to the author's EditReview app _Needs: Resolve Studio or talking-head-ffmpeg recipe, EditReview app, Python_  
@@ -276,7 +360,7 @@
 - **seam-craft** [unrated] (heygen-com/hyperframes, Apache-2.0): Render-correctness doctrine for scene-to-scene seams in HyperFrames launch videos — the prerequisites that make transitions composite correctly on the master timeline. Load when assembling the master timeline / index.html, when a white flash appears at a cut or crossfade seam (especially on dark films), when reasoning about why a transition opacity dip shows through, or when verifying the render-side mechanics of how  
   Path: `skills/heygen-hyperframes/seam-craft`
 
-## Captions & subtitles (10)
+## Captions & subtitles (11)
 
 - **accessibility-lead** [core] (vidmoat/skills, Apache-2.0): Caption, contrast and flash standards tied to WCAG, with an acceptance test and a cps script. _Needs: Node for the optional script_  
   Path: `skills/vidmoat/accessibility-lead`
@@ -290,6 +374,8 @@
   Path: `skills/vidmoat/captions`
 - **video-captions** [useful] (mg-studio-india/video-editing-skill, MIT): A clean caption look with a keyword accent and a pop. _Needs: the mg/HyperFrames pipeline_  
   Path: `skills/mg-studio-pipeline/video-captions`
+- **subtitle_imitation_skill** [niche] (FireRedTeam/FireRed-OpenStoryline, Apache-2.0): Rewrites narration for a video in the voice of a user-supplied reference text while staying faithful to what the clips actually show. _Needs: OpenStoryline stack (clip-understanding results)_  
+  Path: `skills/firered-openstoryline/subtitle_imitation_skill`
 - **video-transcribe** [niche] (mg-studio-india/video-editing-skill, MIT): A Hinglish Whisper transcript with word-snapped timing. _Needs: whisper-cli, Hinglish model_  
   Path: `skills/mg-studio-pipeline/video-transcribe`
 - **captions-overlay** [unrated] (heygen-com/hyperframes, Apache-2.0): Overlay doctrine for captions in HyperFrames videos — the caption MODEL (drop / rail / embed) and the rule that captions are an OVERLAY composited on top of the film, never a reserved bottom band you shift content up to avoid. Load when adding captions/subtitles to a talking-head or launch video, when deciding whether a phrase should be dropped, ride the verbatim rail, or be promoted to a scarce embedded climax, when  
@@ -299,7 +385,7 @@
 - **subtle** [unrated] (0xpratzyy/subtle, MIT): Transcribe and render animated captions or export SRT locally from video or audio. Use for word-by-word subtitles, highlighted keywords or prices, Hinglish captions, text behind a speaker, or beat-synced lyric videos. Includes 39 styles, editable word timings, and visual checks for the finished render. Supports OpenCode on Windows with faster-whisper.  
   Path: `skills/0xpratzyy-subtle/subtle`
 
-## Audio, music & sound (13)
+## Audio, music & sound (16)
 
 - **audio-cleanup** [core] (vidmoat/skills, Apache-2.0): Maps noise, hum, sibilance and level problems to the right control, and explains why peak-normalise and low-cut "denoise" mislead. _Needs: Vidmoat tools (numbers portable)_  
   Path: `skills/vidmoat/audio-cleanup`
@@ -315,8 +401,14 @@
   Path: `skills/vidmoat/music-bed`
 - **smooth-davinci-audio-cuts** [useful] (Forward-Future/alexs-davinci-editing-skills, MIT): Two-frame centred audio crossfades at dialogue cuts. _Needs: DaVinci Resolve_  
   Path: `skills/forward-future-davinci/smooth-davinci-audio-cuts`
+- **suggest-sfx** [useful] (hassancs91/claude-faceless-shorts-creator, MIT): Plans tasteful sound effects synced to beats and word times from a reusable library, with user audit before a ducked mix; cues loudness-normalised near -20 LUFS, story cues at least +4 dB over voice-only. _Needs: ffmpeg, Python, ElevenLabs SFX API (paid) for generating misses, author's repo_  
+  Path: `skills/hassancs91-faceless-shorts/suggest-sfx`
 - **video-audio** [useful] (mg-studio-india/video-editing-skill, MIT): A principled two-pass voice chain (WPE → DeepFilterNet), with a symptom table. _Needs: Python, DeepFilterNet binary, WPE, the mg pipeline_  
   Path: `skills/mg-studio-pipeline/video-audio`
+- **elevenlabs** [niche] (digitalsamba/agent-video-toolkit, MIT): Reference for generating voiceover, sound effects, music and cloned voices through the ElevenLabs API, with model and voice-setting tables. _Needs: ElevenLabs API key (paid service), cloud upload of script text_  
+  Path: `skills/digitalsamba-agent-video-toolkit/elevenlabs`
+- **papercut-voice** [niche] (0xS4N4TG/papercut-explainer, MIT): Voices a papercut reel (local Qwen3-TTS, own recording or placeholder) and builds word timings/captions; delivery rules include 0.3-0.4 s line gaps. _Needs: Python venv, Qwen3-TTS model downloads, ASR; ffmpeg_  
+  Path: `skills/papercut-explainer/papercut-voice`
 - **voice-clear** [niche] (js-commit/video-editing-skills, MIT): Neural dereverb and denoise on Apple silicon, only on request. The compiled binary it needs is missing from this checkout. _Needs: Apple silicon Mac, macOS 15+, the clearlab binary, ffmpeg_  
   Path: `skills/js-commit-video-editing/voice-clear`
 - **clean-audio** [unrated] (hassancs91/claude-youtube-editor, MIT): Voice/audio cleanup step of the AI Video Editor pipeline — diagnose a video's background noise, pick the right denoise method, and produce a cleaned master (voice isolated, levels preserved, video stream copied). Use when the user wants to "clean the audio / voice", "remove background noise", "denoise", "isolate voice", fix outdoor/room/water/hum/hiss noise, run ElevenLabs Voice Isolator or local RNNoise, A/B denoise  
@@ -328,7 +420,7 @@
 - **vo-gapfill** [unrated] (js-commit/video-editing-skills, MIT): Fill an a-roll gap with a generated voiceover. Writes a short VO script in the speaker's own on-camera voice (from the take's transcript sidecar), has the user's text-to-speech service synthesize it (a cloned voice if they have one; through its website in the Chrome extension or its API), tightens the TTS pauses to YouTube pacing, files the clip under the project's audio folder, and inserts it into the DaVinci Resolv  
   Path: `skills/js-commit-video-editing/vo-gapfill`
 
-## Color & finishing (5)
+## Color & finishing (6)
 
 - **colour-grade** [core] (vidmoat/skills, Apache-2.0): A balance-match-look workflow with concrete lift/gain and contrast values for named looks. _Needs: Vidmoat setColor (numbers portable)_  
   Path: `skills/vidmoat/colour-grade`
@@ -338,10 +430,12 @@
   Path: `skills/viprasol-video-studio/finishing-pro`
 - **stabilize-clips** [core] (js-commit/video-editing-skills, MIT): A measured, gated two-pass vid.stab workflow with a crop budget and revert gate. _Needs: ffmpeg with vid.stab, Python_  
   Path: `skills/js-commit-video-editing/stabilize-clips`
+- **color-motion** [useful] (iart-ai/motion-design-skills, MIT): Palette, OKLCH gradient interpolation and the Rec.709/sRGB/QuickTime gamma-shift diagnosis with colour-tagged export advice. _Needs: After Effects or browser/Playwright for checks_  
+  Path: `skills/iart-motion-design/color-motion`
 - **film-editor** [unrated] (vidmoat/skills, Apache-2.0): Film Editor specialist, consulted for a cutting plan: where to cut, how long to hold, J/L cuts, match on action. Use when the user tags @film-editor or wants an editor's review of why a scene does not flow.  
   Path: `skills/vidmoat/film-editor`
 
-## FFmpeg & NLE tooling (Resolve, FCP XML) (14)
+## FFmpeg & NLE tooling (Resolve, FCP XML) (20)
 
 - **editor-handoff** [core] (Viprasol-Tech/claude-video-editing-skills, MIT): An NLE turnover package: EDL, FCPXML 1.10, OTIO, 4444 alpha, a README template. _Needs: video-studio-core, ffmpeg_  
   Path: `skills/viprasol-video-studio/editor-handoff`
@@ -349,6 +443,8 @@
   Path: `skills/roysahar-editing-collab/fcp-xml`
 - **ffmpeg-editing** [core] (roysahar11/agentic-video-editing-collab, MIT): Accurate pitfalls (setpts+fps, concat filter vs demuxer, drawbox iw/ih, silent 0-frame failures, trim+setpts) and a preview-render pattern. _Needs: ffmpeg, ffprobe (full build for text filters)_  
   Path: `skills/roysahar-editing-collab/ffmpeg-editing`
+- **ffmpeg** [useful] (digitalsamba/agent-video-toolkit, MIT): Cookbook of everyday FFmpeg commands (GIF to MP4, resize/pad/crop, CRF compression, audio extraction) aimed at preparing Remotion assets. _Needs: ffmpeg_  
+  Path: `skills/digitalsamba-agent-video-toolkit/ffmpeg`
 - **ffmpeg-skill** [useful] (kajisho5/ffmpeg-skill, MIT): One npm CLI that handles trim, join, reframe, captions, loudness, platform presets and self-checks in one call, but it tells the agent to skip verification. _Needs: Node/npx, ffmpeg, an optional speech model via setup_  
   Path: `skills/kajisho5-ffmpeg/ffmpeg-skill`
 - **render-davinci-video** [useful] (Forward-Future/alexs-davinci-editing-skills, MIT): Render and verify discipline. _Needs: DaVinci Resolve_  
@@ -357,6 +453,14 @@
   Path: `skills/js-commit-video-editing/resolve-export-draft`
 - **video-rotation-fix** [useful] (roysahar11/agentic-video-editing-collab, MIT): Detect and bake Display Matrix rotation with visual verification before batch work. _Needs: ffmpeg, ffprobe_  
   Path: `skills/roysahar-editing-collab/video-rotation-fix`
+- **after-effects** [niche] (aedev-tools/adobe-agent-skills, Apache-2.0): Drives Adobe After Effects through ExtendScript/JSX scripts to query or change comps, layers, keyframes, expressions and renders. _Needs: Adobe After Effects (paid), Node 22+, AE scripting-write preference enabled_  
+  Path: `skills/aedev-after-effects/after-effects`
+- **broll-shot-export** [niche] (erduo1998-cell/erduo-broll-loop-engineering, MIT): Legacy export that cuts requested shot windows out of a verified master with ffmpeg and verifies each with ffprobe and full decode. _Needs: ffmpeg/ffprobe_  
+  Path: `skills/erduo-broll-loop/broll-shot-export`
+- **cassette-video-edit** [niche] (Cassette-Editor/oh-my-cassette, MIT): Thin wrapper that hands the user's edit requests verbatim to the Cassette desktop app's MCP server (trim, caption, retime, export) and relays its results. _Needs: Cassette desktop app + signed-in account (third-party service), cassette MCP server_  
+  Path: `skills/cassette-oh-my-cassette/cassette-video-edit`
+- **chatgpt-video-editing-setup** [niche] (Jaycheng1103/chatgpt-video-editing-skills, MIT): Guided installer/checker for the above workflow: ElevenLabs MCP, HyperFrames skills, Agent Reach, video-use, fonts, key file. _Needs: npx/network installs, ElevenLabs account, Node 22+_  
+  Path: `skills/jaycheng-video-editing/chatgpt-video-editing-setup`
 - **clean-davinci-dialogue** [niche] (Forward-Future/alexs-davinci-editing-skills, MIT): Four-step Fairlight dialogue prep. _Needs: DaVinci Resolve, a driver_  
   Path: `skills/forward-future-davinci/clean-davinci-dialogue`
 - **ffmpeg** [niche] (soyenriquerocha/editor-pro-max, MIT): A filter and codec lookup table, only skimmed. _Needs: ffmpeg_  
@@ -365,6 +469,8 @@
   Path: `skills/roysahar-editing-collab/ffmpeg-gif`
 - **ffmpeg-to-resolve** [niche] (js-commit/video-editing-skills, MIT): A one-way conversion of an ffmpeg recipe into a Resolve timeline with an SSIM verify gate. _Needs: Resolve Studio 21.2+, the talking-head-ffmpeg recipe skill, numpy_  
   Path: `skills/js-commit-video-editing/ffmpeg-to-resolve`
+- **openstoryline-install** [niche] (FireRedTeam/FireRed-OpenStoryline, Apache-2.0): Installs OpenStoryline from source: venv, pip requirements, model and asset downloads via wget, config.toml API-key fields. _Needs: git, Python 3.11+, ffmpeg, wget, unzip, large downloads_  
+  Path: `skills/firered-openstoryline/openstoryline-install`
 - **remotion-render** [niche] (soyenriquerocha/editor-pro-max, MIT): Renders TSX to MP4 through a third-party service (inference.sh `infsh`); only simple examples; redundant if Remotion is local. _Needs: infsh CLI + account, network (see RED FLAGS)_  
   Path: `skills/enriquerocha-editor-pro-max/remotion-render`
 - **archive-project** [unrated] (js-commit/video-editing-skills, MIT): Archive a finished video project off the working drive. LEAN (the default) keeps only the finals and thumbnails (plus reusable b-roll, harvested into the library first) and deletes the project folder; KEEP moves the cleaned, self-contained project (footage, Resolve .drp export, ffmpeg recipes repointed) to the archive drive or NAS; RECIPE keeps an ffmpeg-built video's master plus its JSON recipe and the camera origin  
@@ -372,7 +478,7 @@
 - **chengfeng-export** [unrated] (Agentchengfeng/chengfeng-videocut-skills, Apache-2.0): Burns the finished talking-head edit into one mp4: ledger-based cuts, push-ins, subtitles and HTML visual layers rendered together.  
   Path: `skills/agentchengfeng-videocut/chengfeng-export`
 
-## Motion graphics & programmatic video (43)
+## Motion graphics & programmatic video (86)
 
 - **hyperframes** [core] (nateherkai/herk-edit-kit, MIT): Rules for HTML+GSAP video compositions: data-attribute contract, layout-before-animation, hard visual-identity gate, scene-transition law, captions/typography/motion principles, 8 named visual styles, palettes. _Needs: Node ≥22, FFmpeg, hyperframes CLI, GSAP (CDN)_  
   Path: `skills/nateherk-edit-kit/hyperframes`
@@ -384,42 +490,126 @@
   Path: `skills/haidrrrry-remotion/remotion-motion-graphics`
 - **video-shotcraft** [core] (Vincentwei1021/video-shotcraft, Apache-2.0): 124 shot recipe cards with tuned demo TSX, 8-stage pipeline, aesthetic R/Q/S/C/P rules from real feedback, beat-sync & sound methodology, workbench, independent subagent review; large and Chinese-language. _Needs: Node/Remotion (+three/@react-three/fiber for some demos), Chromium, ffmpeg, python+librosa for beat analysis, Freesound for SFX; optional jianying/upload-post_  
   Path: `skills/vincentwei-video-shotcraft/video-shotcraft`
+- **after-effects** [useful] (iart-ai/motion-design-skills, MIT): After Effects expressions, MOGRT/Essential Graphics, Lottie export and codec/alpha/black-background export recipes (ProRes vs H.264 via Media Encoder). _Needs: Adobe After Effects (paid), Media Encoder_  
+  Path: `skills/iart-motion-design/after-effects`
+- **animation-principles** [useful] (iart-ai/motion-design-skills, MIT): Timing, easing, stagger and anticipation rules with concrete ms ranges and cubic-bezier values for natural-feeling motion. _Needs: none (guidance)_  
+  Path: `skills/iart-motion-design/animation-principles`
 - **brand-guardian** [useful] (vidmoat/skills, Apache-2.0): Brand-token audit workflow (collapse to roles/scale/duration tokens, one accent per frame, one brand moment). _Needs: none (applies anywhere)_  
   Path: `skills/vidmoat/brand-guardian`
+- **broll-master-build** [useful] (erduo1998-cell/erduo-broll-loop-engineering, MIT): Lead/chapter-builder role that authors HyperFrames HTML compositions for 5-8-shot B-roll chapters from an SRT and design, one file per render target. _Needs: Node, pinned HyperFrames toolchain, the parent erduo pipeline scripts_  
+  Path: `skills/erduo-broll-loop/broll-master-build`
+- **chart-animation** [useful] (iart-ai/motion-skills, MIT): Turns CSV data into bar-chart races, line reveals and counters with pacing rules (intro hold, per-row timing, final hold) and batch rendering. _Needs: Node, headless browser, ffmpeg_  
+  Path: `skills/iart-motion-skills/chart-animation`
 - **gsap** [useful] (nateherkai/herk-edit-kit, MIT): Compact GSAP reference (tween/timeline/stagger/position params) plus typewriter and audio-visualizer effects with an audio-data extraction script. _Needs: GSAP, python for extract-audio-data.py (optional)_  
   Path: `skills/nateherk-edit-kit/gsap`
 - **hyperframes-cli** [useful] (nateherkai/herk-edit-kit, MIT): Command reference for init/lint/preview/render/transcribe/tts/doctor. _Needs: Node ≥22, FFmpeg, Chrome, npx network (hyperframes package)_  
   Path: `skills/nateherk-edit-kit/hyperframes-cli`
 - **hyperframes-video-beats** [useful] (nateherkai/herk-edit-kit, MIT): Beat-type decisions (paper takeover vs glass lower-third), coverage gaps, timing to transcript anchors _Needs: HyperFrames project, Node_  
   Path: `skills/nateherk-edit-kit/hyperframes-video-beats`
+- **kinetic-typography** [useful] (iart-ai/kinetic-typography-skills, MIT): Animated headline and caption reveal recipes (line/word/char split, blur-in, variable-font weight, text on path) in CSS, GSAP, Framer Motion and Remotion, with stagger and duration ranges. _Needs: Node, Remotion or GSAP_  
+  Path: `skills/iart-kinetic-typography/kinetic-typography`
+- **lower-thirds** [useful] (iart-ai/motion-skills, MIT): Renders animated name straps and corner bugs as transparent WebM or ProRes 4444 for OBS, Premiere, Resolve and Final Cut. _Needs: Node, headless browser, ffmpeg_  
+  Path: `skills/iart-motion-skills/lower-thirds`
+- **motion-art-direction** [useful] (iart-ai/motion-design-skills, MIT): Creative-direction layer that sets motion personality, energy, pacing and what to animate before technique choices. _Needs: none (guidance)_  
+  Path: `skills/iart-motion-design/motion-art-direction`
 - **motion-designer** [useful] (soyenriquerocha/editor-pro-max, MIT): Motion-design theory + video-spec template (12 principles, timing, hierarchy, camera, transitions, audio/SFX layering) to write scene-by-scene specs; numbers are rules of thumb. _Needs: none (spec writing)_  
   Path: `skills/enriquerocha-editor-pro-max/motion-designer`
+- **motion-designer** [useful] (hughminhphan/motion-kit, MIT): Replaces default eased fade-ups with hand-shaped curves per property, durations from distance and weight, uneven staggers, and mostly cut-on text; ships a GSAP helper. _Needs: GSAP/HyperFrames or any web animation stack_  
+  Path: `skills/hughminhphan-motion-kit/motion-designer`
 - **motion-designer** [useful] (vidmoat/skills, Apache-2.0): Specialist brief: easing/overshoot/stagger numbers, reading-hold formula, type scale from canvas height, safe areas. _Needs: none to apply the numbers (platform-specific otherwise)_  
   Path: `skills/vidmoat/motion-designer`
 - **production-motion** [useful] (vidmoat/skills, Apache-2.0): Rules for stills moves, hard-cut default, text timing, sound-on default, plus moves reference with usage stats. _Needs: Vidmoat commands_  
   Path: `skills/vidmoat/production-motion`
+- **remotion-video** [useful] (iart-ai/motion-design-skills, MIT): Guide to building and rendering programmatic videos in React/Remotion with interpolate/spring, audio sync and per-record templated renders. _Needs: Node, Remotion, ffmpeg_  
+  Path: `skills/iart-motion-design/remotion-video`
 - **text-led-video** [useful] (vidmoat/skills, Apache-2.0): Silent text-card video: copy rules (2-6 words/card), reading timing, one entrance style, trailer pacing. _Needs: Vidmoat (portable ideas)_  
   Path: `skills/vidmoat/text-led-video`
+- **video-design** [useful] (digitalsamba/agent-video-toolkit, MIT): Visual-design rules for video scenes: colour fields per act, five fixed type sizes, one data accent, two-line titles, phone-size floors, and a contact-sheet critique of the render. _Needs: Remotion project; toolkit's qc.py optional_  
+  Path: `skills/digitalsamba-agent-video-toolkit/video-design`
 - **video-plan-storyboard** [useful] (mg-studio-india/video-editing-skill, MIT): Transcript-timed storyboard.json with catalog-first beats, refs to evidence, SFX limits. _Needs: sibling video-pipeline engine (catalog.py, source-evidence.json)_  
   Path: `skills/mg-studio-pipeline/video-plan-storyboard`
 - **video-watch** [useful] (mg-studio-india/video-editing-skill, MIT): Turns reference videos into numeric fingerprints; pace bands (<1.2 s frenetic, <2.5 fast, <5 moderate, <10 slow). _Needs: engine, ffmpeg_  
   Path: `skills/mg-studio-pipeline/video-watch`
 - **website-to-hyperframes** [useful] (nateherkai/herk-edit-kit, MIT): URL → capture → DESIGN.md → SCRIPT → STORYBOARD → VO → build → validate pipeline with 10 techniques and storyboard rules (dense, asset-audited beats). _Needs: hyperframes CLI (capture, tts, transcribe), network, Python 3.10+ for Kokoro TTS_  
   Path: `skills/nateherk-edit-kit/website-to-hyperframes`
+- **animated-explainer** [niche] (alisadiq-ai/favstash-ai-video-editing-skills, Apache-2.0): Fully animated no-camera reel style: locked voice, one hero card per spoken beat, word-lit line at top and an optional cartoon cursor character. _Needs: HyperFrames, ffmpeg, TTS (local voice or ElevenLabs, paid service)_  
+  Path: `skills/favstash-film-looks/animated-explainer`
+- **animated-infographic** [niche] (iart-ai/motion-skills, MIT): Designs an icon-and-number infographic and animates it in a staggered, hierarchy-led reveal. _Needs: Node, rendering stack_  
+  Path: `skills/iart-motion-skills/animated-infographic`
+- **anthropic** [niche] (artemnovitckii/claude-animation-skills, MIT): Generates a calm 'locked horizon' animation with hard-cut worlds and a serif title in the style of Anthropic launch films. Generation-only, no footage editing. _Needs: Node, ffmpeg, bundled kit (setup.sh downloads gsap/three deps), headless Chrome/WebGL_  
+  Path: `skills/artemnovitckii-animation/anthropic`
+- **article-highlights** [niche] (Liamrjohnston/remotion-motion-graphics-skill, MIT): Editorial article-highlight inserts with layered marker highlights, slow camera and mobile legibility checks. _Needs: Remotion, author's example assets_  
+  Path: `skills/promptible-remotion-motion/article-highlights`
+- **breakdown** [niche] (artemnovitckii/claude-animation-skills, MIT): Generates a 3D exploded-view product animation with leader lines and labels. Generation-only, no footage editing. _Needs: Node, ffmpeg, bundled kit (setup.sh downloads gsap/three deps), headless Chrome/WebGL_  
+  Path: `skills/artemnovitckii-animation/breakdown`
+- **broll-remotion-build** [niche] (erduo1998-cell/erduo-broll-loop-engineering, MIT): Opt-in Remotion variant of the chapter builder that authors deterministic compositions for assigned B-roll shots. _Needs: Node, project-local Remotion install, erduo pipeline scripts_  
+  Path: `skills/erduo-broll-loop/broll-remotion-build`
+- **cinematic-camera** [niche] (Liamrjohnston/remotion-motion-graphics-skill, MIT): Builds one continuous Remotion scene with a shared virtual camera, with a strict ban on neon/glow looks and a reference-review gate. _Needs: Remotion, author's approved-reference assets_  
+  Path: `skills/promptible-remotion-motion/cinematic-camera`
 - **countdown-video** [niche] (iart-ai/tiktok-video-skills, MIT): Frame-driven drift-free countdown (Remotion), digit reel/flip, loop background, verify by stills. _Needs: Remotion, Node_  
   Path: `skills/iart-tiktok/countdown-video`
+- **dan-koe** [niche] (artemnovitckii/claude-animation-skills, MIT): Renders a Dan Koe-style black-and-white hairline tree/dot animation with two lowercase text lines as a reel. Generation-only, no footage editing. _Needs: Node, ffmpeg, bundled kit (setup.sh downloads gsap/three deps)_  
+  Path: `skills/artemnovitckii-animation/dan-koe`
 - **explainer-video-guide** [niche] (soyenriquerocha/editor-pro-max, MIT): Script formulas (PAS/BAB/feature spotlight), wpm and scene-length tables, music ducking; the production steps are AI-generation via infsh (Veo, Dia TTS) — only the script/pacing tables are portable. _Needs: infsh for the pipeline; none for the tables_  
   Path: `skills/enriquerocha-editor-pro-max/explainer-video-guide`
+- **film-styles** [niche] (alisadiq-ai/favstash-ai-video-editing-skills, Apache-2.0): Catalog of 99 code-drawn film looks (whiteboard, cel anime, newsreel, isometric, etc.) as 9:16 reels or 16:9 explainers, generation-only. _Needs: Node/Python, HyperFrames, ffmpeg; locked voice (local or ElevenLabs)_  
+  Path: `skills/favstash-film-looks/film-styles`
+- **graph** [niche] (artemnovitckii/claude-animation-skills, MIT): Animates a minimal self-drawing line graph with a counting-up number from the user's real data points. Generation-only, no footage editing. _Needs: Node, ffmpeg, bundled kit (setup.sh downloads gsap/three deps)_  
+  Path: `skills/artemnovitckii-animation/graph`
 - **hyperframes-registry** [niche] (nateherkai/herk-edit-kit, MIT): Installing/wiring catalog blocks and components with `hyperframes add`. _Needs: hyperframes CLI + network to the registry (raw.githubusercontent heygen-com)_  
   Path: `skills/nateherk-edit-kit/hyperframes-registry`
+- **javascript-animation** [niche] (iart-ai/motion-skills, MIT): Makes zero-asset animated films where every frame is drawn on an HTML canvas, rendered headlessly to MP4 and self-checked. _Needs: Node, headless browser, ffmpeg, image-capable model_  
+  Path: `skills/iart-motion-skills/javascript-animation`
+- **kurzgesagt** [niche] (artemnovitckii/claude-animation-skills, MIT): Generates a Kurzgesagt-style flat-vector space explainer shot with label tags and captions. Generation-only, no footage editing. _Needs: Node, ffmpeg, bundled kit (setup.sh downloads gsap/three deps)_  
+  Path: `skills/artemnovitckii-animation/kurzgesagt`
 - **layered-motion** [niche] (vidmoat/skills, Apache-2.0): After-Effects-style keyframed layer compositions (text animators, trim paths, expressions, lower-third recipe) in Vidmoat's engine; concepts transfer, commands don't. _Needs: Vidmoat_  
   Path: `skills/vidmoat/layered-motion`
+- **logo-animation** [niche] (iart-ai/motion-design-skills, MIT): Guide to logo stingers, reveals and splash loops for web (SVG/Lottie), video and apps, with sound-logo sync. _Needs: Browser/Playwright; AE or Lottie optional_  
+  Path: `skills/iart-motion-design/logo-animation`
+- **low-poly** [niche] (artemnovitckii/claude-animation-skills, MIT): Generates a PS1/N64-style low-poly 3D train-platform short with pixel captions. Generation-only, no footage editing. _Needs: Node, ffmpeg, bundled kit (setup.sh downloads gsap/three deps), headless Chrome/WebGL_  
+  Path: `skills/artemnovitckii-animation/low-poly`
+- **map-route** [niche] (artemnovitckii/claude-animation-skills, MIT): Generates a 3D map animation with a self-drawing route, dropping pin and ETA card. Generation-only, no footage editing. _Needs: Node, ffmpeg, bundled kit (setup.sh downloads gsap/three deps), headless Chrome/WebGL_  
+  Path: `skills/artemnovitckii-animation/map-route`
+- **minecraft** [niche] (artemnovitckii/claude-animation-skills, MIT): Generates a Minecraft-style voxel house-building animation with pixel-font caption. Generation-only, no footage editing. _Needs: Node, ffmpeg, bundled kit (setup.sh downloads gsap/three deps), headless Chrome/WebGL_  
+  Path: `skills/artemnovitckii-animation/minecraft`
+- **minimalistic-graphics** [niche] (artemnovitckii/claude-animation-skills, MIT): Generates a black-and-white line-art steps-and-dot animation with two lowercase lines. Generation-only, no footage editing. _Needs: Node, ffmpeg, bundled kit (setup.sh downloads gsap/three deps)_  
+  Path: `skills/artemnovitckii-animation/minimalistic-graphics`
+- **motion-background** [niche] (iart-ai/motion-design-skills, MIT): Recipes for looping animated backgrounds (CSS mesh, GLSL shader, particle constellations) with reduced-motion handling. _Needs: Browser/Three.js, Playwright for frame checks_  
+  Path: `skills/iart-motion-design/motion-background`
+- **motion-graphics** [niche] (Liamrjohnston/remotion-motion-graphics-skill, MIT): Intake, asset research and build-authorisation gate (promptible-gate.mjs) for Instagram 4:3 inserts and 9:16 motion graphics. _Needs: Remotion, Node, web lookup of official product assets_  
+  Path: `skills/promptible-remotion-motion/motion-graphics`
 - **motion-graphics** [niche] (vidmoat/skills, Apache-2.0): How to place editable HTML motion components on a Vidmoat timeline. _Needs: Vidmoat API/agentWorkspace_  
   Path: `skills/vidmoat/motion-graphics`
 - **motion-showreel** [niche] (nateherkai/herk-edit-kit, MIT): Method + reference breakdown for a 15 s brand showreel locked to a 128-129 BPM grid with HUD, chapters and flurry; includes beat/mix scripts. _Needs: Node 22, FFmpeg, hyperframes; paid Kie.ai/ElevenLabs keys optional_  
   Path: `skills/nateherk-edit-kit/motion-showreel`
+- **moviepy** [niche] (digitalsamba/agent-video-toolkit, MIT): Puts deterministic, readable text (labels, captions, lower thirds) over AI-generated clips and builds short single-file Python ad spots with moviepy 2.x. _Needs: Python, moviepy, ffmpeg_  
+  Path: `skills/digitalsamba-agent-video-toolkit/moviepy`
+- **papercut-build** [niche] (0xS4N4TG/papercut-explainer, MIT): Scaffolds, builds (parallel scene agents) and renders a papercut episode in Remotion at 1080x1920, 30 fps. _Needs: Node 20+, Remotion, ffmpeg, Chrome, image tool for transparent PNGs, parallel sub-agents_  
+  Path: `skills/papercut-explainer/papercut-build`
+- **playwright-recording** [niche] (digitalsamba/agent-video-toolkit, MIT): Records scripted browser interactions as video with Playwright for use as demo footage in Remotion pieces. _Needs: Node, Playwright + Chromium_  
+  Path: `skills/digitalsamba-agent-video-toolkit/playwright-recording`
+- **ps2** [niche] (artemnovitckii/claude-animation-skills, MIT): Generates a PS2-era open-world game scene with HUD, wanted stars and neon fog. Generation-only, no footage editing. _Needs: Node, ffmpeg, bundled kit (setup.sh downloads gsap/three deps), headless Chrome/WebGL_  
+  Path: `skills/artemnovitckii-animation/ps2`
+- **remotion** [niche] (digitalsamba/agent-video-toolkit, MIT): Toolkit-specific Remotion add-ons: shared components (backgrounds, vignette, PiP narrator, split screen) and custom transitions such as glitch, RGB split, zoom blur and light leak. _Needs: Remotion project with the toolkit's lib/components_  
+  Path: `skills/digitalsamba-agent-video-toolkit/remotion`
+- **remotion-best-practices** [niche] (digitalsamba/agent-video-toolkit, MIT): Router that points to Remotion's official create-project, markup and elements reference pages and tells the agent not to touch user settings. _Needs: Remotion, Node_  
+  Path: `skills/digitalsamba-agent-video-toolkit/remotion-best-practices`
+- **repo-launch-video** [niche] (iart-ai/motion-skills, MIT): Builds a 15-30 s launch video and README GIF for a software repo using only facts the repo states, avoiding slide-deck look. _Needs: Node, rendering stack, the repository_  
+  Path: `skills/iart-motion-skills/repo-launch-video`
+- **roblox** [niche] (artemnovitckii/claude-animation-skills, MIT): Generates a Roblox-style blocky 3D 'floor is lava' classroom animation with one-word captions. Generation-only, no footage editing. _Needs: Node, ffmpeg, bundled kit (setup.sh downloads gsap/three deps), headless Chrome/WebGL_  
+  Path: `skills/artemnovitckii-animation/roblox`
+- **sims** [niche] (artemnovitckii/claude-animation-skills, MIT): Generates a Sims-style 2004 life-sim game scene (cutaway house, need bars, pop-up message) as a reel. Generation-only, no footage editing. _Needs: Node, ffmpeg, bundled kit (setup.sh downloads gsap/three deps), headless Chrome/WebGL_  
+  Path: `skills/artemnovitckii-animation/sims`
 - **style-library** [niche] (nateherkai/herk-edit-kit, MIT): Pointer skill to reuse a local motion-card style library (registry.json, tokens); the library files themselves are NOT in this folder. _Needs: the style-library/ catalog and scripts (absent here)_  
   Path: `skills/nateherk-edit-kit/style-library`
+- **terminal-inserts** [niche] (Liamrjohnston/remotion-motion-graphics-skill, MIT): Authentic, restrained terminal-window insert clips for AI/dev videos with format and background intake and no glow. _Needs: Remotion, motion-graphics gate script_  
+  Path: `skills/promptible-remotion-motion/terminal-inserts`
+- **vox** [niche] (artemnovitckii/claude-animation-skills, MIT): Generates a Vox-style paper-collage stop-motion explainer shot with halftone cut-outs and highlighter headline. Generation-only, no footage editing. _Needs: Node, ffmpeg, bundled kit (setup.sh downloads gsap/three deps), headless Chrome/WebGL_  
+  Path: `skills/artemnovitckii-animation/vox`
+- **zach-3d-films** [niche] (artemnovitckii/claude-animation-skills, MIT): Alias that just points to the zach-d-films skill. Generation-only, no footage editing. _Needs: same as zach-d-films_  
+  Path: `skills/artemnovitckii-animation/zach-3d-films`
+- **zach-d-films** [niche] (artemnovitckii/claude-animation-skills, MIT): Generates a 3D cartoon 'what if' explainer short in three.js with slow-motion impacts, whip cuts and 1-3 word captions. Generation-only, no footage editing. _Needs: Node, ffmpeg, Playwright, Python venv + ~1 GB local voice/ASR models_  
+  Path: `skills/artemnovitckii-animation/zach-d-films`
 - **chengfeng-visual** [unrated] (Agentchengfeng/chengfeng-videocut-skills, Apache-2.0): Adds visuals to a cut talking-head video: HTML overlay layers on screen recordings (circle key points, full-screen animations, push-ins), bound to subtitle screens and previewed frame by frame.  
   Path: `skills/agentchengfeng-videocut/chengfeng-visual`
 - **explainer-default** [unrated] (Barty-Bart/motion-graphics, MIT): Make a clean 45–90 second product demo video for any software product, rendered from code to MP4 with music. Airy light canvas, short centred lines the camera pushes into, the product's own UI rebuilt and shown up close as it is used (typing, results, tables, clicks), integrations, and a logo close. Use when someone wants a product demo, launch video, feature walkthrough or "how it works" video for an app, SaaS or to  
@@ -450,6 +640,8 @@
   Path: `skills/heygen-hyperframes/motion-doctrine`
 - **object-separation** [unrated] (Barty-Bart/motion-graphics, MIT): Separate a person, product or hand from the background in a video, on the user's own computer with SAM 2. Scans the machine first to pick the right model size, then outputs the same video with the separated subject highlighted in green, plus frame-by-frame masks. Use when someone wants to separate, isolate, cut out or rotoscope something in a video.  
   Path: `skills/barty-bart-motion-graphics/object-separation`
+- **papercut-storyboard** [unrated] (0xS4N4TG/papercut-explainer, MIT): Storyboard a papercut script before any code. Writes the Camera / Cut table, one block per scene with frame-level events on each stressed word, the SFX plan and the proof beat. Use for "storyboard this script" or "plan the camera moves and cuts".  
+  Path: `skills/papercut-explainer/papercut-storyboard`
 - **remotion-to-hyperframes** [unrated] (heygen-com/hyperframes, Apache-2.0): Bring existing video code or footage into HyperFrames and verify it frame by frame against the original - Remotion first, also Motion Canvas, Lottie, Three.js, p5.js, canvas or plain HTML/CSS animation, or renders from Manim, After Effects or Blender. Use to port, convert, migrate or reuse work made with another tool.  
   Path: `skills/heygen-hyperframes/remotion-to-hyperframes`
 - **reverse-any-video** [unrated] (heygen-com/hyperframes, Apache-2.0): Rebuild any video file as an editable HyperFrames project - motion graphics, talking heads, live action or AI-generated footage - checked against the original frame by frame. Use to reverse, recreate, remake, replicate or copy a video, or 「复刻这个视频」「照着这个视频做一个」.  
@@ -461,7 +653,7 @@
 - **vox** [unrated] (Melvynx/video-agent-skills, MIT): Turns one photo into a cinematic paper-collage animation in the style of Vox explainer documentaries (halftone cut-outs with a white scissor border, torn paper, aged paper grain, stop-motion moves, slow camera push-in). Codex generates the paper layers with the user's ChatGPT plan, the real photo is cut out and printed as halftone by code, an HTML page animates everything and is captured to an MP4 (1080x1920 by defau  
   Path: `skills/melvynx-video-agent/vox`
 
-## Hooks, titles, thumbnails & strategy (12)
+## Hooks, titles, thumbnails & strategy (18)
 
 - **editing-coach** [core] (js-commit/video-editing-skills, MIT): Teaching skill with accurate editing fundamentals, audio levels, YouTube render settings, color basics _Needs: none (Resolve optional; contact_sheet/loudness scripts use ffmpeg)_  
   Path: `skills/js-commit-video-editing/editing-coach`
@@ -469,20 +661,32 @@
   Path: `skills/yaxeen-storytelling/storytelling-hooks`
 - **viral-hooks** [core] (rediumvex/viral-hooks-skill, MIT): 100 fill-in hook formulas by 10 psychology triggers with a 3-hook output pattern. _Needs: nothing (markdown)_  
   Path: `skills/rediumvex-viral-hooks/viral-hooks`
+- **write-script** [core] (alisadiq-ai/favstash-ai-video-editing-skills, Apache-2.0): Writes short-form hooks and scripts: locks one viewer, builds 5-second openings (hook, super hook, open loop), shared body with re-hooks, pacing numbers, and a hook-checker script. _Needs: Python for script_check.py; optional FavStash for references_  
+  Path: `skills/favstash-film-looks/write-script`
 - **youtube-thumbnails** [core] (js-commit/video-editing-skills, MIT): The thorough real-footage thumbnail workflow with safe zones and a privacy pass. _Needs: ffmpeg, Pillow (optional), Python_  
   Path: `skills/js-commit-video-editing/youtube-thumbnails`
 - **titles** [useful] (vidmoat/skills, Apache-2.0): Title/lower-third/end-card rules: hold formula, role minimums, entrance/exit durations, kinetic type presets. _Needs: Vidmoat commands (rules portable)_  
   Path: `skills/vidmoat/titles`
 - **video-storytelling** [useful] (nateherkai/herk-edit-kit, MIT): Design philosophy for the visual layer (persistent world, spotlight, open loops, token discipline); good rules, heavy HyperFrames build assumptions _Needs: HyperFrames + GSAP, Node, Playwright, python generators_  
   Path: `skills/nateherk-edit-kit/video-storytelling`
+- **video-structure-analyzer** [useful] (sharon-laicc/viral-video-decomposer, MIT): Breaks a viral short video, link or transcript into a shot-by-shot table, mechanism analysis, reusable structure and a JSON brief for downstream generation agents, with a fixed HTML report style. _Needs: video/link/screenshots or transcript; ffmpeg for frames_  
+  Path: `skills/sharonlaicc-viral-decomposer/video-structure-analyzer`
 - **youtube-release** [useful] (js-commit/video-editing-skills, MIT): Loudness check/fix, titles, description + chapters, paste sheet; never uploads _Needs: ffmpeg, Python; Resolve optional_  
   Path: `skills/js-commit-video-editing/youtube-release`
 - **channel-formula** [niche] (yaxeen/storytelling-skills, MIT): Extracts a channel's winning formula from winners/flops into a private profile _Needs: channel analytics data_  
   Path: `skills/yaxeen-storytelling/channel-formula`
+- **papercut-hook** [niche] (0xS4N4TG/papercut-explainer, MIT): Writes a SAY/WRITE/SHOW/ALIGN hook, scores five variants on six checks and sets the frame-0 title and motion out of the hook. _Needs: none beyond the papercut project_  
+  Path: `skills/papercut-explainer/papercut-hook`
+- **papercut-script** [niche] (0xS4N4TG/papercut-explainer, MIT): Researches facts and writes a 75-95 word script on a 10-beat spine with a banner fact track and staging table. _Needs: web fetch/search_  
+  Path: `skills/papercut-explainer/papercut-script`
+- **papercut-strategy** [niche] (0xS4N4TG/papercut-explainer, MIT): Picks topic, format, audience and comment-keyword funnel for a papercut reel, studies competitors and runs a post-publish autopsy. _Needs: web search; analytics screenshots_  
+  Path: `skills/papercut-explainer/papercut-strategy`
 - **studio-thumbnails** [niche] (js-commit/video-editing-skills, MIT): Drives YouTube Studio Ask Studio and Gemini in a browser for AI thumbnails. _Needs: Claude-in-Chrome, a signed-in YouTube channel and Gemini_  
   Path: `skills/js-commit-video-editing/studio-thumbnails`
 - **titles-and-thumbnails** [niche] (yaxeen/storytelling-skills, MIT): Title formulas and thumbnail concepts; packaging not editing _Needs: none_  
   Path: `skills/yaxeen-storytelling/titles-and-thumbnails`
+- **youtube** [niche] (adityaarsharma/youtube-marketing-skills, MIT): Router for a 21-command YouTube marketing suite (SEO metadata, hooks, thumbnail briefs, scripts, calendar, Shorts ideas), written for WordPress-plugin channels and always pulling live channel data first. _Needs: youtube-analytics MCP, DataForSEO (paid service), optional WordPress publishing credentials_  
+  Path: `skills/adityaarsharma-youtube-marketing/youtube`
 - **youtube-packaging** [unrated] (hassancs91/claude-youtube-editor, MIT): Generates click-optimized YouTube packaging — 3 thumbnail bets under one fixed title, engineered for YouTube's built-in A/B/C thumbnail test, plus a value-forward description, then renders the thumbnails as real images. Use this whenever you want to package a long-form video or turn a video idea into titles and thumbnails. Triggers include how would you package this, title ideas for, thumbnail concept, package this v  
   Path: `skills/hassancs91-youtube-editor/youtube-packaging`
 - **youtube-thumbnail** [unrated] (hassancs91/claude-youtube-editor, MIT): Dedicated YouTube thumbnail generator — interviews you for exactly the style elements you want (environment, text budget, extras, accent color), then renders high-contrast, vibrant, face-consistent thumbnails with Nano Banana Pro and verifies every frame before showing it. Use whenever you want to create, redo, or iterate thumbnail variants for a video — "make a thumbnail", "new version of B", "more realistic", "less  
@@ -549,8 +753,10 @@
 - **wedding-india** [unrated] (Viprasol-Tech/claude-video-editing-skills, MIT): Indian wedding film editor for Claude: sorts multi-day footage by event (Haldi, Mehndi, Sangeet, baraat, pheras or Nikah, vidaai, reception) and cuts a 3-7 min cinematic highlight, per-event 9:16 reels, a fast teaser and a long traditional film, with respectful ritual pacing and titles in Devanagari, Tamil, Gujarati or other Indic scripts. Use when the user says 'edit my shaadi video', 'Indian wedding highlight', 'ma  
   Path: `skills/viprasol-video-studio/wedding-india`
 
-## Style presets (Viprasol look library) (46)
+## Style presets (Viprasol look library) (48)
 
+- **capture-style** [useful] (alisadiq-ai/favstash-ai-video-editing-skills, Apache-2.0): Measures reference videos (cuts/min, shot length, caption position, loudness, grade) and saves a reusable named style recipe for later edits. _Needs: Python 3.10+, OpenCV, ffmpeg, transcription; yt-dlp for reference downloads_  
+  Path: `skills/favstash-film-looks/capture-style`
 - **chapter-pro** [useful] (Viprasol-Tech/claude-video-editing-skills, MIT): Chapter cards, lower thirds, chapters.txt and end screen for 5-60 min YouTube videos; thin on craft numbers _Needs: video-studio-core, ffmpeg_  
   Path: `skills/viprasol-video-studio/chapter-pro`
 - **clip-miner** [useful] (Viprasol-Tech/claude-video-editing-skills, MIT): Short skin and workflow outline for mining 20-60 s clips; superseded by clip-miner-pro. _Needs: video-studio-core_  
@@ -569,6 +775,8 @@
   Path: `skills/viprasol-video-studio/cinematic-phone`
 - **comic-panel** [niche] (Viprasol-Tech/claude-video-editing-skills, MIT): Comic Panel video-editing style for Claude: Comic-book edit: speech-bubble captions, halftone dots, POW/BAM stamps on punchlines. Use for comedy, storytelling, gaming, reactions, kids content. Turns a raw clip into a finished 9:16 edit with the video-studio-core engine (transcribe, auto-cut, motion graphics, sound, grade).  
   Path: `skills/viprasol-video-studio/comic-panel`
+- **copy-video-style** [niche] (jasonc00person/claude-copy-style, MIT): Studies one reference video frame by frame, writes a one-page style card, and renders a 20 s original example in that style; never edits the user's own footage. _Needs: HyperFrames, ffmpeg, Node; fetches reference video links; free sample of a paid community product_  
+  Path: `skills/jasonc00person-copy-style/copy-video-style`
 - **countdown-list** [niche] (Viprasol-Tech/claude-video-editing-skills, MIT): Countdown List video-editing style for Claude: Top-N countdown: a big rank number stamps in for each item with its name in a banner beside it. Use for top 5 / top 10 lists, rankings, tools, tips, product round-ups. Turns a raw clip into a finished 9:16 edit with the video-studio-core engine (transcribe, auto-cut, motion graphics, sound, grade).  
   Path: `skills/viprasol-video-studio/countdown-list`
 - **data-story** [niche] (Viprasol-Tech/claude-video-editing-skills, MIT): Data Story video-editing style for Claude: Analyst look: every number becomes an animated counter or bar chart beside the speaker on a dark grid. Use for finance, business, market updates, research results, any talk with numbers. Turns a raw clip into a finished 16:9 edit with the video-studio-core engine (transcribe, auto-cut, motion graphics, sound, grade).  
@@ -654,3 +862,11 @@
 - **YeJe-cpu/SeeCut** (PolyForm Noncommercial 1.0.0). An editor that watches its own cut: talking-head or AI-avatar video to a finished, effect-styled short (Chinese-focused). Not bundled: commercial use not allowed. Link: https://github.com/YeJe-cpu/SeeCut
 - **naomimetzger/cookbook** (Custom: free to use for your own videos, may not be redistributed). 10 tasteful talking-head edit recipes that render a still first and only render the video after you approve. Not bundled: redistribution not allowed. Use it from the original repo. Link: https://github.com/naomimetzger/cookbook
 - **remotion-dev/skills** (No license file in the skills repo. Remotion itself: free for individuals and organisations up to 3 people, otherwise a paid Company License). Remotion's own official skills (best practices, rendering, captions, audio, 3D, charts, license help). Not bundled (no redistribution licence). Because you run an agency, check Remotion licensing before using Remotion for client work; HyperFrames (Apache-2.0) is an alternative. Link: https://github.com/remotion-dev/skills
+- **JimLiu/baocut** (BaoCut Community License (source-available)). AI video agent with an editable timeline: transcribe, subtitle, translate, dub, cut and animate (27 skills). Not bundled: custom licence restricting redistribution of its code. Link: https://github.com/JimLiu/baocut
+- **0xsline/OpenChatCut** (AGPL-3.0). Local-first conversational video editor with a multi-track timeline and agent skills. Not bundled: copyleft licence; use from the original repo. Link: https://github.com/0xsline/OpenChatCut
+- **pireel/pireel** (AGPL-3.0). Open-source AI video editor (captions, cuts, B-roll, export to Premiere and DaVinci) driven over MCP. Not bundled: copyleft licence. Link: https://github.com/pireel/pireel
+- **openclaw-easy/ViralMint** (AGPL-3.0). Local video pipeline: scout trending videos, download, edit and publish. Not bundled: copyleft licence. Link: https://github.com/openclaw-easy/ViralMint
+- **Fangx-AI/fangxin-cut-skill** (AGPL-3.0 (code) and CC BY-SA 4.0 (docs)). Talking-head and screen-demo cutting: split recordings, choose takes, compare covers. Not bundled: copyleft / share-alike terms. Link: https://github.com/Fangx-AI/fangxin-cut-skill
+- **jtydhr88/screenwriting-skills** (MIT). 27 professional screenwriting and dramaturgy skills. Not bundled: out of scope (screenwriting, not editing). Useful if you want scripting skills. Link: https://github.com/jtydhr88/screenwriting-skills
+- **kangarooking/director-skills** (MIT). Prompt-writing skills for AI video generation (action, emotion, cinematic asset prompts). Removed from the bundle: generation-prompt skills for AI video models, not footage editing. Link: https://github.com/kangarooking/director-skills
+- **alisadiq-ai/favstash-ai-video-editing-skills (two skills removed)** (Apache-2.0). Cloud posting, scheduling and idea-finding skills. publish-and-analyze and find-ideas removed: they depend on a paid cloud service and publish-and-analyze advises altering reposts to dodge platform duplicate detection. The other FavStash skills stay in the bundle. Link: https://github.com/alisadiq-ai/favstash-ai-video-editing-skills
