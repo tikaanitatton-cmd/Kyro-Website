@@ -32,3 +32,6 @@ A glTF model with PBR materials (clearcoat, metal flakes, transmission glass) li
 
 ## Licences
 three.js MIT. Car: Khronos "Car Concept" (CC BY 4.0; source model CC0 by Unity Fan): keep `ATTRIBUTION.md` and give credit when asked. Music is the user's and is never committed.
+
+## Type behind the subject (depth-layered text)
+Put giant words *inside* the 3D scene as a camera-facing plane (CanvasTexture, `toneMapped:false`, `fog:false`, `depthWrite:false`, `renderOrder:-1`) placed `behind` metres past the camera target along the view ray, scaled to fill the frame width at that depth. The car then occludes the letters naturally. Frame the car in the lower half (aim the target above it) and set the plane's screen offset so the car's top edge overlaps the bottom of the words. Use this for hero/wide shots; keep normal front captions on macro shots. See `example/car-3d/index.html` (`TXT`, `texts`, shot fields 11-13).
