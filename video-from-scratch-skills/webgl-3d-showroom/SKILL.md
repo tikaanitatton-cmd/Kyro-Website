@@ -42,3 +42,6 @@ Put giant words *inside* the 3D scene as a camera-facing plane (CanvasTexture, `
 - `EffectComposer` (HalfFloat target, samples 4) -> RenderPass -> **sanitise pass** -> UnrealBloom (threshold 1.4, strength .22) -> OutputPass. **Always add the sanitise pass** (`isnan/isinf -> 0`, clamp 5): without it bloom spread NaN pixels into large black rectangles. Call `gl.finish()` after render.
 - Soften flake normal (`normalScale` .35) or macros look like glitter. Avoid interior shots on stylised models: they read as game assets.
 - Limit: a CC-BY concept model still reads as CGI. For true photographic realism use the client's real footage.
+
+## Camera realism (v4)
+Depth of field (`BokehPass`, focus = camera-to-target distance, wider aperture on macros), handheld shake (summed sines, deterministic), radial chromatic aberration pass before `OutputPass`, subtle orange-peel clearcoat normal (scale about .12; stronger looks like gravel), dark blurred HDRI as background (intensity about .01-.02; brighter washes out contrast). DOF roughly adds 50% render time.

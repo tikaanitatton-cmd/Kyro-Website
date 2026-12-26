@@ -51,6 +51,7 @@ import {EffectComposer} from './vendor/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from './vendor/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from './vendor/addons/postprocessing/UnrealBloomPass.js';
 import {ShaderPass} from './vendor/addons/postprocessing/ShaderPass.js';
+import {BokehPass} from './vendor/addons/postprocessing/BokehPass.js';
 import {OutputPass} from './vendor/addons/postprocessing/OutputPass.js';
 
 // ---------- timing (all from analysis of the track: BPM 81.05, drop at 2.961 s of the window) ----------
@@ -81,12 +82,14 @@ function studio(){
 const pm=new THREE.PMREMGenerator(r);
 const HDR=new URLSearchParams(location.search).get('hdr')||'studio_small_09';
 const hdr=await new RGBELoader().loadAsync('./assets/'+HDR+'.hdr'); hdr.mapping=THREE.EquirectangularReflectionMapping;
-scene.environment=pm.fromEquirectangular(hdr).texture;   // real photographed studio (Poly Haven, CC0)
+scene.environment=pm.fromEquirectangular(hdr).texture; scene.background=hdr; scene.backgroundBlurriness=0.5; scene.backgroundIntensity=0.1;   // real photographed studio (Poly Haven, CC0)
 r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap;
 const rt=new THREE.WebGLRenderTarget(W,H,{type:THREE.HalfFloatType,samples:+(new URLSearchParams(location.search).get('ms')??4)});
 const composer=new EffectComposer(r,rt); composer.setSize(W,H); composer.addPass(new RenderPass(scene,cam));
+const bokeh=new BokehPass(scene,cam,{focus:6,aperture:0.0004,maxblur:0.014}); composer.addPass(bokeh);
 const bloom=new UnrealBloomPass(new THREE.Vector2(W,H),0.22,0.5,1.4); composer.addPass(new ShaderPass({uniforms:{tDiffuse:{value:null}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D tDiffuse;varying vec2 vUv;void main(){vec4 c=texture2D(tDiffuse,vUv);if(any(isnan(c))||any(isinf(c))) c=vec4(0.,0.,0.,1.);gl_FragColor=vec4(clamp(c.rgb,0.,5.),1.);}'}));
-if(new URLSearchParams(location.search).get('bloom')!=='0') composer.addPass(bloom); composer.addPass(new OutputPass());
+if(new URLSearchParams(location.search).get('bloom')!=='0') composer.addPass(bloom); composer.addPass(new ShaderPass({uniforms:{tDiffuse:{value:null}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D tDiffuse;varying vec2 vUv;void main(){vec2 d=(vUv-.5);float k=dot(d,d)*0.012;float r=texture2D(tDiffuse,vUv+d*k*1.6).r;float g=texture2D(tDiffuse,vUv).g;float b=texture2D(tDiffuse,vUv-d*k*1.6).b;gl_FragColor=vec4(r,g,b,1.);}'}));
+composer.addPass(new OutputPass());
 
 // ---------- textures: swirl marks + water beads as clearcoat normal maps ----------
 function heightToNormal(h,size,strength){
@@ -116,7 +119,10 @@ function beadTex(){
     for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const dx=x-cx,dy=y-cy,q=1-(dx*dx+dy*dy)/(rad*rad);if(q>0){const v=Math.sqrt(q)*rad*.55;const xi=(x+S)%S,yi=(y+S)%S;if(v>h[yi*S+xi])h[yi*S+xi]=v;}}}
   return heightToNormal(h,S,2.4);
 }
-const swirl=swirlTex(), beads=beadTex();
+function peelTex(){const S=512,R=rnd(21),h=new Float32Array(S*S);for(let i=0;i<S*S;i++)h[i]=R();
+  for(let pass=0;pass<3;pass++){const o=new Float32Array(S*S);for(let y=0;y<S;y++)for(let x=0;x<S;x++){let a=0;for(let k=-1;k<=1;k++)for(let l=-1;l<=1;l++)a+=h[((y+k+S)%S)*S+((x+l+S)%S)];o[y*S+x]=a/9;}h.set(o);}
+  let mn=1,mx=0;for(const v of h){if(v<mn)mn=v;if(v>mx)mx=v;}for(let i=0;i<S*S;i++)h[i]=(h[i]-mn)/(mx-mn);return heightToNormal(h,S,2.2);}
+const swirl=swirlTex(), beads=beadTex(), peel=peelTex();
 
 // ---------- model ----------
 const gltf=await new GLTFLoader().loadAsync('./assets/car.glb');
@@ -180,6 +186,7 @@ const colDull=new THREE.Color(0x1c2230), colGloss=new THREE.Color(0x06101f);
 function update(t){
   const s=shotAt(t), p=Math.min(1,Math.max(0,(t-s[0])/(s[1]-s[0]))), e=ease[s[8]](p);
   cam.position.lerpVectors(V(s[2]),V(s[3]),e); const tg=new THREE.Vector3().lerpVectors(V(s[4]),V(s[5]),e); cam.lookAt(tg);
+  const sh=0.010*(t>=DROP?1.5:1); cam.position.x+=Math.sin(t*7.3)*sh+Math.sin(t*17.9)*sh*.35; cam.position.y+=Math.sin(t*5.1+1)*sh*.8+Math.sin(t*13.3)*sh*.3; cam.position.z+=Math.sin(t*6.2+2)*sh*.6; tg.x+=Math.sin(t*9.1)*sh*.5; tg.y+=Math.sin(t*8.3+.5)*sh*.4; cam.lookAt(tg);
   let fov=s[6]+(s[7]-s[6])*e; 
   // beat pulse after the drop, heartbeat before
   const ph=(t-DROP+100*B)%B; if(t>=DROP) fov*=1-0.035*Math.exp(-ph*7);
@@ -196,17 +203,18 @@ function update(t){
     o.mesh.position.copy(cam.position).addScaledVector(fwd,dist).addScaledVector(up,hv*s[12]); o.mesh.quaternion.copy(cam.quaternion); o.mesh.scale.set(w,w/o.aspect,1);
     o.mesh.material.opacity=Math.min(1,(t-s[0])/0.08); }
   // environment rotation = moving strip reflections
-  scene.environmentRotation.y=s[9]+(s[10]-s[9])*e; mirror.visible=true;
+  scene.environmentRotation.y=s[9]+(s[10]-s[9])*e; scene.backgroundRotation.y=scene.environmentRotation.y;
+  bokeh.uniforms.focus.value=tg.distanceTo(cam.position); bokeh.uniforms.aperture.value=(tg.distanceTo(cam.position)<3?0.0016:0.0005); bokeh.uniforms.maxblur.value=0.016; mirror.visible=true;
   const post=t>=DROP;
-  scene.environmentIntensity=post?1.25:0.55; scene.backgroundIntensity=1;
+  scene.environmentIntensity=post?1.25:0.55; scene.backgroundIntensity=post?0.022:0.012;
   rimO.intensity=post?3.2:0.0; rimC.intensity=post?2.6:0.5; key.intensity=post?1.2:0.9;
   // paint state
   const beadState=false;
   for(const m of paints){
     if(!post){ m.roughness=0.62; m.clearcoat=0.55; m.clearcoatRoughness=0.55; m.clearcoatNormalMap=swirl; m.clearcoatNormalScale.set(1.8,1.8); m.color.copy(colDull); }
     else if(beadState){ m.roughness=0.2; m.clearcoat=1; m.clearcoatRoughness=0.02; m.clearcoatNormalMap=beads; m.clearcoatNormalScale.set(1.0,1.0); m.color.copy(colGloss); }
-    else { m.roughness=0.2; m.clearcoat=1; m.clearcoatRoughness=0.02; m.clearcoatNormalScale.set(0,0); m.color.copy(colGloss); }
-    const rep=(!post)?3.0:(beadState?26.0:1);
+    else { m.roughness=0.2; m.clearcoat=1; m.clearcoatRoughness=0.02; m.clearcoatNormalMap=peel; m.clearcoatNormalScale.set(0.12,0.12); m.color.copy(colGloss); }
+    const rep=(!post)?3.0:(beadState?26.0:18);
     for(const k of ['clearcoatNormalMap']) if(m[k]){ m[k].repeat.set(rep,rep); }
   }
   r.toneMappingExposure=post?1.05:0.9;
