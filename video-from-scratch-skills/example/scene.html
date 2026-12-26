@@ -1,72 +1,177 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=1080,height=1920">
-<title>Vertical ad template (9:16, 12 s)</title>
+<!doctype html><html><head><meta charset="utf-8"><title>Detailing ad (9:16, 15 s) - drawn car, gloss sweep, water beads</title>
 <style>
-  /* Safe zone: keep text between 13% and 75% of height (y 250-1440) and out of the right 14% (x > 930). */
-  :root{--bg:#0b0d12;--ink:#f5f7fa;--accent:#ff5a1f;--muted:#9aa4b2;--font:'Inter','Helvetica Neue',Arial,sans-serif}
+  :root{--bg:#07090d;--ink:#f4f6f9;--accent:#ff5a1f;--cyan:#5fd0ff;--muted:#8d97a6;--font:'Inter','Helvetica Neue',Arial,sans-serif}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font)}
+  .abs{position:absolute}
+  #bg{position:absolute;inset:-100px;background:
+     radial-gradient(70% 38% at 50% 62%,#1b2b44 0%,transparent 70%),
+     radial-gradient(50% 30% at 85% 10%,#3a1a10 0%,transparent 70%),
+     linear-gradient(#090c12,#05070a)}
+  #floor{left:-100px;right:-100px;top:1140px;height:900px;background:linear-gradient(#0e1623,#05070a 75%);}
+  #glow{left:90px;top:1100px;width:900px;height:120px;border-radius:50%;background:radial-gradient(closest-side,#5fd0ff55,transparent);filter:blur(10px)}
+  #carwrap{left:0;top:760px;width:1080px;height:420px;transform-origin:50% 62%}
+  svg{overflow:visible}
+  .t{position:absolute;left:70px;right:70px;font-weight:900;letter-spacing:-.035em;line-height:.92;text-transform:uppercase}
+  .kick{position:absolute;left:74px;font-weight:800;font-size:36px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+  .w{display:inline-block;margin-right:.18em}
+  .chip{position:absolute;left:70px;right:70px;height:112px;border-radius:28px;background:#ffffff0f;border:2px solid #ffffff22;display:flex;align-items:center;font-size:50px;font-weight:700;padding-left:36px;backdrop-filter:none}
+  .chip i{display:inline-block;width:56px;height:56px;border-radius:50%;background:var(--accent);margin-right:28px;position:relative;flex:none}
+  .chip i:after{content:"";position:absolute;left:19px;top:10px;width:14px;height:28px;border:solid #fff;border-width:0 6px 6px 0;transform:rotate(45deg)}
+  #cta{left:70px;right:70px;top:1480px;height:150px;border-radius:40px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:900;letter-spacing:-.01em;box-shadow:0 20px 60px #ff5a1f66}
   .scene{position:absolute;inset:0;display:none}
-  .bg{position:absolute;inset:-120px;background:radial-gradient(60% 40% at 30% 25%,#26324a 0%,transparent 70%),radial-gradient(50% 40% at 80% 80%,#3a1d12 0%,transparent 70%),var(--bg)}
-  .stack{position:absolute;left:90px;right:150px;top:520px}
-  .kicker{font-size:40px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
-  h1{font-size:128px;line-height:1.02;font-weight:800;letter-spacing:-.02em;margin-top:28px}
-  h1 .w{display:inline-block;margin-right:.22em}
-  p.sub{font-size:52px;line-height:1.25;color:var(--muted);margin-top:40px}
-  .big{font-size:300px;font-weight:800;color:var(--accent);letter-spacing:-.04em}
-  .label{font-size:54px;color:var(--ink);margin-top:10px}
-  .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:64px;padding:34px 64px;border-radius:24px;margin-top:60px}
-  .bar{position:absolute;left:90px;top:110px;height:6px;width:900px;background:#ffffff22;border-radius:3px}
-  .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);border-radius:3px}
-  #caps{position:absolute;left:90px;right:150px;top:1230px;text-align:center;font:800 88px Inter,sans-serif;line-height:1.1}
-  .cw{color:#fff;text-shadow:0 4px 18px #000b}.cw.on{color:var(--accent)}
+  #bar{left:70px;top:90px;width:940px;height:6px;border-radius:3px;background:#ffffff1c}
+  #bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);border-radius:3px}
+  #flash{inset:0;background:#fff;opacity:0}
 </style></head><body>
-<div class="bg" id="bg"></div>
-<div class="bar"><i id="prog"></i></div>
+<div id="bg" class="abs"></div><div id="floor" class="abs"></div><div id="glow" class="abs"></div>
+<div id="bar" class="abs"><i id="prog"></i></div>
 
-<!-- Scene 1: hook 0-3.2 s -->
-<section class="scene" id="s1"><div class="stack">
-  <div class="kicker" id="k1">Melbourne drivers</div>
-  <h1 id="h1"><span class="w">Your</span><span class="w">paint</span><span class="w">is</span><span class="w">aging</span><span class="w">fast.</span></h1>
-</div></section>
+<div id="carwrap" class="abs">
+<svg width="1080" height="420" viewBox="-45 -30 990 360">
+  <defs>
+    <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7d8fb0"/><stop offset=".18" stop-color="#34425e"/><stop offset=".42" stop-color="#121a2a"/><stop offset=".5" stop-color="#05070c"/><stop offset=".56" stop-color="#3b5a8a"/><stop offset=".8" stop-color="#15213a"/><stop offset="1" stop-color="#0c1220"/></linearGradient>
+    <linearGradient id="paintDull" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3f48"/><stop offset="1" stop-color="#262a31"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3a52"/><stop offset="1" stop-color="#0d121b"/></linearGradient>
+    <linearGradient id="sweepG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fadeRefl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <mask id="reflMask"><rect x="-100" y="0" width="1200" height="260" fill="url(#fadeRefl)"/></mask>
+    <clipPath id="bodyClip"><path id="bodyP" d="M40,215 C40,190 75,180 140,172 L255,158 C300,108 365,78 470,78 C575,78 640,100 690,148 L775,162 C835,170 860,186 860,212 L860,232 L40,232 Z"/></clipPath>
+    <radialGradient id="bead" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".25" stop-color="#bfe9ff" stop-opacity=".55"/><stop offset="1" stop-color="#5fd0ff" stop-opacity=".18"/></radialGradient>
+  </defs>
+  <g id="car">
+    <!-- body -->
+    <use href="#bodyP"/>
+    <path d="M40,215 C40,190 75,180 140,172 L255,158 C300,108 365,78 470,78 C575,78 640,100 690,148 L775,162 C835,170 860,186 860,212 L860,232 L40,232 Z" fill="url(#paintDull)" id="dull"/>
+    <path d="M40,215 C40,190 75,180 140,172 L255,158 C300,108 365,78 470,78 C575,78 640,100 690,148 L775,162 C835,170 860,186 860,212 L860,232 L40,232 Z" fill="url(#paint)" id="gloss"/>
+    <g clip-path="url(#bodyClip)">
+      <!-- body line + shoulder highlight -->
+      <path d="M70,186 C300,176 560,170 840,190" stroke="#ffffff" stroke-opacity="0" stroke-width="5" fill="none" id="shoulder"/>
+      <path d="M280,150 C340,118 400,104 470,104" stroke="#bfe9ff" stroke-opacity="0" stroke-width="5" fill="none" id="roofHi"/>
+      <rect x="40" y="214" width="820" height="18" fill="#05070a" opacity=".55"/>
+      <!-- swirl marks (visible while paint is dull) -->
+      <g id="swirls" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"></g>
+      <!-- water beads -->
+      <g id="beads"></g>
+      <!-- sweep highlight -->
+      <rect id="sweep" x="-160" y="0" width="150" height="260" fill="url(#sweepG)" transform="skewX(-22)"/>
+    </g>
+    <!-- windows -->
+    <path d="M285,156 C320,116 372,96 440,95 L440,156 Z" fill="url(#glass)"/>
+    <path d="M458,95 C540,96 600,112 648,152 L648,156 L458,156 Z" fill="url(#glass)"/>
+    <!-- lights -->
+    <path d="M826,176 L856,184 L858,200 L828,196 Z" fill="#dff4ff" id="head"/>
+    <path d="M44,196 L72,190 L70,204 L44,208 Z" fill="#ff3b3b" id="tail"/>
+    <!-- wheels -->
+    <g id="wheels">
+      <circle cx="215" cy="232" r="58" fill="#06080c"/><circle cx="215" cy="232" r="38" fill="#171c25" stroke="#4a5568" stroke-width="3"/>
+      <circle cx="215" cy="232" r="9" fill="#6b7686"/>
+      <circle cx="690" cy="232" r="58" fill="#06080c"/><circle cx="690" cy="232" r="38" fill="#171c25" stroke="#4a5568" stroke-width="3"/>
+      <circle cx="690" cy="232" r="9" fill="#6b7686"/>
+    </g>
+  </g>
+  <!-- floor reflection -->
+  <g transform="translate(0,464) scale(1,-1)" mask="url(#reflMask)" opacity=".5"><use href="#car"/></g>
+</svg>
+</div>
 
-<!-- Scene 2: proof / stat 3.2-7.6 s -->
-<section class="scene" id="s2"><div class="stack">
-  <div class="kicker">The problem</div>
-  <div class="big" id="num">0</div>
-  <div class="label" id="lab">Placeholder statistic: replace with a verified client number</div>
-</div></section>
+<!-- SCENE 1 hook 0-3.6 -->
+<section class="scene" id="s1">
+  <div class="kick" id="k1" style="top:250px">Melbourne drivers</div>
+  <div class="t" id="h1" style="top:320px;font-size:215px"><span class="w">Swirl</span><br><span class="w" style="color:var(--accent)">marks?</span></div>
+</section>
+<!-- S1 support line -->
+<section class="scene" id="s1b"><div class="t" id="h1b" style="top:1420px;font-size:60px;font-weight:600;letter-spacing:-.01em;line-height:1.15;color:var(--muted);text-transform:none">Every wash leaves a few more.<br>Your paint shows every one.</div></section>
+<!-- SCENE 2 fix 3.6-8.2 -->
+<section class="scene" id="s2">
+  <div class="kick" id="k2" style="top:250px">The fix</div>
+  <div class="t" id="h2" style="top:320px;font-size:150px"><span class="w">Paint</span><br><span class="w" style="color:var(--cyan)">corrected.</span></div>
+  <div class="t" id="h2b" style="top:1420px;font-size:120px"><span class="w">Then</span> <span class="w" style="color:var(--cyan)">sealed.</span></div>
+</section>
+<!-- SCENE 3 services 8.2-11.6 -->
+<section class="scene" id="s3">
+  <div class="kick" id="k3" style="top:250px">What we do</div>
+  <div class="t" id="h3" style="top:320px;font-size:128px"><span class="w">Gloss.</span><br><span class="w">Protection.</span></div>
+  <div class="chip" id="c1" style="top:1330px"><i></i>Paint correction</div>
+  <div class="chip" id="c2" style="top:1470px"><i></i>Ceramic coating</div>
+  <div class="chip" id="c3" style="top:1610px"><i></i>Interior detailing</div>
+</section>
+<!-- SCENE 4 CTA 11.6-15 -->
+<section class="scene" id="s4">
+  <div class="kick" id="k4" style="top:250px">Your Brand Name</div>
+  <div class="t" id="h4" style="top:320px;font-size:128px"><span class="w">Book</span><br><span class="w" style="color:var(--accent)">your detail.</span></div>
+  <div class="abs" id="cta">GET A FREE QUOTE</div>
+  <div class="abs" id="phone" style="left:70px;right:70px;top:1670px;text-align:center;font-size:48px;font-weight:700;color:var(--muted)">0400 000 000 &nbsp;·&nbsp; Your Suburb</div>
+</section>
+<div id="flash" class="abs"></div>
 
-<!-- Scene 3: offer + CTA 7.6-12 s -->
-<section class="scene" id="s3"><div class="stack">
-  <div class="kicker">The fix</div>
-  <h1 id="h3">Protect it before it shows.</h1>
-  <p class="sub" id="sub3">One sentence of client-supplied proof goes here.</p>
-  <div class="btn" id="cta">Book a free quote</div>
-</div></section>
-
-<div id="caps"></div>
 <script src="../html-video-engine/scripts/engine.js"></script>
-<script src="../html-video-engine/scripts/captions.js"></script>
 <script>
-  const T=Timeline({duration:12});
-  T.show('#s1',0,3.2).show('#s2',3.2,7.6).show('#s3',7.6,12);
-  // background drift (pure function of t)
-  T.on(t=>{ const bg=document.getElementById('bg'); bg.style.transform=`translate(${Math.sin(t*.4)*40}px,${Math.cos(t*.3)*40}px) scale(${1.08+Math.sin(t*.2)*.03})`;
-            document.getElementById('prog').style.width=(t/12*100)+'%'; });
-  // scene 1
-  T.to('#k1',{opacity:1,y:0},0.1,0.5,{from:{opacity:0,y:20}});
-  T.stagger('#h1 .w',{opacity:1,y:0},0.25,0.5,0.12,{from:{opacity:0,y:70},ease:'expoOut'});
-  T.to('#s1',{opacity:0},3.0,0.2,{from:{opacity:1}});
-  // scene 2
-  T.to('#s2',{opacity:1},3.2,0.2,{from:{opacity:0}});
-  T.counter('#num',0,64,3.4,1.6,{suffix:'%',ease:'expoOut'});
-  T.to('#lab',{opacity:1,y:0},4.2,0.6,{from:{opacity:0,y:30}});
-  T.to('#s2',{opacity:0},7.4,0.2,{from:{opacity:1}});
-  // scene 3
-  T.to('#s3',{opacity:1},7.6,0.2,{from:{opacity:0}});
-  T.to('#h3',{opacity:1,y:0},7.7,0.6,{from:{opacity:0,y:50},ease:'expoOut'});
-  T.to('#sub3',{opacity:1,y:0},8.4,0.6,{from:{opacity:0,y:30}});
-  T.to('#cta',{opacity:1,scale:1},9.2,0.5,{from:{opacity:0,scale:.8},ease:'backOut'});
-  const words=[{"w": "Your", "s": 0.3, "e": 0.661}, {"w": "paint", "s": 0.661, "e": 1.022}, {"w": "is", "s": 1.022, "e": 1.383}, {"w": "aging", "s": 1.383, "e": 2.106}, {"w": "fast.", "s": 2.106, "e": 2.781}, {"w": "Protect", "s": 7.7, "e": 8.31}, {"w": "it", "s": 8.31, "e": 8.615}, {"w": "before", "s": 8.615, "e": 9.224}, {"w": "it", "s": 9.224, "e": 9.529}, {"w": "shows.", "s": 9.529, "e": 10.099}, {"w": "Book", "s": 10.4, "e": 10.669}, {"w": "a", "s": 10.669, "e": 10.938}, {"w": "free", "s": 10.938, "e": 11.208}, {"w": "quote.", "s": 11.208, "e": 11.711}]; T.on(Captions({words,el:"#caps",maxWords:3,maxChars:18}));
+  const DUR=15, T=Timeline({duration:DUR});
+  function rnd(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  const R=rnd(11), NS='http://www.w3.org/2000/svg';
+  // swirl marks: many thin arcs
+  const sw=document.getElementById('swirls');
+  for(let i=0;i<46;i++){const cx=120+R()*700,cy=120+R()*100,r=14+R()*46,a0=R()*6.28,a1=a0+1.4+R()*2.2;
+    const p=document.createElementNS(NS,'path');p.setAttribute('d',`M${cx+r*Math.cos(a0)},${cy+r*Math.sin(a0)} A${r},${r*0.55} 0 0 1 ${cx+r*Math.cos(a1)},${cy+r*Math.sin(a1)}`);p.setAttribute('stroke-opacity',(.18+R()*.45).toFixed(2));sw.appendChild(p);}
+  // water beads
+  const bd=document.getElementById('beads'); const beads=[];
+  for(let i=0;i<120;i++){const x=300+R()*400,y=92+R()*100,r=2.5+R()*6.5;
+    const c=document.createElementNS(NS,'circle');c.setAttribute('cx',x.toFixed(1));c.setAttribute('cy',y.toFixed(1));c.setAttribute('r',r.toFixed(1));c.setAttribute('fill','url(#bead)');c.setAttribute('stroke','#dff4ff');c.setAttribute('stroke-opacity','.35');c.setAttribute('class','bead');c.style.transformOrigin=`${x}px ${y}px`;bd.appendChild(c);}
+  // scenes
+  T.show('#s1',0,3.6).show('#s1b',0,3.6).show('#s2',3.6,8.2).show('#s3',8.2,11.6).show('#s4',11.6,15);
+  // background life + camera push + progress
+  T.on(t=>{
+    document.getElementById('prog').style.width=(t/DUR*100)+'%';
+    document.getElementById('bg').style.transform=`translate(${Math.sin(t*.35)*30}px,${Math.cos(t*.27)*24}px)`;
+    const s=1.0+t*0.012+Math.sin(t*.5)*.004, cw=document.getElementById('carwrap');
+    cw.style.transform=`translateY(${Math.sin(t*.8)*4}px) scale(${s})`;
+    // soft light streak on floor
+    document.getElementById('glow').style.opacity=.55+.25*Math.sin(t*1.3);
+    // dull -> gloss: gloss paint opacity driven by sweep progress
+    const g=Math.min(1,Math.max(0,(t-3.2)/1.4)); document.getElementById('gloss').style.opacity=g; document.getElementById('shoulder').setAttribute('stroke-opacity',(.75*g).toFixed(3)); document.getElementById('roofHi').setAttribute('stroke-opacity',(.8*g).toFixed(3));
+    document.getElementById('swirls').style.opacity=1-Math.min(1,Math.max(0,(t-3.4)/1.0));
+    // screen shake on the hook slam and the CTA land
+    const k=Math.max(0,1-(t-.7)/.25)*(t>.7)+Math.max(0,1-(t-12.2)/.25)*(t>12.2);
+    document.body.style.transform=k>0?`translate(${Math.sin(t*120)*9*k}px,${Math.cos(t*95)*7*k}px)`:'none';
+  });
+  // car entrance
+  T.to('#carwrap',{opacity:1},0,0.6,{from:{opacity:0}});
+  // S1
+  T.to('#k1',{opacity:1,x:0},0.1,0.4,{from:{opacity:0,x:-30}});
+  T.to('#h1 .w',{opacity:1,scale:1,y:0},0.3,0.45,{from:{opacity:0,scale:1.5,y:-40},ease:'backOut',delayEach:0.4});
+  T.to('#h1b',{opacity:1,y:0},1.7,0.6,{from:{opacity:0,y:30}});
+  T.to('#s1b',{opacity:0},3.35,0.25,{from:{opacity:1},ease:'easeIn'});
+  T.to('#s1',{opacity:0},3.35,0.25,{from:{opacity:1},ease:'easeIn'});
+  // flash on the sweep
+  T.to('#flash',{opacity:.0},0,0.01,{from:{opacity:0}});
+  // sweep across the car
+  T.to('#sweep',{x:1300},3.1,1.3,{from:{x:0},ease:'easeInOut'});
+  T.to('#flash',{opacity:0.0},3.6,0.01,{from:{opacity:0}});
+  // S2
+  T.to('#s2',{opacity:1},3.6,0.2,{from:{opacity:0}});
+  T.to('#k2',{opacity:1,x:0},3.7,0.4,{from:{opacity:0,x:-30}});
+  T.to('#h2 .w',{opacity:1,y:0},3.75,0.55,{from:{opacity:0,y:90},ease:'expoOut',delayEach:0.22});
+  T.to('#h2b .w',{opacity:1,y:0},5.9,0.5,{from:{opacity:0,y:60},ease:'expoOut',delayEach:0.18});
+  T.to('.bead',{scale:1,opacity:1},4.7,0.45,{from:{scale:0,opacity:0},ease:'backOut',delayEach:0.03});
+  T.to('#s2',{opacity:0},8.0,0.2,{from:{opacity:1},ease:'easeIn'});
+  // S3
+  T.to('#s3',{opacity:1},8.2,0.2,{from:{opacity:0}});
+  T.to('#k3',{opacity:1,x:0},8.3,0.4,{from:{opacity:0,x:-30}});
+  T.to('#h3 .w',{opacity:1,y:0},8.35,0.55,{from:{opacity:0,y:90},ease:'expoOut',delayEach:0.2});
+  T.to('#c1',{opacity:1,x:0},8.9,0.55,{from:{opacity:0,x:-420},ease:'expoOut'});
+  T.to('#c2',{opacity:1,x:0},9.35,0.55,{from:{opacity:0,x:420},ease:'expoOut'});
+  T.to('#c3',{opacity:1,x:0},9.8,0.55,{from:{opacity:0,x:-420},ease:'expoOut'});
+  T.to('#s3',{opacity:0},11.4,0.2,{from:{opacity:1},ease:'easeIn'});
+  // S4
+  T.to('#s4',{opacity:1},11.6,0.2,{from:{opacity:0}});
+  T.to('#k4',{opacity:1,x:0},11.7,0.4,{from:{opacity:0,x:-30}});
+  T.to('#h4 .w',{opacity:1,y:0},11.75,0.55,{from:{opacity:0,y:90},ease:'expoOut',delayEach:0.2});
+  T.to('#cta',{opacity:1,scale:1},12.3,0.5,{from:{opacity:0,scale:.7},ease:'backOut'});
+  T.to('#cta',{scale:1.05},13.1,0.45,{from:{scale:1},ease:'easeInOut'});
+  T.to('#cta',{scale:1},13.55,0.45,{from:{scale:1.05},ease:'easeInOut'});
+  T.to('#phone',{opacity:1},12.8,0.5,{from:{opacity:0}});
   T.ready();
 </script></body></html>

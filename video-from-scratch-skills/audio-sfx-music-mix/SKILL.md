@@ -28,7 +28,7 @@ Rule: no more than one SFX per 0.4 s; silence between is part of the design.
 | Music under voice | -22 dB, ducked a further 6-10 dB by the voice (sidechain) |
 | Music with no voice | raise about 6 dB |
 | SFX | -8 to -14 dB; hits can be -6 |
-Targets: **-14 LUFS integrated** for Reels/TikTok/Shorts/YouTube, -16 for podcasts and long talks, true peak at or below -1.5 dBTP. The script runs `loudnorm` (aimed 1.5 LU hot) then a hard limiter at -1.5 dBFS, so the final lands near target; single-pass can still be 1-2 LU off, so always verify.
+Targets: **-14 LUFS integrated** for Reels/TikTok/Shorts/YouTube, -16 for podcasts and long talks, true peak at or below -1.5 dBTP. The script runs `loudnorm` (aimed 1 LU hot) then a hard limiter at about -2.4 dBFS (AAC encoding adds overshoot), so the final lands near target; single-pass can still be 1-2 LU off, so always verify.
 
 ## Verify
 `ffmpeg -i final.wav -af ebur128=peak=true -f null - 2>&1 | grep -E "I:|Peak:"`. If more than 1.5 LU from target, run the two-pass loudnorm (measure, then apply `measured_I/TP/LRA/thresh` values).

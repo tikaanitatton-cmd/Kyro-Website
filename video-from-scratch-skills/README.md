@@ -20,4 +20,4 @@ Install: copy the skill folders into `~/.claude/skills/` (or your agent's skills
 
 Requirements: Node 18+, `playwright` with Chromium, ffmpeg/ffprobe, Python 3 with numpy. Optional: faster-whisper (word timings), piper-tts (local voice).
 
-See `example/` for a complete worked project (script, scene, words, audio cues, rendered `out.mp4`). Rebuild it with `bash example/build.sh`.
+See `example/` for a finished 15 s ad (script, scene, cues, rendered `out.mp4`). Rebuild with `bash example/build.sh`. Quality bar: a full-frame layout, one hero visual (here a drawn car), a visible transformation, headlines sized so the longest word fits (about 0.68 em per uppercase character), timed SFX, and no placeholder wording shown on screen except the brand/phone/suburb slots.

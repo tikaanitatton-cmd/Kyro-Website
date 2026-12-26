@@ -1,9 +1,10 @@
-# Example: 12 s vertical ad (placeholder content)
-Brief: generic detailing promo; stat and proof are PLACEHOLDERS, not real claims.
-| # | Time | VO | On-screen | Visual | Sound |
-|---|---|---|---|---|---|
-| 1 | 0-3.2 | Your paint is aging fast. | YOUR PAINT IS AGING FAST. | word stagger | whoosh 0.2 |
-| 2 | 3.2-7.6 | [CLIENT STAT] | 64% count-up | counter | hit 3.2 |
-| 3 | 7.6-12 | Protect it before it shows. Book a free quote. | CTA | button pop | ding 9.3 |
-Placeholders: the 64% statistic and its label; the proof sentence; business name/phone.
-Voice: none recorded. Captions show the VO lines of scenes 1 and 3 (scene 2 is the placeholder stat, so no caption); timings are estimated per line; music + SFX synthesised.
+# Example: 15 s vertical ad for a detailing business (demo content)
+Storyboard (no voice-over; designed to work with sound off). Services, hook line, brand, phone and suburb are PLACEHOLDERS to replace with client facts.
+| # | Time | On-screen | Visual | Sound |
+|---|---|---|---|---|
+| 1 | 0-3.6 | SWIRL MARKS? / "Every wash leaves a few more..." | dull paint with visible swirls, slam-in headline + screen shake | hit x2 |
+| 2 | 3.6-8.2 | PAINT CORRECTED. THEN SEALED. | light sweep turns the paint glossy, swirls vanish, water beads form | whoosh, ding, pops |
+| 3 | 8.2-11.6 | GLOSS. PROTECTION. + 3 service chips | chips slide in alternating sides | clicks, riser |
+| 4 | 11.6-15 | BOOK YOUR DETAIL. GET A FREE QUOTE | CTA pops and pulses, phone + suburb | hit + ding |
+Placeholders: "Your Brand Name", "0400 000 000", "Your Suburb", the three service chips, the "Melbourne drivers" kicker.
+The car is drawn in SVG as a stand-in for the client's real photos; swap real photos in for production (see photo-to-video).
