@@ -35,3 +35,10 @@ three.js MIT. Car: Khronos "Car Concept" (CC BY 4.0; source model CC0 by Unity F
 
 ## Type behind the subject (depth-layered text)
 Put giant words *inside* the 3D scene as a camera-facing plane (CanvasTexture, `toneMapped:false`, `fog:false`, `depthWrite:false`, `renderOrder:-1`) placed `behind` metres past the camera target along the view ray, scaled to fill the frame width at that depth. The car then occludes the letters naturally. Frame the car in the lower half (aim the target above it) and set the plane's screen offset so the car's top edge overlaps the bottom of the words. Use this for hero/wide shots; keep normal front captions on macro shots. See `example/car-3d/index.html` (`TXT`, `texts`, shot fields 11-13).
+
+## Realism upgrades (v3, verified)
+- Light with a **real HDRI** (Poly Haven CC0, `RGBELoader` + `PMREMGenerator.fromEquirectangular`), not hand-built strips: the paint then reflects real softboxes. Keep the scene background dark so it still looks like a studio.
+- Real shadows (`DirectionalLight` PCFSoft 2048) + a rough dark `MeshStandardMaterial` floor (noise roughnessMap, low envMapIntensity) + mirrored clone.
+- `EffectComposer` (HalfFloat target, samples 4) -> RenderPass -> **sanitise pass** -> UnrealBloom (threshold 1.4, strength .22) -> OutputPass. **Always add the sanitise pass** (`isnan/isinf -> 0`, clamp 5): without it bloom spread NaN pixels into large black rectangles. Call `gl.finish()` after render.
+- Soften flake normal (`normalScale` .35) or macros look like glitter. Avoid interior shots on stylised models: they read as game assets.
+- Limit: a CC-BY concept model still reads as CGI. For true photographic realism use the client's real footage.

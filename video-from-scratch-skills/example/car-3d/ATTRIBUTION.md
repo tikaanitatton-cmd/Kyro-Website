@@ -3,3 +3,4 @@
 - **three.js** (MIT): vendor/three.module.js and vendor/addons/*. See vendor/THREE-LICENSE.
 - Music: supplied by the user, not in this repo (put tracks in ./music/, which is git-ignored).
 Credit line for posts if wanted: "3D car: Car Concept (Khronos, CC BY 4.0)".
+- **Lighting HDRI**: "Studio Small 09", Poly Haven (CC0), polyhaven.com/a/studio_small_09.
