@@ -15,6 +15,7 @@ You can make a real, publishable video with only code, ffmpeg and (optionally) a
 | 5 visuals | `html-video-engine` (core), `motion-and-kinetic-type`, `animated-stats-and-charts`, `photo-to-video` |
 | 6 sound | `audio-sfx-music-mix` |
 | 7-8 render + check | `html-video-engine` (render.js), `video-qa` |
+| music supplied by the user | `soundtrack-first-edit` (do this BEFORE storyboarding) |
 | automotive / local service ads | `local-business-ad-videos` |
 | generated (AI) shots, only if approved | `ai-footage-shots` |
 

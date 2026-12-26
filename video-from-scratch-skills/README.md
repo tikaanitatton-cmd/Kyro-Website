@@ -14,6 +14,7 @@ Make finished videos with no source footage: write, voice, draw, animate, score,
 | `audio-sfx-music-mix` | Synthesised SFX + music bed, ducked mix, LUFS targets |
 | `video-qa` | Automated probes, contact sheet, checklists, claims audit |
 | `local-business-ad-videos` | Automotive/local-service ad angles and compliance |
+| `soundtrack-first-edit` | Build the video around a supplied track: beat/drop analysis, click-verified grid, beat-locked cut list, scroll-stopping checklist |
 | `ai-footage-shots` | Gated, cost-capped use of generated shots |
 
 Install: copy the skill folders into `~/.claude/skills/` (or your agent's skills folder). Scripts use relative paths; keep each skill's `scripts/` beside its `SKILL.md`. `html-video-engine/templates/*.html` loads `../scripts/engine.js`.
