@@ -3,7 +3,8 @@
   :root{--accent:#ff5a1f;--font:'Inter','Helvetica Neue',Arial,sans-serif}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#fff;font-family:var(--font)}
-  canvas#gl{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  canvas#gl{position:absolute;left:0;top:0;width:1080px;height:1920px;filter:saturate(.88) contrast(1.06) blur(.5px)}
+  #lift{position:absolute;inset:0;background:#0d141c;opacity:.10;mix-blend-mode:lighten;pointer-events:none}
   .abs{position:absolute}
   .kick{position:absolute;left:70px;font-weight:800;font-size:40px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);text-shadow:0 3px 18px rgba(0,0,0,.9)}
   .t{position:absolute;left:70px;right:70px;font-weight:900;letter-spacing:-.035em;line-height:.9;text-transform:uppercase;text-shadow:0 6px 40px rgba(0,0,0,.6)}
@@ -19,7 +20,7 @@
   #final{inset:0;background:#05060a;display:none;align-items:center;justify-content:center;flex-direction:column}
 </style></head><body>
 <canvas id="gl" width="1080" height="1920"></canvas>
-<div id="scrimT" class="abs"></div><div id="scrimB" class="abs"></div>
+<div id="lift"></div><div id="scrimT" class="abs"></div><div id="scrimB" class="abs"></div>
 
 <div class="ov" id="o1"><div class="kick" id="k1" style="top:104px">Your car has them</div></div>
 <div class="ov" id="o2"><div class="kick" id="k2" style="top:1210px">Cheap washes</div><div class="t" id="h2" style="top:1270px;font-size:140px"><span class="mask"><span>Every wash</span></span><span class="mask"><span style="color:var(--accent)">makes it</span></span><span class="mask"><span>worse.</span></span></div></div>
@@ -124,7 +125,14 @@ function beadTex(){
 function peelTex(){const S=512,R=rnd(21),h=new Float32Array(S*S);for(let i=0;i<S*S;i++)h[i]=R();
   for(let pass=0;pass<3;pass++){const o=new Float32Array(S*S);for(let y=0;y<S;y++)for(let x=0;x<S;x++){let a=0;for(let k=-1;k<=1;k++)for(let l=-1;l<=1;l++)a+=h[((y+k+S)%S)*S+((x+l+S)%S)];o[y*S+x]=a/9;}h.set(o);}
   let mn=1,mx=0;for(const v of h){if(v<mn)mn=v;if(v>mx)mx=v;}for(let i=0;i<S*S;i++)h[i]=(h[i]-mn)/(mx-mn);return heightToNormal(h,S,2.2);}
-const swirl=swirlTex(), beads=beadTex(), peel=peelTex();
+function dirtTex(){const S=1024,R=rnd(77),c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');x.fillStyle='#e8e8e8';x.fillRect(0,0,S,S);
+  for(let i=0;i<260;i++){const cx=R()*S,cy=R()*S,r=30+R()*140,g=x.createRadialGradient(cx,cy,0,cx,cy,r);const a=.05+R()*.12;g.addColorStop(0,`rgba(150,140,125,${a})`);g.addColorStop(1,'rgba(150,140,125,0)');x.fillStyle=g;x.fillRect(cx-r,cy-r,2*r,2*r);}
+  x.lineCap='round';for(let i=0;i<120;i++){const cx=R()*S,cy=R()*S,l=40+R()*220;x.strokeStyle=`rgba(120,110,100,${.04+R()*.1})`;x.lineWidth=1+R()*5;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+(R()-.5)*14,cy+l);x.stroke();}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
+function roughTex(){const S=1024,R=rnd(88),c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');x.fillStyle='#d0d0d0';x.fillRect(0,0,S,S);
+  for(let i=0;i<220;i++){const cx=R()*S,cy=R()*S,r=20+R()*120,g=x.createRadialGradient(cx,cy,0,cx,cy,r);const v=R()<.5?255:90;g.addColorStop(0,`rgba(${v},${v},${v},${.08+R()*.14})`);g.addColorStop(1,`rgba(${v},${v},${v},0)`);x.fillStyle=g;x.fillRect(cx-r,cy-r,2*r,2*r);}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t;}
+const swirl=swirlTex(), beads=beadTex(), peel=peelTex(), dirt=dirtTex(), roughMap=roughTex();
 
 // ---------- model ----------
 const dl=new DRACOLoader(); dl.setDecoderPath('./vendor/addons/libs/draco/gltf/'); const gld=new GLTFLoader(); gld.setDRACOLoader(dl);
@@ -142,7 +150,7 @@ function carbonTex(){const c=document.createElement('canvas');c.width=c.height=1
 const P=(o)=>new THREE.MeshPhysicalMaterial(o), Sd=(o)=>new THREE.MeshStandardMaterial(o);
 const paintMat=P({color:0x0a1f4a,metalness:0.55,roughness:0.3,clearcoat:1,clearcoatRoughness:0.03});
 const MAT={Body_Color:paintMat,
- metal_gray:Sd({color:0x8d9097,metalness:1,roughness:0.38}), metal_chrome:Sd({color:0xf0f0f0,metalness:1,roughness:0.05}),
+ metal_gray:Sd({color:0x6f7279,metalness:1,roughness:0.46}), metal_chrome:Sd({color:0xf0f0f0,metalness:1,roughness:0.05}),
  Tires:Sd({color:0x0d0d0e,metalness:0,roughness:0.88}), Ferrari_Yellow:Sd({color:0x101114,metalness:0.8,roughness:0.4}),
  Carbon_Fiber:Sd({color:0xffffff,map:carbonTex(),metalness:0.45,roughness:0.32}),
  Glass_Gray:Sd({color:0x07090c,metalness:0.9,roughness:0.03,transparent:true,opacity:0.6}),
@@ -156,7 +164,7 @@ const HIDE=(new URLSearchParams(location.search).get('hide')||'').split(',');
 car.traverse(o=>{ if(!o.isMesh) return; const n=o.material.name; if(MAT[n]) o.material=MAT[n]; if(HIDE.includes(o.name)) o.visible=false;
   if(['blue','steering_centre'].includes(o.name)||/^centre/.test(o.name)) o.visible=false;
   o.castShadow=!/Glass/.test(n); o.receiveShadow=true; });
-paintMat.clearcoatNormalMap=swirl; paintMat.clearcoatNormalScale=new THREE.Vector2(1,1); paintMat.needsUpdate=true;
+paintMat.roughnessMap=roughMap; paintMat.clearcoatNormalMap=swirl; paintMat.clearcoatNormalScale=new THREE.Vector2(1,1); paintMat.needsUpdate=true;
 // mirrored copy under a dark glossy floor for a showroom reflection
 const mirror=car.clone(true); mirror.traverse(o=>{o.castShadow=false;o.receiveShadow=false;}); mirror.scale.y=-1; mirror.position.y=0; scene.add(mirror);
 const floorY=0;
@@ -238,6 +246,7 @@ function update(t){
     for(const k of ['clearcoatNormalMap']) if(m[k]){ m[k].repeat.set(rep,rep); }
   }
   r.toneMappingExposure=post?1.05:0.9;
+  if(window.__lp!==post){ window.__lp=post; paintMat.map=post?null:dirt; paintMat.needsUpdate=true; }
   composer.render(); r.getContext().finish();
   // overlays
   const f=document.getElementById('flash'); let fl=0; for(const c of [DROP,FIN]){const d=t-c; if(d>=0&&d<0.22) fl=Math.max(fl,(1-d/0.22)*(c===DROP?0.95:0.85));}

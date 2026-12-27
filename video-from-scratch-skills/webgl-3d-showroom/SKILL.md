@@ -51,3 +51,6 @@ Model choice matters more than any effect. The stylised CarConcept read as CGI; 
 
 ## Put the subject in a real place (v6)
 A black void is the strongest "rendered" tell. Use a photographed HDRI of a real location (Poly Haven `autoshop_01` for car work) as both lighting and **visible background** with `GroundedSkybox(hdr, height≈2.2, radius 60)` so the floor is the real floor and the car's shadow/reflection land on it (keep a very low-opacity black reflective plane + mirrored clone). Darken the skybox (colour scalar .3-.45) and add a soft canvas `shadowBlur` plus a top scrim so the in-scene type stays readable over a busy real background.
+
+## Imperfection + grade (v7)
+Add what real footage has: roughnessMap with blotchy gloss variation, a dust/streak albedo `map` on the "before" paint state only (toggle `map` when the state changes, `needsUpdate=true`), darker rougher rims, then a camera-ish grade on the canvas via CSS (`saturate(.88) contrast(1.06) blur(.5px)`) plus a lifted-blacks overlay (`mix-blend-mode:lighten`). Still CGI up close; real footage remains the only fully real option.
