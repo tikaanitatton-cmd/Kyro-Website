@@ -13,7 +13,7 @@
   #grain{inset:-100px;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.1 -.2'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");mix-blend-mode:overlay;pointer-events:none}
   #flash{inset:0;background:#fff;opacity:0;pointer-events:none}
   #scrimB{left:0;right:0;bottom:0;height:900px;background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,0));pointer-events:none}
-  #scrimT{left:0;right:0;top:0;height:700px;background:linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,0));pointer-events:none}
+  #scrimT{left:0;right:0;top:0;height:1000px;background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,.35) 55%,rgba(0,0,0,0));pointer-events:none}
   #bar{left:70px;top:70px;width:940px;height:5px;border-radius:3px;background:rgba(255,255,255,.2)}#bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);border-radius:3px}
   #cta{left:70px;right:70px;top:1480px;height:150px;border-radius:40px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:900;box-shadow:0 20px 60px rgba(255,90,31,.5)}
   #final{inset:0;background:#05060a;display:none;align-items:center;justify-content:center;flex-direction:column}
@@ -53,6 +53,7 @@ import {RenderPass} from './vendor/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from './vendor/addons/postprocessing/UnrealBloomPass.js';
 import {ShaderPass} from './vendor/addons/postprocessing/ShaderPass.js';
 import {BokehPass} from './vendor/addons/postprocessing/BokehPass.js';
+import {GroundedSkybox} from './vendor/addons/objects/GroundedSkybox.js';
 import {OutputPass} from './vendor/addons/postprocessing/OutputPass.js';
 
 // ---------- timing (all from analysis of the track: BPM 81.05, drop at 2.961 s of the window) ----------
@@ -81,9 +82,9 @@ function studio(){
   return e;
 }
 const pm=new THREE.PMREMGenerator(r);
-const HDR=new URLSearchParams(location.search).get('hdr')||'studio_small_09';
+const HDR=new URLSearchParams(location.search).get('hdr')||'autoshop_01';
 const hdr=await new RGBELoader().loadAsync('./assets/'+HDR+'.hdr'); hdr.mapping=THREE.EquirectangularReflectionMapping;
-scene.environment=pm.fromEquirectangular(hdr).texture; scene.background=hdr; scene.backgroundBlurriness=0.5; scene.backgroundIntensity=0.1;   // real photographed studio (Poly Haven, CC0)
+scene.environment=pm.fromEquirectangular(hdr).texture; const SH=+(new URLSearchParams(location.search).get('sh')||2.2); const sky=new GroundedSkybox(hdr,SH,60); sky.position.y=SH-0.01; sky.material.color.setScalar(0.5); sky.material.fog=false; scene.add(sky);   // real photographed studio (Poly Haven, CC0)
 r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap;
 const rt=new THREE.WebGLRenderTarget(W,H,{type:THREE.HalfFloatType,samples:+(new URLSearchParams(location.search).get('ms')??4)});
 const composer=new EffectComposer(r,rt); composer.setSize(W,H); composer.addPass(new RenderPass(scene,cam));
@@ -161,7 +162,7 @@ const mirror=car.clone(true); mirror.traverse(o=>{o.castShadow=false;o.receiveSh
 const floorY=0;
 const nz=document.createElement('canvas');nz.width=nz.height=512;{const c=nz.getContext('2d'),R=rnd(3);const im=c.createImageData(512,512);for(let i=0;i<512*512;i++){const v=150+R()*105;im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=v;im.data[i*4+3]=255;}c.putImageData(im,0,0);}
 const rmap=new THREE.CanvasTexture(nz); rmap.wrapS=rmap.wrapT=THREE.RepeatWrapping; rmap.repeat.set(40,40);
-const floor=new THREE.Mesh(new THREE.CircleGeometry(40,64),new THREE.MeshStandardMaterial({color:0x050608,roughness:0.55,roughnessMap:rmap,metalness:0.0,transparent:true,opacity:0.9,envMapIntensity:0.18})); floor.rotation.x=-Math.PI/2; floor.position.y=floorY+0.002; floor.receiveShadow=true; scene.add(floor);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(40,64),new THREE.MeshStandardMaterial({color:0x000000,roughness:0.5,roughnessMap:rmap,metalness:0.0,transparent:true,opacity:0.22,envMapIntensity:0.5})); floor.rotation.x=-Math.PI/2; floor.position.y=floorY+0.002; floor.receiveShadow=true; scene.add(floor);
 // contact shadow blob + soft pool of light
 const cvs=document.createElement('canvas');cvs.width=cvs.height=256;const cc=cvs.getContext('2d');const gr=cc.createRadialGradient(128,128,10,128,128,128);gr.addColorStop(0,'rgba(0,0,0,.95)');gr.addColorStop(1,'rgba(0,0,0,0)');cc.fillStyle=gr;cc.fillRect(0,0,256,256);
 const blob=new THREE.Mesh(new THREE.PlaneGeometry(4.6,6.2),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cvs),transparent:true,depthWrite:false}));blob.rotation.x=-Math.PI/2;blob.position.set(0,floorY+0.004,0.25);scene.add(blob);
@@ -178,7 +179,7 @@ const texts={};
 for(const k in TXT){ const [lines,cols]=TXT[k]; const c=document.createElement('canvas'),x=c.getContext('2d'); c.width=2048;
   const fs=lines.map(l=>{x.font='900 300px Inter, Helvetica, Arial, sans-serif'; x.letterSpacing='-9px'; return Math.min(640,300*1900/x.measureText(l).width);});
   c.height=Math.ceil(fs.reduce((a,f)=>a+f*0.86,0)+80); let y=40;
-  lines.forEach((l,i)=>{ y+=fs[i]*0.80; x.font=`900 ${fs[i]}px Inter, Helvetica, Arial, sans-serif`; x.letterSpacing=`${-fs[i]*0.03}px`; x.textAlign='center'; x.fillStyle=cols[i]; x.fillText(l,1024,y); y+=fs[i]*0.06; });
+  lines.forEach((l,i)=>{ y+=fs[i]*0.80; x.font=`900 ${fs[i]}px Inter, Helvetica, Arial, sans-serif`; x.letterSpacing=`${-fs[i]*0.03}px`; x.textAlign='center'; x.shadowColor='rgba(0,0,0,0.75)'; x.shadowBlur=70; x.shadowOffsetY=18; x.fillStyle=cols[i]; x.fillText(l,1024,y); x.shadowColor='transparent'; y+=fs[i]*0.06; });
   const tex=new THREE.CanvasTexture(c); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=8;
   const mesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:tex,transparent:true,toneMapped:false,fog:false,depthWrite:false,color:0xd8d8d8}));
   mesh.renderOrder=-1; mesh.visible=false; scene.add(mesh); texts[k]={mesh,aspect:c.width/c.height}; }
@@ -222,11 +223,11 @@ function update(t){
     o.mesh.position.copy(cam.position).addScaledVector(fwd,dist).addScaledVector(up,hv*s[12]); o.mesh.quaternion.copy(cam.quaternion); o.mesh.scale.set(w,w/o.aspect,1);
     o.mesh.material.opacity=Math.min(1,(t-s[0])/0.08); }
   // environment rotation = moving strip reflections
-  scene.environmentRotation.y=s[9]+(s[10]-s[9])*e; scene.backgroundRotation.y=scene.environmentRotation.y;
+  scene.environmentRotation.y=s[9]+(s[10]-s[9])*e; sky.rotation.y=0;
   bokeh.uniforms.focus.value=tg.distanceTo(cam.position); bokeh.uniforms.aperture.value=(tg.distanceTo(cam.position)<3?0.0005:0.0004); bokeh.uniforms.maxblur.value=0.016; mirror.visible=true;
   const post=t>=DROP;
-  scene.environmentIntensity=post?1.15:0.95; scene.backgroundIntensity=post?0.022:0.012;
-  rimO.intensity=post?3.2:0.0; rimC.intensity=post?2.6:0.5; key.intensity=post?1.2:0.9;
+  scene.environmentIntensity=post?1.15:0.95; sky.material.color.setScalar(post?0.42:0.30);
+  rimO.intensity=post?1.0:0.0; rimC.intensity=post?0.8:0.2; key.intensity=post?1.3:0.8;
   // paint state
   const beadState=false;
   for(const m of paints){
