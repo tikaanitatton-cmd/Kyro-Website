@@ -45,3 +45,6 @@ Put giant words *inside* the 3D scene as a camera-facing plane (CanvasTexture, `
 
 ## Camera realism (v4)
 Depth of field (`BokehPass`, focus = camera-to-target distance, wider aperture on macros), handheld shake (summed sines, deterministic), radial chromatic aberration pass before `OutputPass`, subtle orange-peel clearcoat normal (scale about .12; stronger looks like gravel), dark blurred HDRI as background (intensity about .01-.02; brighter washes out contrast). DOF roughly adds 50% render time.
+
+## Model quality (v5, biggest realism jump)
+Model choice matters more than any effect. The stylised CarConcept read as CGI; the Draco-compressed three.js `ferrari.glb` (CC BY, plain flat-colour materials, no textures) reads as a real car once you assign your own PBR materials by material name (physical clearcoat paint, rim metal, rubber, tinted glass, emissive LEDs, procedural carbon twill). Load with `DRACOLoader` (copy `examples/jsm/libs/draco/gltf`). Rotate the model so its front is +z. Strip manufacturer badges by deleting small triangle islands in world-space boxes (find them with a connected-components probe) and hide centre-cap/steering-emblem meshes. Keep DOF aperture low on macros (about .0005) or close-ups smear. Debug cameras: `?cam=x,y,z,tx,ty,tz,fov`, `?hide=meshName`.

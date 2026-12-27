@@ -46,6 +46,7 @@
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from './vendor/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from './vendor/addons/loaders/DRACOLoader.js';
 import {RGBELoader} from './vendor/addons/loaders/RGBELoader.js';
 import {EffectComposer} from './vendor/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from './vendor/addons/postprocessing/RenderPass.js';
@@ -125,22 +126,39 @@ function peelTex(){const S=512,R=rnd(21),h=new Float32Array(S*S);for(let i=0;i<S
 const swirl=swirlTex(), beads=beadTex(), peel=peelTex();
 
 // ---------- model ----------
-const gltf=await new GLTFLoader().loadAsync('./assets/car.glb');
-const car=gltf.scene; scene.add(car);
-const paints=[], glass=[], parts={};
-car.traverse(o=>{ if(!o.isMesh) return; const m=o.material, n=(m&&m.name)||'';
-  if(/^Paint \d Carmine$/.test(n)&&!paints.includes(m)) paints.push(m);
-  if(n==='Glass') glass.push(m);
-  if(n==='Tireside'){ m.map=null; m.color.set(0x0b0b0d); m.emissiveMap=null; m.emissive.set(0x000000); m.needsUpdate=true; }
-  if(/Wheel|Rim|Tire/i.test(o.name)) (parts.wheels=parts.wheels||[]).push(o);
-  if(/Khronos|Logo/i.test(o.name)) o.visible=false;
-});
-glass.forEach(m=>{ m.envMap=scene.environment; m.envMapIntensity=0.22; m.needsUpdate=true; });
-car.traverse(o=>{ if(o.isMesh){ o.castShadow=!/Glass/.test((o.material&&o.material.name)||''); o.receiveShadow=true; } });
-paints.forEach(m=>{ if(m.normalScale) m.normalScale.set(0.35,0.35); m.clearcoatNormalMap=swirl; m.clearcoatNormalScale=new THREE.Vector2(1,1); m.needsUpdate=true; });
+const dl=new DRACOLoader(); dl.setDecoderPath('./vendor/addons/libs/draco/gltf/'); const gld=new GLTFLoader(); gld.setDRACOLoader(dl);
+const gltf=await gld.loadAsync('./assets/ferrari/car.glb');
+// strip the manufacturer's badges and lettering (small chrome islands at nose, bonnet, tail) before use
+gltf.scene.updateMatrixWorld(true);
+const BX=[[-.12,.12,.22,.36,-2.26,-2.14],[-.1,.1,.54,.65,-2.15,-2.03],[-.12,.12,.34,.5,2.14,2.33],[-.45,.45,.76,1.0,1.85,2.26]];
+gltf.scene.traverse(o=>{ if(!(o.isMesh&&o.name==='chrome')) return; const g=o.geometry,p=g.attributes.position,ix=g.index,v=new THREE.Vector3(),keep=[];
+  const inb=i=>{v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);return BX.some(b=>v.x>b[0]&&v.x<b[1]&&v.y>b[2]&&v.y<b[3]&&v.z>b[4]&&v.z<b[5]);};
+  for(let i=0;i<ix.count;i+=3){const a=ix.getX(i),b=ix.getX(i+1),c=ix.getX(i+2); if(!(inb(a)&&inb(b)&&inb(c))) keep.push(a,b,c);}
+  g.setIndex(keep); });
+const car=gltf.scene; car.rotation.y=Math.PI; scene.add(car);   // model faces -z; rotate so the front is +z
+function carbonTex(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');for(let i=0;i<8;i++)for(let j=0;j<8;j++){const g=x.createLinearGradient(i*16,j*16,i*16+16,j*16+16);const a=((i+j)%2)?'#555':'#111',b2=((i+j)%2)?'#222':'#777';g.addColorStop(0,a);g.addColorStop(1,b2);x.fillStyle=g;x.fillRect(i*16,j*16,16,16);}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(14,14);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
+const P=(o)=>new THREE.MeshPhysicalMaterial(o), Sd=(o)=>new THREE.MeshStandardMaterial(o);
+const paintMat=P({color:0x0a1f4a,metalness:0.55,roughness:0.3,clearcoat:1,clearcoatRoughness:0.03});
+const MAT={Body_Color:paintMat,
+ metal_gray:Sd({color:0x8d9097,metalness:1,roughness:0.38}), metal_chrome:Sd({color:0xf0f0f0,metalness:1,roughness:0.05}),
+ Tires:Sd({color:0x0d0d0e,metalness:0,roughness:0.88}), Ferrari_Yellow:Sd({color:0x101114,metalness:0.8,roughness:0.4}),
+ Carbon_Fiber:Sd({color:0xffffff,map:carbonTex(),metalness:0.45,roughness:0.32}),
+ Glass_Gray:Sd({color:0x07090c,metalness:0.9,roughness:0.03,transparent:true,opacity:0.6}),
+ Projector_Glass:Sd({color:0xe4ebf2,metalness:0.4,roughness:0.04,transparent:true,opacity:0.8}),
+ Taillight_Glass:Sd({color:0x8a0000,metalness:0.2,roughness:0.08,transparent:true,opacity:0.88,emissive:0x2a0000}),
+ Turn_Signal_LED:Sd({color:0x331a00,emissive:0xff7a1a,emissiveIntensity:0.9,roughness:0.3}),
+ plastic_gray:Sd({color:0x16161a,metalness:0,roughness:0.55}), Leather:Sd({color:0x15110f,metalness:0,roughness:0.55}), Leather_red:Sd({color:0x5a0c10,metalness:0,roughness:0.55}),
+ Interior_dark:Sd({color:0x1a1a1c,metalness:0.3,roughness:0.5}), Interior_light:Sd({color:0x2a2a2d,metalness:0,roughness:0.6}), Carpet:Sd({color:0x0e0e10,metalness:0,roughness:0.95})};
+const paints=[paintMat], glass=[];
+const HIDE=(new URLSearchParams(location.search).get('hide')||'').split(',');
+car.traverse(o=>{ if(!o.isMesh) return; const n=o.material.name; if(MAT[n]) o.material=MAT[n]; if(HIDE.includes(o.name)) o.visible=false;
+  if(['blue','steering_centre'].includes(o.name)||/^centre/.test(o.name)) o.visible=false;
+  o.castShadow=!/Glass/.test(n); o.receiveShadow=true; });
+paintMat.clearcoatNormalMap=swirl; paintMat.clearcoatNormalScale=new THREE.Vector2(1,1); paintMat.needsUpdate=true;
 // mirrored copy under a dark glossy floor for a showroom reflection
-const mirror=car.clone(true); mirror.traverse(o=>{o.castShadow=false;o.receiveShadow=false;}); mirror.scale.y=-1; mirror.position.y=-0.32; scene.add(mirror);
-const floorY=-0.16;
+const mirror=car.clone(true); mirror.traverse(o=>{o.castShadow=false;o.receiveShadow=false;}); mirror.scale.y=-1; mirror.position.y=0; scene.add(mirror);
+const floorY=0;
 const nz=document.createElement('canvas');nz.width=nz.height=512;{const c=nz.getContext('2d'),R=rnd(3);const im=c.createImageData(512,512);for(let i=0;i<512*512;i++){const v=150+R()*105;im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=v;im.data[i*4+3]=255;}c.putImageData(im,0,0);}
 const rmap=new THREE.CanvasTexture(nz); rmap.wrapS=rmap.wrapT=THREE.RepeatWrapping; rmap.repeat.set(40,40);
 const floor=new THREE.Mesh(new THREE.CircleGeometry(40,64),new THREE.MeshStandardMaterial({color:0x050608,roughness:0.55,roughnessMap:rmap,metalness:0.0,transparent:true,opacity:0.9,envMapIntensity:0.18})); floor.rotation.x=-Math.PI/2; floor.position.y=floorY+0.002; floor.receiveShadow=true; scene.add(floor);
@@ -168,21 +186,21 @@ for(const k in TXT){ const [lines,cols]=TXT[k]; const c=document.createElement('
 // ---------- shots: camera path per cut (positions in car space; front = +z) ----------
 const S=[ // t0,t1, posA,posB, tgtA,tgtB, fovA,fovB, ease, envA, envB, behindText, yOff, behindDist
  [0,1.481,   [3.8,0.8,5.4],[3.1,0.75,4.6],       [0,0.95,0.5],[0,0.92,0.5],           34,30, 'io', 0.2,0.5, 'hook',0.19,4],
- [1.481,2.221,[1.7,1.05,1.9],[1.35,0.98,1.5],    [0.55,0.78,0.9],[0.5,0.78,0.85],    30,25, 'lin',0.5,0.9, null,0,0],
+ [1.481,2.221,[1.9,0.80,3.0],[1.55,0.74,2.6],     [0.7,0.62,1.7],[0.6,0.62,1.6],      28,22, 'lin',0.5,0.9, null,0,0],
  [2.221,DROP,[2.6,0.85,4.4],[3.8,0.75,5.2],      [0,0.95,0.5],[0,0.95,0.5],            34,34, 'in', 0.9,1.4, 'watch',0.17,4],
  [DROP,4.442,[3.4,0.45,4.8],[2.7,0.5,4.3],       [0,0.85,0.6],[0,0.82,0.6],           38,33, 'out',0.0,0.9, 'corr',0.17,4],
- [4.442,5.182,[2.7,0.30,2.3],[2.35,0.30,2.0],    [1.1,0.35,1.45],[1.1,0.35,1.45],    26,22, 'out',0.8,1.4, null,0,0],
- [5.182,5.922,[1.2,0.80,4.0],[0.7,0.75,3.5],     [0.3,0.66,2.2],[0.1,0.66,2.2],      24,20, 'out',1.0,1.8, null,0,0],
- [5.922,7.403,[0.5,3.3,2.8],[0.3,3.0,0.6],       [0,1.0,0.4],[0,1.0,0.1],            36,36, 'io', 0.0,1.4, null,0,0],
+ [4.442,5.182,[2.6,0.34,2.2],[2.25,0.34,1.9],  [0.86,0.36,1.16],[0.86,0.36,1.16],  26,22, 'out',0.8,1.4, null,0,0],
+ [5.182,5.922,[1.7,0.8,4.0],[1.25,0.74,3.6],    [0.62,0.64,2.0],[0.58,0.64,2.0],    24,20, 'out',1.0,1.8, null,0,0],
+ [5.922,7.403,[0.5,3.3,2.8],[0.3,3.0,0.6],       [0,1.1,0.2],[0,1.1,0.0],            36,36, 'io', 0.0,1.4, null,0,0],
  [7.403,8.884,[4.9,0.9,3.6],[4.9,0.95,-2.6],     [0,0.85,1.4],[0,0.85,-1.2],         32,32, 'io', 0.5,2.6, 'zero',0.16,4.5],
  [8.884,9.624,[-3.0,0.9,-4.2],[-2.4,0.8,-3.6],   [0,0.7,-1.0],[0,0.7,-1.0],          34,28, 'out',1.0,2.0, null,0,0],
- [9.624,10.364,[-2.6,1.25,1.9],[-2.0,1.2,1.5],    [-1.05,0.96,0.42],[-1.05,0.95,0.40],        28,22, 'out',0.3,1.0, null,0,0],
- [10.364,11.845,[0.95,0.92,3.6],[0.55,0.88,3.1], [0.2,0.80,2.2],[0.15,0.80,2.0],     26,22, 'io', 0.2,2.6, null,0,0],
+ [9.624,10.364,[1.9,0.95,-3.5],[1.45,0.9,-3.1],  [0.62,0.78,-2.1],[0.58,0.78,-2.1],  26,21, 'out',0.3,1.0, null,0,0],
+ [10.364,11.845,[0.95,1.05,3.8],[0.55,1.0,3.3], [0.2,0.85,1.9],[0.15,0.85,1.7],     26,22, 'io', 0.2,2.6, null,0,0],
  [11.845,DUR,[4.4,1.0,5.4],[5.1,1.1,4.8],        [0,0.95,0.5],[0,0.95,0.5],          34,34, 'io', 1.6,2.3, 'book',0.22,4]];
 function shotAt(t){ for(const s of S) if(t>=s[0]&&t<s[1]) return s; return S[S.length-1]; }
 
 // ---------- per-frame update: everything is a function of t ----------
-const colDull=new THREE.Color(0x1c2230), colGloss=new THREE.Color(0x06101f);
+const colDull=new THREE.Color(0x3a4560), colGloss=new THREE.Color(0x06101f);
 function update(t){
   const s=shotAt(t), p=Math.min(1,Math.max(0,(t-s[0])/(s[1]-s[0]))), e=ease[s[8]](p);
   cam.position.lerpVectors(V(s[2]),V(s[3]),e); const tg=new THREE.Vector3().lerpVectors(V(s[4]),V(s[5]),e); cam.lookAt(tg);
@@ -195,6 +213,7 @@ function update(t){
   const _tg=tg;
   // roll wobble (dutch) on some macro shots
   cam.rotateZ((s[0]===0?0.04:s[0]===4.442?-0.05:s[0]===5.182?0.04:0)*(1-p));
+  const QC=new URLSearchParams(location.search).get('cam'); if(QC){const v=QC.split(',').map(Number); cam.position.set(v[0],v[1],v[2]); cam.lookAt(v[3],v[4],v[5]); cam.fov=v[6]||35; cam.updateProjectionMatrix();}
   cam.updateMatrixWorld(true);
   for(const k in texts) texts[k].mesh.visible=(k===s[11]);
   if(s[11]){ const o=texts[s[11]], fwd=new THREE.Vector3(); cam.getWorldDirection(fwd); const up=new THREE.Vector3(0,1,0).applyQuaternion(cam.quaternion);
@@ -204,9 +223,9 @@ function update(t){
     o.mesh.material.opacity=Math.min(1,(t-s[0])/0.08); }
   // environment rotation = moving strip reflections
   scene.environmentRotation.y=s[9]+(s[10]-s[9])*e; scene.backgroundRotation.y=scene.environmentRotation.y;
-  bokeh.uniforms.focus.value=tg.distanceTo(cam.position); bokeh.uniforms.aperture.value=(tg.distanceTo(cam.position)<3?0.0016:0.0005); bokeh.uniforms.maxblur.value=0.016; mirror.visible=true;
+  bokeh.uniforms.focus.value=tg.distanceTo(cam.position); bokeh.uniforms.aperture.value=(tg.distanceTo(cam.position)<3?0.0005:0.0004); bokeh.uniforms.maxblur.value=0.016; mirror.visible=true;
   const post=t>=DROP;
-  scene.environmentIntensity=post?1.25:0.55; scene.backgroundIntensity=post?0.022:0.012;
+  scene.environmentIntensity=post?1.15:0.95; scene.backgroundIntensity=post?0.022:0.012;
   rimO.intensity=post?3.2:0.0; rimC.intensity=post?2.6:0.5; key.intensity=post?1.2:0.9;
   // paint state
   const beadState=false;
