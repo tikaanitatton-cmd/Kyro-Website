@@ -14,7 +14,7 @@ blender -b -P build_ad.py -- --render --samples 256 --out ./render          # 45
 - Test a few frames first: `--frames 80-100 --scale 50 --samples 64`.
 - `--scale 200` = 2160x3840. `--samples 512` for the cleanest. `--gpu OPTIX|CUDA|HIP|METAL|ONEAPI|none` (default auto).
 - Measured here on 4 CPU cores: ~4m40s per 1080x1920 frame at 128 samples. On any recent GPU expect seconds per frame, roughly 15-60 min for the whole ad. Use a render farm if you have one.
-- Paint colour: `--car-color 0a1f4a` (hex, the glossy "after" colour).
+- Paint colour: `--car-color 050f2c` (hex, the glossy "after" colour). Look: `--light 0.25` (softbox strength; raise for brighter reflections), `--world 0.10` (workshop light). Lower values = deeper paint.
 - Your own car: `--car yourcar.glb` (or `.blend`) **and** `--no-clean` (the badge removal and material swap are written for the bundled model). Then set the paint material's driver values yourself, or reuse `build_paint()`.
 
 ## 2. Transparent HUD, captions, CTA, end card

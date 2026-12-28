@@ -33,7 +33,9 @@ ap.add_argument('--render', action='store_true', help='render the animation afte
 ap.add_argument('--matte', action='store_true', help='render the car matte (white car on black) instead of the beauty pass')
 ap.add_argument('--no-clean', action='store_true', help='do not try to strip badges (use for your own model)')
 ap.add_argument('--gpu', default='auto', help='auto | none | OPTIX | CUDA | HIP | METAL | ONEAPI')
-ap.add_argument('--car-color', default='0a1f4a', help='gloss paint colour hex (after the drop)')
+ap.add_argument('--car-color', default='050f2c', help='gloss paint colour hex (after the drop)')
+ap.add_argument('--light', type=float, default=0.25, help='multiplier on the softbox/strip lights (lower = deeper, darker paint reflections)')
+ap.add_argument('--world', type=float, default=0.10, help='workshop HDRI lighting strength')
 args = ap.parse_args(argv)
 
 FPS = 30; DUR = 15.1; DROP = 2.961
@@ -178,8 +180,8 @@ def build_paint(gloss_hex):
     L.new(colmix.outputs['Result'], sw.inputs['A']); L.new(gl.outputs[0], sw.inputs['B'])
     drv(sw.inputs['Factor'], 'default_value', -1, f"1.0*(frame>={DROP_F})")
     L.new(sw.outputs['Result'], b.inputs['Base Color'])
-    setv(b, 'Metallic', 0.55)
-    drv(sock(b, 'Roughness'), 'default_value', -1, switch(0.55, 0.28))
+    setv(b, 'Metallic', 0.35)
+    drv(sock(b, 'Roughness'), 'default_value', -1, switch(0.55, 0.12))
     drv(sock(b, 'Coat Weight', 'Clearcoat'), 'default_value', -1, switch(0.6, 1.0))
     drv(sock(b, 'Coat Roughness', 'Clearcoat Roughness'), 'default_value', -1, switch(0.35, 0.02))
     # clearcoat normal: swirls + peel (Coat Normal exists in 4.x+)
@@ -196,7 +198,7 @@ def make_materials(gloss_hex):
     M['Body_Color'] = build_paint(gloss_hex)
     M['metal_gray'] = pbr('metal_gray', (0.35, 0.36, 0.39, 1), metal=1, rough=0.4)
     M['metal_chrome'] = pbr('metal_chrome', (0.85, 0.85, 0.85, 1), metal=1, rough=0.06)
-    M['Tires'] = pbr('Tires', (0.012, 0.012, 0.013, 1), rough=0.85)
+    M['Tires'] = pbr('Tires', (0.004, 0.004, 0.005, 1), rough=0.62)
     M['Ferrari_Yellow'] = pbr('trim_dark', (0.02, 0.02, 0.025, 1), metal=0.8, rough=0.4)
     # carbon: checker twill under clearcoat
     cm, nt, b = new_mat('Carbon_Fiber')
@@ -205,7 +207,7 @@ def make_materials(gloss_hex):
     nt.links.new(tc.outputs['UV'], ck.inputs['Vector']); nt.links.new(ck.outputs['Color'], b.inputs['Base Color'])
     setv(b, 'Roughness', 0.3); setv(b, ('Coat Weight', 'Clearcoat'), 1.0); setv(b, ('Coat Roughness', 'Clearcoat Roughness'), 0.03)
     M['Carbon_Fiber'] = cm
-    M['Glass_Gray'] = pbr('Glass_Gray', (0.1, 0.11, 0.12, 1), rough=0.0, trans=1.0)
+    M['Glass_Gray'] = pbr('Glass_Gray', (0.02, 0.025, 0.03, 1), rough=0.0, trans=1.0, ior=1.52)
     M['Projector_Glass'] = pbr('Projector_Glass', (0.9, 0.93, 0.96, 1), rough=0.0, trans=1.0)
     M['Taillight_Glass'] = pbr('Taillight_Glass', (0.5, 0.0, 0.0, 1), rough=0.05, trans=0.5, emit=(1, 0.05, 0.02, 1), emit_str=0.15)
     M['Turn_Signal_LED'] = pbr('Turn_Signal_LED', (0.5, 0.2, 0.0, 1), rough=0.3, emit=(1, 0.45, 0.05, 1), emit_str=6.0)
@@ -250,7 +252,7 @@ def build_env(hdri_path, H=2.2, R=60.0):
     bg = nt.nodes.new('ShaderNodeBackground'); out = nt.nodes.new('ShaderNodeOutputWorld')
     et.image = img; nt.links.new(tc.outputs['Generated'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], et.inputs['Vector'])
     nt.links.new(et.outputs['Color'], bg.inputs['Color']); nt.links.new(bg.outputs['Background'], out.inputs['Surface'])
-    bg.inputs['Strength'].default_value = 1.0
+    bg.inputs['Strength'].default_value = args.world
     # reflections sweep: world rotation animated per shot (like the web preview)
     for s in S:
         for fr, v in ((F(s[0]), s[9]), (max(F(s[1]) - 1, F(s[0])), s[10])):
@@ -397,9 +399,9 @@ def setup_render(scn, f0, f1):
     try: c.motion_blur_position = 'START'
     except Exception: pass
     scn.view_settings.view_transform = 'AgX' if 'AgX' in [i.identifier for i in scn.view_settings.bl_rna.properties['view_transform'].enum_items] else 'Filmic'
-    try: scn.view_settings.look = 'AgX - Medium High Contrast'
+    try: scn.view_settings.look = 'AgX - High Contrast'
     except Exception: pass
-    scn.view_settings.exposure = -0.9
+    scn.view_settings.exposure = 0.0
     r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'; r.image_settings.color_depth = '8'
     # GPU
     if args.gpu.lower() != 'none':
@@ -420,12 +422,12 @@ def setup_render(scn, f0, f1):
 def add_lights():
     scn = bpy.context.scene
     def area(name, loc, rot, size, energy, color=(1, 1, 1), shape='RECTANGLE', sy=None):
-        ld = bpy.data.lights.new(name, 'AREA'); ld.energy = energy; ld.color = color; ld.shape = shape; ld.size = size
+        ld = bpy.data.lights.new(name, 'AREA'); ld.energy = energy * args.light; ld.color = color; ld.shape = shape; ld.size = size
         if sy: ld.size_y = sy
         o = bpy.data.objects.new(name, ld); o.location = loc; o.rotation_euler = rot; scn.collection.objects.link(o); return o
-    area('softbox_top', (0, 0.3, 4.2), (0, 0, 0), 5.0, 900, sy=7.0)
-    area('strip_L', (-4.2, 0.0, 1.6), (math.radians(90), 0, math.radians(-90)), 0.6, 700, sy=6.0)
-    area('strip_R', (4.2, 0.0, 1.6), (math.radians(90), 0, math.radians(90)), 0.6, 700, sy=6.0)
+    area('softbox_top', (0, 0.3, 4.2), (0, 0, 0), 1.6, 2600, sy=4.0)
+    area('strip_L', (-4.2, 0.0, 1.6), (math.radians(90), 0, math.radians(-90)), 0.5, 2200, sy=6.0)
+    area('strip_R', (4.2, 0.0, 1.6), (math.radians(90), 0, math.radians(90)), 0.5, 2200, sy=6.0)
     area('rim_warm', (-3.0, -5.5, 1.5), (math.radians(80), 0, math.radians(-30)), 1.5, 300, (1.0, 0.4, 0.15))
     area('rim_cool', (3.5, -5.0, 1.5), (math.radians(80), 0, math.radians(30)), 1.5, 220, (0.4, 0.75, 1.0))
 
