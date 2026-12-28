@@ -38,3 +38,11 @@ Grade (slight desaturation) and film grain are added here.
 - `assets/ferrari/car_plain.glb` is the same car with the Draco compression removed (pip/portable Blender builds can't decode Draco).
 - Verified here: scene builds and renders in Blender 5.3.1 on CPU, paint switches on frame 89, matte output works, overlay + compose work. NOT verified: full 453-frame run, any GPU backend, Blender 4.x.
 - `--matte` renders a white-car-on-black matte (for compositing your own type or effects in post).
+
+## Tuning on your GPU (fast loop)
+`bash tune.sh --light 0.25 --world 0.10 --car-color 050f2c` renders 6 key frames at half size into `render/tune/sheet.png` (about a minute on a GPU). Change one number, re-run, compare.
+- Paint looks silver / flat: lower `--light` (0.15) or `--world` (0.05).
+- Too dark / no highlights: raise `--light` (0.4).
+- Different colour: `--car-color` hex.
+- Grainy: raise `--samples`. Final render: `--samples 256`.
+- Edit `build_ad.py` for the rest: tone mapping (`setup_render`), floor (`build_env`), paint (`build_paint`).
