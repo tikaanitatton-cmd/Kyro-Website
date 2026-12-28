@@ -36,6 +36,9 @@ ap.add_argument('--gpu', default='auto', help='auto | none | OPTIX | CUDA | HIP 
 ap.add_argument('--car-color', default='050f2c', help='gloss paint colour hex (after the drop)')
 ap.add_argument('--light', type=float, default=0.25, help='multiplier on the softbox/strip lights (lower = deeper, darker paint reflections)')
 ap.add_argument('--world', type=float, default=0.10, help='workshop HDRI lighting strength')
+ap.add_argument('--still', default='', help='single photo: "x,y,z,tx,ty,tz,fov" camera in web space (front=+z); renders the glossy AFTER state, no type, no motion blur')
+ap.add_argument('--res', default='1080x1920', help='WxH')
+ap.add_argument('--fstop', type=float, default=4.0, help='still: aperture (lower = blurrier background)')
 args = ap.parse_args(argv)
 
 FPS = 30; DUR = 15.1; DROP = 2.961
@@ -320,8 +323,8 @@ def build_env(hdri_path, H=2.2, R=60.0):
     nt.links.new(t.outputs['Color'], mix.inputs[0]); nt.links.new(mix.outputs['Vector'], b.inputs['Base Color'])
     setv(b, ('Specular IOR Level', 'Specular'), 0.8)
     fco = nt.nodes.new('ShaderNodeTexCoord'); fmp = nt.nodes.new('ShaderNodeMapping'); fmp.inputs['Scale'].default_value = (1.6, 1.6, 1.6)
-    fno = nt.nodes.new('ShaderNodeTexNoise'); fno.inputs['Scale'].default_value = 3.0; fno.inputs['Detail'].default_value = 8.0
-    frp = nt.nodes.new('ShaderNodeValToRGB'); frp.color_ramp.elements[0].color = (0.10, 0.10, 0.10, 1); frp.color_ramp.elements[1].color = (0.55, 0.55, 0.55, 1)
+    fno = nt.nodes.new('ShaderNodeTexNoise'); fno.inputs['Scale'].default_value = 1.1; fno.inputs['Detail'].default_value = 4.0
+    frp = nt.nodes.new('ShaderNodeValToRGB'); frp.color_ramp.elements[0].color = (0.16, 0.16, 0.16, 1); frp.color_ramp.elements[1].color = (0.34, 0.34, 0.34, 1)
     nt.links.new(fco.outputs['Object'], fmp.inputs['Vector']); nt.links.new(fmp.outputs['Vector'], fno.inputs['Vector']); nt.links.new(fno.outputs['Fac'], frp.inputs['Fac']); nt.links.new(frp.outputs['Color'], b.inputs['Roughness'])
     floor.data.materials.append(fm)
     return floor, dome
@@ -399,7 +402,7 @@ def build_type(cam):
 # ---------------------------------------------------------------- render setup
 def setup_render(scn, f0, f1):
     r = scn.render
-    r.engine = 'CYCLES'; r.resolution_x = 1080; r.resolution_y = 1920; r.resolution_percentage = args.scale
+    r.engine = 'CYCLES'; r.resolution_x, r.resolution_y = [int(v) for v in args.res.lower().split('x')]; r.resolution_percentage = args.scale
     r.use_overwrite = False; r.use_placeholder = True   # resumable: re-running skips frames already on disk
     r.fps = FPS; scn.frame_start = f0; scn.frame_end = f1
     c = scn.cycles; c.samples = args.samples; c.use_denoising = True
@@ -407,7 +410,7 @@ def setup_render(scn, f0, f1):
     except Exception: pass
     c.max_bounces = 10; c.glossy_bounces = 8; c.transmission_bounces = 8; c.transparent_max_bounces = 12
     c.sample_clamp_indirect = 8.0
-    r.use_motion_blur = True; r.motion_blur_shutter = 0.3
+    r.use_motion_blur = not args.still; r.motion_blur_shutter = 0.3
     try: c.motion_blur_position = 'START'
     except Exception: pass
     scn.view_settings.view_transform = 'AgX' if 'AgX' in [i.identifier for i in scn.view_settings.bl_rna.properties['view_transform'].enum_items] else 'Filmic'
@@ -440,7 +443,7 @@ def add_lights():
     area('softbox_top', (0, 0.3, 4.2), (0, 0, 0), 1.6, 2600, sy=4.0)
     area('strip_L', (-4.2, 0.0, 1.6), (math.radians(90), 0, math.radians(-90)), 0.5, 2200, sy=6.0)
     area('strip_R', (4.2, 0.0, 1.6), (math.radians(90), 0, math.radians(90)), 0.5, 2200, sy=6.0)
-    area('rim_warm', (-3.0, -5.5, 1.5), (math.radians(80), 0, math.radians(-30)), 1.5, 300, (1.0, 0.4, 0.15))
+    area('rim_warm', (-3.0, -5.5, 1.5), (math.radians(80), 0, math.radians(-30)), 1.5, 120, (1.0, 0.4, 0.15))
     area('rim_cool', (3.5, -5.0, 1.5), (math.radians(80), 0, math.radians(30)), 1.5, 220, (0.4, 0.75, 1.0))
 
 # ================================================================= main
@@ -466,6 +469,15 @@ def main():
             if not args.no_clean and nm in M: slot.material = M[nm]
     floor, dome = build_env(args.hdri)
     add_lights(); cam, tgt = build_camera(); build_type(cam)
+    if args.still:
+        v = [float(x) for x in args.still.split(',')]
+        for idb in (cam, tgt, cam.data): idb.animation_data_clear()
+        for o in list(bpy.data.objects):
+            if o.name.startswith('type_'): bpy.data.objects.remove(o)
+        cam.location = W(v[0:3]); tgt.location = W(v[3:6]); cam.data.lens = 12.0 / math.tan(math.radians(v[6]) / 2)
+        cam.data.dof.aperture_fstop = args.fstop
+        cam.data.dof.focus_object = None; cam.data.dof.focus_distance = (W(v[0:3]) - Vector((-v[3] + 0.0, v[5] + 0.0, v[4]))).length   # focus on the target
+        scn.frame_set(DROP_F + 20); args.frames = f'{DROP_F+20}-{DROP_F+20}'
     f0, f1 = [int(x) for x in args.frames.split('-')]
     setup_render(scn, f0, f1)
     os.makedirs(args.out, exist_ok=True)
