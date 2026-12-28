@@ -16,7 +16,7 @@ if(a.length<2){ console.error('usage: render.js scene.html out.mp4 [--fps 30] [-
 const isUrl=/^https?:\/\//.test(a[0]); const html=isUrl?a[0]:path.resolve(a[0]), out=path.resolve(a[1]);
 const opt=(n,d)=>{ const i=a.indexOf('--'+n); return i>=0?a[i+1]:d; };
 const fps=+opt('fps',30), W=+opt('width',1080), H=+opt('height',1920), crf=opt('crf','18'), audio=opt('audio',null);
-const from=+opt('from',0), toArg=+opt('to',1e9), png=a.includes('--png');
+const from=+opt('from',0), toArg=+opt('to',1e9), png=a.includes('--png'), seq=opt('seq',null);   // --seq <dir> : write transparent PNG frames (needs ?overlay=1 style pages) instead of an mp4
 (async()=>{
   const browser=await chromium.launch({args:['--force-color-profile=srgb','--font-render-hinting=none','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
   const page=await browser.newPage({viewport:{width:W,height:H},deviceScaleFactor:1});
@@ -28,23 +28,25 @@ const from=+opt('from',0), toArg=+opt('to',1e9), png=a.includes('--png');
   const duration=await page.evaluate(()=>window.__duration);
   const end=Math.min(toArg,duration), n=Math.round((end-from)*fps);
   console.log(`rendering ${n} frames (${from}s-${end}s at ${fps} fps, ${W}x${H})`);
+  const fs=require('fs'); if(seq) fs.mkdirSync(seq,{recursive:true});
   const args=['-y','-loglevel','error','-f','image2pipe','-framerate',String(fps),'-c:v',png?'png':'mjpeg','-i','-'];
   if(audio) args.push('-ss',String(from),'-i',path.resolve(audio),'-t',String(end-from));
   args.push('-c:v','libx264','-preset','medium','-crf',crf,'-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart','-r',String(fps));
   if(audio) args.push('-c:a','aac','-b:a','192k','-ar','48000','-shortest');
   args.push(out);
-  const ff=spawn('ffmpeg',args,{stdio:['pipe','inherit','inherit']});
-  ff.stdin.on('error',()=>{});
+  const ff=seq?null:spawn('ffmpeg',args,{stdio:['pipe','inherit','inherit']});
+  if(ff) ff.stdin.on('error',()=>{});
   const t0=Date.now();
   for(let i=0;i<n;i++){
     const t=from+i/fps;
     await page.evaluate(t=>window.__seek(t),t);
+    if(seq){ await page.screenshot({type:'png',omitBackground:true,path:path.join(seq,String(Math.round(t*fps)).padStart(4,'0')+'.png')}); if(i%60===0) process.stdout.write(`\r${i}/${n}`); continue; }
     const buf=await page.screenshot(png?{type:'png'}:{type:'jpeg',quality:95});
     if(!ff.stdin.write(buf)) await new Promise(r=>ff.stdin.once('drain',r));
     if(i%60===0) process.stdout.write(`\r${i}/${n}`);
   }
-  ff.stdin.end();
-  await new Promise(r=>ff.on('close',r));
+  if(ff){ ff.stdin.end();
+  await new Promise(r=>ff.on('close',r)); }
   await browser.close();
   console.log(`\ndone in ${((Date.now()-t0)/1000).toFixed(1)}s -> ${out}`);
 })().catch(e=>{ console.error(e); process.exit(1); });

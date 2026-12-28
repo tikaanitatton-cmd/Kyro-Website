@@ -58,6 +58,8 @@ import {GroundedSkybox} from './vendor/addons/objects/GroundedSkybox.js';
 import {OutputPass} from './vendor/addons/postprocessing/OutputPass.js';
 
 // ---------- timing (all from analysis of the track: BPM 81.05, drop at 2.961 s of the window) ----------
+const OVERLAY=new URLSearchParams(location.search).get('overlay')==='1';   // ?overlay=1 : transparent HUD/captions only (composited over the Blender render)
+if(OVERLAY){ const st=document.createElement('style'); st.textContent='html,body{background:transparent!important}#gl,#lift,#grain{display:none!important}#scrimT{opacity:.5}'; document.head.appendChild(st); }
 const B=0.7403, DROP=2.961, FIN=14.806, DUR=15.1;
 const T=Timeline({duration:DUR});
 const ease={lin:x=>x,io:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,out:x=>1-Math.pow(1-x,3),in:x=>x*x*x,expo:x=>x>=1?1:1-Math.pow(2,-10*x)};
@@ -248,9 +250,9 @@ function update(t){
   }
   r.toneMappingExposure=post?1.05:0.9;
   if(window.__lp!==post){ window.__lp=post; paintMat.map=post?null:dirt; paintMat.needsUpdate=true; }
-  composer.render(); r.getContext().finish();
+  if(!OVERLAY){ composer.render(); r.getContext().finish(); }
   // overlays
-  const f=document.getElementById('flash'); let fl=0; for(const c of [DROP,FIN]){const d=t-c; if(d>=0&&d<0.22) fl=Math.max(fl,(1-d/0.22)*(c===DROP?0.95:0.85));}
+  const f=document.getElementById('flash'); let fl=0; {const d=t-DROP; if(d>=0&&d<0.22) fl=(1-d/0.22)*0.95;}   // flash on the drop only (a flash over the end card washed it grey)
   for(const c of [4.442,5.182,5.922,7.403,8.884,9.624,10.364,11.845]){const d=t-c; if(d>=0&&d<0.08) fl=Math.max(fl,(1-d/0.08)*0.28);}
   f.style.opacity=fl;
   let k=0; for(const [c,a] of [[DROP,1],[FIN,.9],[0.0,.5],[4.442,.35],[5.922,.3],[7.403,.3],[11.845,.35]]){const d=t-c; if(d>=0&&d<0.26) k=Math.max(k,a*(1-d/0.26));}
