@@ -37,6 +37,8 @@ ap.add_argument('--car-color', default='050f2c', help='gloss paint colour hex (a
 ap.add_argument('--light', type=float, default=0.25, help='multiplier on the softbox/strip lights (lower = deeper, darker paint reflections)')
 ap.add_argument('--world', type=float, default=0.10, help='workshop HDRI lighting strength')
 ap.add_argument('--still', default='', help='single photo: "x,y,z,tx,ty,tz,fov" camera in web space (front=+z); renders the glossy AFTER state, no type, no motion blur')
+ap.add_argument('--bmw', action='store_true', help='--car is Blender\'s BMW27 demo .blend: strip its studio, hide badges, fit it into the scene')
+ap.add_argument('--hide-objs', default='', help='comma list of object-name prefixes to hide from render (debug / removing parts)')
 ap.add_argument('--res', default='1080x1920', help='WxH')
 ap.add_argument('--fstop', type=float, default=4.0, help='still: aperture (lower = blurrier background)')
 args = ap.parse_args(argv)
@@ -404,6 +406,7 @@ def setup_render(scn, f0, f1):
     r = scn.render
     r.engine = 'CYCLES'; r.resolution_x, r.resolution_y = [int(v) for v in args.res.lower().split('x')]; r.resolution_percentage = args.scale
     r.use_overwrite = False; r.use_placeholder = True   # resumable: re-running skips frames already on disk
+    r.use_compositing = False; r.use_sequencer = False   # imported scenes can carry glare/ghost compositor nodes
     r.fps = FPS; scn.frame_start = f0; scn.frame_end = f1
     c = scn.cycles; c.samples = args.samples; c.use_denoising = True
     try: c.denoiser = 'OPENIMAGEDENOISE'
@@ -439,7 +442,9 @@ def add_lights():
     def area(name, loc, rot, size, energy, color=(1, 1, 1), shape='RECTANGLE', sy=None):
         ld = bpy.data.lights.new(name, 'AREA'); ld.energy = energy * args.light; ld.color = color; ld.shape = shape; ld.size = size
         if sy: ld.size_y = sy
-        o = bpy.data.objects.new(name, ld); o.location = loc; o.rotation_euler = rot; scn.collection.objects.link(o); return o
+        o = bpy.data.objects.new(name, ld); o.location = loc; o.rotation_euler = rot; scn.collection.objects.link(o)
+        o.visible_camera = False    # lights light the scene but are never seen as glowing shapes
+        return o
     area('softbox_top', (0, 0.3, 4.2), (0, 0, 0), 1.6, 2600, sy=4.0)
     area('strip_L', (-4.2, 0.0, 1.6), (math.radians(90), 0, math.radians(-90)), 0.5, 2200, sy=6.0)
     area('strip_R', (4.2, 0.0, 1.6), (math.radians(90), 0, math.radians(90)), 0.5, 2200, sy=6.0)
@@ -447,17 +452,47 @@ def add_lights():
     area('rim_cool', (3.5, -5.0, 1.5), (math.radians(80), 0, math.radians(30)), 1.5, 220, (0.4, 0.75, 1.0))
 
 # ================================================================= main
+def load_bmw_blend(path):
+    """Blender's CC0-style 'BMW27' benchmark car: open the file, strip its studio, hide badges/plate, fit it to my scene (front = +Y, 4.5 m long)."""
+    bpy.ops.wm.open_mainfile(filepath=os.path.abspath(path)); scn = bpy.context.scene
+    for o in list(bpy.data.objects):
+        if o.type in ('CAMERA', 'LIGHT') or o.name == '1M': bpy.data.objects.remove(o)        # its studio + a second copy of the car
+    for o in bpy.data.objects:
+        base = o.name.split('.')[0]
+        if base in ('RoundelFront', 'RoundelBack', 'TireRoundel', 'plate', 'carRigArrow', 'carRigOutline', 'Floor'): o.hide_render = True; o.hide_viewport = False   # Floor stays: the wheel FLOOR constraints use it
+    hide = [h for h in args.hide_objs.split(',') if h]
+    for o in bpy.data.objects:
+        if any(o.name.startswith(h) for h in hide): o.hide_render = True
+    def excl(lc, names):
+        for c in lc.children:
+            if c.name in names: c.exclude = True
+            else: excl(c, names)
+    excl(bpy.context.view_layer.layer_collection, {'Collection 11', 'Collection 1'})        # wheel/brake templates (still instanced by the wheel empties)
+    # The car is left exactly as authored (its wheel constraints/drivers break if it is scaled or rotated).
+    # Instead my studio is put into the car's own space:  p_native = c + R(-rot) * (p_scene / sc)
+    from mathutils import Matrix
+    sc = 4.5 / 5.96; rot = -math.pi / 2; c = Vector((0.56, 0, 0))
+    return Matrix.Translation(c) @ Matrix.Rotation(-rot, 4, 'Z') @ Matrix.Scale(1 / sc, 4), sc
+
 def main():
-    reset(); scn = bpy.context.scene
-    before = set(bpy.data.objects)
     ext = os.path.splitext(args.car)[1].lower()
-    if ext in ('.glb', '.gltf'): bpy.ops.import_scene.gltf(filepath=os.path.abspath(args.car))
+    if ext == '.blend' and args.bmw:
+        args.no_clean = True
+        ENV_XF, ENV_SC = load_bmw_blend(args.car); scn = bpy.context.scene
+        bpy.context.view_layer.update()
+        car_objs = list(bpy.data.objects)
+        before = set()
+    else:
+        reset(); scn = bpy.context.scene
+        before = set(bpy.data.objects)
+    if args.bmw and ext == '.blend': pass
+    elif ext in ('.glb', '.gltf'): bpy.ops.import_scene.gltf(filepath=os.path.abspath(args.car))
     elif ext == '.blend':
         with bpy.data.libraries.load(os.path.abspath(args.car), link=False) as (src, dst): dst.objects = src.objects
         for o in dst.objects:
             if o is not None: scn.collection.objects.link(o)
     else: raise SystemExit('unsupported car format: ' + ext)
-    car_objs = [o for o in bpy.data.objects if o not in before]
+    if not (args.bmw and ext == '.blend'): car_objs = [o for o in bpy.data.objects if o not in before]
     bpy.context.view_layer.update()
     if not args.no_clean: strip_badges(car_objs)
     M = make_materials(args.car_color)
@@ -468,7 +503,13 @@ def main():
             nm = slot.material.name.split('.')[0] if slot.material else ''
             if not args.no_clean and nm in M: slot.material = M[nm]
     floor, dome = build_env(args.hdri)
+    n_before = set(bpy.data.objects)
     add_lights(); cam, tgt = build_camera(); build_type(cam)
+    if args.bmw and ext == '.blend':
+        env = bpy.data.objects.new('studio_env', None); scn.collection.objects.link(env); env.matrix_world = ENV_XF
+        mine = [o for o in bpy.data.objects if (o not in n_before or o in (floor, dome)) and o is not env]
+        for o in mine: o.parent = env
+        bpy.context.view_layer.update()
     if args.still:
         v = [float(x) for x in args.still.split(',')]
         for idb in (cam, tgt, cam.data): idb.animation_data_clear()
@@ -476,7 +517,7 @@ def main():
             if o.name.startswith('type_'): bpy.data.objects.remove(o)
         cam.location = W(v[0:3]); tgt.location = W(v[3:6]); cam.data.lens = 12.0 / math.tan(math.radians(v[6]) / 2)
         cam.data.dof.aperture_fstop = args.fstop
-        cam.data.dof.focus_object = None; cam.data.dof.focus_distance = (W(v[0:3]) - Vector((-v[3] + 0.0, v[5] + 0.0, v[4]))).length   # focus on the target
+        cam.data.dof.focus_object = None; cam.data.dof.focus_distance = (W(v[0:3]) - Vector((-v[3] + 0.0, v[5] + 0.0, v[4]))).length * (1 / ENV_SC if args.bmw and ext == '.blend' else 1)   # focus on the target
         scn.frame_set(DROP_F + 20); args.frames = f'{DROP_F+20}-{DROP_F+20}'
     f0, f1 = [int(x) for x in args.frames.split('-')]
     setup_render(scn, f0, f1)
