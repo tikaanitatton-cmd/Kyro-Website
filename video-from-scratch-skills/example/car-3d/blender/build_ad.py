@@ -198,7 +198,13 @@ def make_materials(gloss_hex):
     M['Body_Color'] = build_paint(gloss_hex)
     M['metal_gray'] = pbr('metal_gray', (0.35, 0.36, 0.39, 1), metal=1, rough=0.4)
     M['metal_chrome'] = pbr('metal_chrome', (0.85, 0.85, 0.85, 1), metal=1, rough=0.06)
-    M['Tires'] = pbr('Tires', (0.004, 0.004, 0.005, 1), rough=0.62)
+    M['Tires'] = pbr('Tires', (0.006, 0.006, 0.007, 1), rough=0.7)
+    tn = M['Tires'].node_tree; tb = [n for n in tn.nodes if n.type == 'BSDF_PRINCIPLED'][0]
+    tco = tn.nodes.new('ShaderNodeTexCoord'); tmp = tn.nodes.new('ShaderNodeMapping'); tmp.inputs['Scale'].default_value = (400, 400, 400)
+    tno = tn.nodes.new('ShaderNodeTexNoise'); tbu = tn.nodes.new('ShaderNodeBump'); tbu.inputs['Strength'].default_value = 0.4; tbu.inputs['Distance'].default_value = 0.0005
+    tn.links.new(tco.outputs['Object'], tmp.inputs['Vector']); tn.links.new(tmp.outputs['Vector'], tno.inputs['Vector']); tn.links.new(tno.outputs['Fac'], tbu.inputs['Height']); tn.links.new(tbu.outputs['Normal'], tb.inputs['Normal'])
+    tao = tn.nodes.new('ShaderNodeAmbientOcclusion'); tao.inputs['Distance'].default_value = 0.12; tmx = tn.nodes.new('ShaderNodeMath'); tmx.operation = 'MULTIPLY'
+    tn.links.new(tao.outputs['AO'], tmx.inputs[0]); tmx.inputs[1].default_value = 1.0; tn.links.new(tmx.outputs['Value'], tb.inputs['Roughness'])
     M['Ferrari_Yellow'] = pbr('trim_dark', (0.02, 0.02, 0.025, 1), metal=0.8, rough=0.4)
     # carbon: checker twill under clearcoat
     cm, nt, b = new_mat('Carbon_Fiber')
@@ -312,7 +318,12 @@ def build_env(hdri_path, H=2.2, R=60.0):
     gain = nt.nodes.new('ShaderNodeMath'); gain.operation = 'MULTIPLY'
     mix = nt.nodes.new('ShaderNodeVectorMath'); mix.operation = 'SCALE'; mix.inputs['Scale'].default_value = 0.10
     nt.links.new(t.outputs['Color'], mix.inputs[0]); nt.links.new(mix.outputs['Vector'], b.inputs['Base Color'])
-    setv(b, 'Roughness', 0.22); setv(b, ('Specular IOR Level', 'Specular'), 0.8); floor.data.materials.append(fm)
+    setv(b, ('Specular IOR Level', 'Specular'), 0.8)
+    fco = nt.nodes.new('ShaderNodeTexCoord'); fmp = nt.nodes.new('ShaderNodeMapping'); fmp.inputs['Scale'].default_value = (1.6, 1.6, 1.6)
+    fno = nt.nodes.new('ShaderNodeTexNoise'); fno.inputs['Scale'].default_value = 3.0; fno.inputs['Detail'].default_value = 8.0
+    frp = nt.nodes.new('ShaderNodeValToRGB'); frp.color_ramp.elements[0].color = (0.10, 0.10, 0.10, 1); frp.color_ramp.elements[1].color = (0.55, 0.55, 0.55, 1)
+    nt.links.new(fco.outputs['Object'], fmp.inputs['Vector']); nt.links.new(fmp.outputs['Vector'], fno.inputs['Vector']); nt.links.new(fno.outputs['Fac'], frp.inputs['Fac']); nt.links.new(frp.outputs['Color'], b.inputs['Roughness'])
+    floor.data.materials.append(fm)
     return floor, dome
 
 # ---------------------------------------------------------------- camera
@@ -389,6 +400,7 @@ def build_type(cam):
 def setup_render(scn, f0, f1):
     r = scn.render
     r.engine = 'CYCLES'; r.resolution_x = 1080; r.resolution_y = 1920; r.resolution_percentage = args.scale
+    r.use_overwrite = False; r.use_placeholder = True   # resumable: re-running skips frames already on disk
     r.fps = FPS; scn.frame_start = f0; scn.frame_end = f1
     c = scn.cycles; c.samples = args.samples; c.use_denoising = True
     try: c.denoiser = 'OPENIMAGEDENOISE'
