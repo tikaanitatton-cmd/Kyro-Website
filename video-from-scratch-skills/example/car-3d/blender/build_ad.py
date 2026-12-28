@@ -319,7 +319,7 @@ def build_env(hdri_path, H=2.2, R=60.0):
     dome.visible_shadow = False; dome.visible_diffuse = False; dome.visible_glossy = False; dome.visible_transmission = False
     fm, nt, b = new_mat('floor'); t = tex_node(nt)
     gain = nt.nodes.new('ShaderNodeMath'); gain.operation = 'MULTIPLY'
-    mix = nt.nodes.new('ShaderNodeVectorMath'); mix.operation = 'SCALE'; mix.inputs['Scale'].default_value = 0.10
+    mix = nt.nodes.new('ShaderNodeVectorMath'); mix.operation = 'SCALE'; mix.inputs['Scale'].default_value = 0.20
     nt.links.new(t.outputs['Color'], mix.inputs[0]); nt.links.new(mix.outputs['Vector'], b.inputs['Base Color'])
     setv(b, ('Specular IOR Level', 'Specular'), 0.8)
     fco = nt.nodes.new('ShaderNodeTexCoord'); fmp = nt.nodes.new('ShaderNodeMapping'); fmp.inputs['Scale'].default_value = (1.6, 1.6, 1.6)
