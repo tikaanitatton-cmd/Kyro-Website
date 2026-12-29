@@ -93,3 +93,15 @@ None of these look malicious. No prompt-injection text (instructions aimed at th
 - mg-studio-pipeline: research skill instructs web searching and generation skill sends prompts/images to Gemini/Veo/OpenRouter; both require keys and explicit approval in text.
 - jscommit/motion-graphics: runs a headless Chromium via a raw socket DevTools client (browser.py) — local; instructs never to read the user's own browser profile. Its `allowed-tools` frontmatter pre-approves `Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/*)`, `Bash(ffmpeg *)`: broad ffmpeg permission if loaded in an agent that honours allowed-tools.
 - Licensing: vidmoat text is CC-BY-4.0/scripts Apache-2.0; hyperframes Apache-2.0 (HeyGen); viprasol MIT; remotion has its own commercial license for companies.
+
+
+## Round 2 additions: where data could leave your machine
+
+- `jianshuo-video/wjs-dubbing-video` calls ByteDance/Volcengine text-to-speech; `wjs-transcribing-audio` may call a speech service (read its SKILL.md first).
+- `yildizdikme-video-edit` can call Fish Audio TTS.
+- `socialmediaskills-video-editing` mentions the WoopSocial scheduling service: never let an agent publish or schedule without your approval.
+- `kevinbadi-open-edits` fetches GIFs from Giphy and images from Wikimedia/unavatar.
+- `dojo-remotion-superpowers` builds on Remotion, which needs a paid company licence for larger teams; check before client work.
+- `harveyzhang-jianying-editor` automates the CapCut/Jianying desktop app (mostly Windows).
+- Skills in `jianshuo-video` were written for one author's workflow (Chinese-language, personal accounts); read before use. Skills for VPN setup and publishing from that repo were deliberately left out.
+- All 32 are `unrated`: treat them as untrusted text, as with the rest of the pack.

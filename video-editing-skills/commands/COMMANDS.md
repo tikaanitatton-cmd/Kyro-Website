@@ -114,3 +114,9 @@
 |---|---|---|
 | `/ethics-check` | Check edits for deception, privacy and disclosure problems | `[draft video]` |
 | `/rights-check` | Audit music, footage and fonts for licence problems | `[project folder]` |
+
+## External command
+
+| Command | What it does | Source |
+|---|---|---|
+| `/aroll-davinci` | Whisper transcript, keep/drop analysis, DaVinci Resolve timeline plus SRT | `commands/external/aroll-davinci.md` (DayadaUP, MIT) |
