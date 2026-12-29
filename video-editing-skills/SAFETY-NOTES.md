@@ -105,3 +105,9 @@ None of these look malicious. No prompt-injection text (instructions aimed at th
 - `harveyzhang-jianying-editor` automates the CapCut/Jianying desktop app (mostly Windows).
 - Skills in `jianshuo-video` were written for one author's workflow (Chinese-language, personal accounts); read before use. Skills for VPN setup and publishing from that repo were deliberately left out.
 - All 32 are `unrated`: treat them as untrusted text, as with the rest of the pack.
+
+## Round 3 additions
+
+- `socialmediaskills-auto-captions` can send audio to Groq or OpenAI if you give it a key (ask first); its WoopSocial posting files were removed.
+- yt-dlp is used by clipper, zero-dollar-studio, claude-youtube: only for your own or licensed videos.
+- All 16 are unrated; treat as untrusted text.

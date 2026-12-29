@@ -1,6 +1,6 @@
 # Skill catalog
 
-430 skills from 64 repositories, bundled in `skills/<source-folder>/<skill>/SKILL.md`. Tier = core (start here), useful, niche, unrated (not individually reviewed; description only).
+446 skills from 71 repositories, bundled in `skills/<source-folder>/<skill>/SKILL.md`. Tier = core (start here), useful, niche, unrated (not individually reviewed; description only).
 
 
 ## Orchestrators & pipelines (47)
@@ -909,6 +909,43 @@ Reviewed by reading SKILL.md and grepping scripts (not run). 5 promoted to core.
 
 Also added as a slash command (not a skill): `commands/external/aroll-davinci.md` (DayadaUP/claude-code-auto-video-edit, MIT): Whisper transcript to DaVinci Resolve timeline plus SRT.
 
+## Added in round 3 (16 skills, 7 repositories, all MIT)
+
+Descriptions only, not reviewed or run (tier `unrated`). Reviewing `color-grading` (fills the thin colour category), `clipper` and the Liamrjohnston `cut` skill first is suggested. The WoopSocial posting files were removed. yt-dlp appears in several skills: use it only on your own or licensed videos. `color-grading` mentions `rm -rf /` only as a blocked command in its safety tests.
+
+- **cut** [unrated] (Liamrjohnston/ai-video-editor, MIT): Cut raw talking-head footage into a tight spoken edit. Finds the best complete take of every line, removes every bit of dead air down to the frame, never clips the end of a word or chops a breath in half, and checks every join for
+  Path: `skills/liamrjohnston-ai-video-editor/cut`
+- **captions** [unrated] (Liamrjohnston/ai-video-editor, MIT): Make the captions for a talking-head Reel: two or three words a screen and never more than three visible, built from the cut's word timings, placed where they read best in each layout (just above the head, in the split-screen seam
+  Path: `skills/liamrjohnston-ai-video-editor/captions`
+- **hook-opening** [unrated] (Liamrjohnston/ai-video-editor, MIT): Design the first 3 seconds of a talking-head Reel: the topic is clear in the first 1 to 2 seconds with the sound off, and big on-screen text (3 to 5 words, at most 2 lines, inside the safe zone, one or two words in an accent colou
+  Path: `skills/liamrjohnston-ai-video-editor/hook-opening`
+- **music** [unrated] (Liamrjohnston/ai-video-editor, MIT): Put one music bed under the voice of a talking-head Reel: starts after the hook, fades in and out, trimmed or looped to the video length, ducked under speech so the voice always stays on top, then levelled to about -14 LUFS with a
+  Path: `skills/liamrjohnston-ai-video-editor/music`
+- **sound-effects** [unrated] (Liamrjohnston/ai-video-editor, MIT): Put a sound effect on every movement in a Reel, at the exact frame it moves, chosen from a curated 45-sound bank (plus any of your own) for what actually fits. One riser after the hook, exact hit counts, no repeats on neighbouring
+  Path: `skills/liamrjohnston-ai-video-editor/sound-effects`
+- **cover** [unrated] (Liamrjohnston/ai-video-editor, MIT): Make the Reel cover from the Reel itself: find the frame in the first 3 seconds where the big hook text is fully on screen, use that exact frame as the cover, and check the text sits inside the area that survives Instagram's 3:4 p
+  Path: `skills/liamrjohnston-ai-video-editor/cover`
+- **style** [unrated] (Liamrjohnston/ai-video-editor, MIT): Keep a talking-head Reel's layout the same every time, in the style the user picked (Clean and simple, Split screen, or Full cinematic with motion graphics). Codes every line into layout modes (IN BIG, IN SMALL, OUT, FULL), places
+  Path: `skills/liamrjohnston-ai-video-editor/style`
+- **clipper** [unrated] (RealAdii/clipper-skill, MIT): Turn a long podcast, interview, panel, livestream or X broadcast into a pack of topical, post-ready short clips, like an AI clipping SaaS but running on your own machine (macOS, Windows or Linux) with no per-minute fees. Downloads
+  Path: `skills/realadii-clipper/clipper`
+- **edit-footage** [unrated] (TheNoumanDev/zero-dollar-studio, MIT): Turn your own raw talking-head recording (phone or webcam, several takes, flubs, "um"s and pauses) into a finished vertical reel for $0, locally. Local tools transcribe it word by word, keep the best take of every line, cut false 
+  Path: `skills/zero-dollar-studio/edit-footage`
+- **snipshorts** [unrated] (TheNoumanDev/zero-dollar-studio, MIT): Turn a long podcast, interview, talk, Twitch/YouTube stream or gameplay video (GTA 6, GTA V RP, Fortnite) (YouTube link or local video) into vertical Shorts/Reels/TikToks for $0, as a free, open-source OpusClip alternative with no
+  Path: `skills/zero-dollar-studio/snipshorts`
+- **make-video** [unrated] (TheNoumanDev/zero-dollar-studio, MIT): Make a finished social video (YouTube Short, Instagram Reel or YouTube long-form) for $0 with Remotion and local AI tools, from a one-line idea to a checked MP4. It covers script writing, voices (Chatterbox, with optional cloning 
+  Path: `skills/zero-dollar-studio/make-video`
+- **podcast-summary** [unrated] (TheNoumanDev/zero-dollar-studio, MIT): Turn a podcast or interview link into an animated summary video for $0, locally. Whole-sentence clips of the speakers' real voices are cut from the episode (word-snapped, silence-walked, Whisper-checked), and on screen each speake
+  Path: `skills/zero-dollar-studio/podcast-summary`
+- **color-grading** [unrated] (kajisho5/color-grading-skill, MIT): Deterministic colour grading / colour correction execution Skill for the AI Video Production Ecosystem. Use it when a caller (normally video-production-agent) has already decided which colour treatment to apply to a video and need
+  Path: `skills/kajisho5-color-grading/color-grading`
+- **auto-captions-skill** [unrated] (social-media-skills/auto-captions-skill, MIT): Auto captions for videos, made on the user's own computer by their AI agent: transcribes speech with a time for every word (free local Whisper by default, or the user's own Groq or Deepgram key, or existing subtitles), proofreads 
+  Path: `skills/socialmediaskills-auto-captions/auto-captions-skill`
+- **awa-video-reel** [unrated] (Awa67572/awa-video-reel, MIT): Edit any video up to 1 minute so the visuals and sound match what is being said. It transcribes the video, plans an edit from the words (48 face-tracked effects, captions and text cards built in HyperFrames, camera punch-ins, opti
+  Path: `skills/awa-video-reel/awa-video-reel`
+- **youtube** [unrated] (AgriciDaniel/claude-youtube, MIT): The ultimate YouTube creator skill. Covers channel audits, video SEO, retention-engineered scripts, hook writing, thumbnail briefs, content strategy, content calendars, Shorts optimisation, analytics interpretation, monetisation p
+  Path: `skills/agricidaniel-claude-youtube/youtube`
+
 ## Not bundled (licence), still worth knowing
 
 - **appariciojunior/video-editor-skills** (CC BY-NC 4.0 (non-commercial)). 12 DaVinci Resolve skills for a first-pass vlog edit: transcript rough cut, pacing rules, B-roll, voice/loudness, captions, music ducking, Remotion motion overlays, YouTube export. Not bundled: commercial use not allowed (you run an agency). Link: https://github.com/appariciojunior/video-editor-skills
@@ -933,3 +970,4 @@ Also added as a slash command (not a skill): `commands/external/aroll-davinci.md
 - **ChatCut-Inc/agent-plugin, video-db/skills** (Apache-2.0 / MIT). Depend on a hosted editing service, so footage would leave the machine. Not bundled.
 - **vargHQ/skills, Vincentwei1021/anything2explainer, doorlessai/explainer-video and similar** : AI generation or animation, not footage editing, and generation costs credits. Not bundled.
 - **zhuyansen/awesome-claude-video-skills, subclip-app/community-video-editing-skills** : link directories; worth browsing for more.
+- **oil-oil/oil-studio-skill, blotato/contentskills, TubeLabHQ/youtube-research-skills, EditAtlas/skills** (MIT / Apache-2.0). Need a vendor app or hosted service, or are research rather than editing. Not bundled.

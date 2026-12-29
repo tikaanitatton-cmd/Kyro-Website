@@ -5252,5 +5252,181 @@
   "cat": "Orchestrators & pipelines",
   "path": "skills/jakeschincariol-master-skills/edit",
   "tier": "core"
+ },
+ {
+  "name": "cut",
+  "source": "liamrjohnston-ai-video-editor",
+  "repo": "Liamrjohnston/ai-video-editor",
+  "url": "https://github.com/Liamrjohnston/ai-video-editor",
+  "license": "MIT",
+  "desc": "Cut raw talking-head footage into a tight spoken edit. Finds the best complete take of every line, removes every bit of dead air down to the frame, never clips the end of a word or chops a breath in half, and checks every join for picture jumps, mic dropouts and voice level. Use first, on the raw recording.",
+  "cat": "Cut craft, pacing & B-roll",
+  "path": "skills/liamrjohnston-ai-video-editor/cut",
+  "tier": "unrated"
+ },
+ {
+  "name": "captions",
+  "source": "liamrjohnston-ai-video-editor",
+  "repo": "Liamrjohnston/ai-video-editor",
+  "url": "https://github.com/Liamrjohnston/ai-video-editor",
+  "license": "MIT",
+  "desc": "Make the captions for a talking-head Reel: two or three words a screen and never more than three visible, built from the cut's word timings, placed where they read best in each layout (just above the head, in the split-screen seam, or low in full-frame shots) and rendered on their own layer so zooms never touch them. Plain digit",
+  "cat": "Captions & subtitles",
+  "path": "skills/liamrjohnston-ai-video-editor/captions",
+  "tier": "unrated"
+ },
+ {
+  "name": "hook-opening",
+  "source": "liamrjohnston-ai-video-editor",
+  "repo": "Liamrjohnston/ai-video-editor",
+  "url": "https://github.com/Liamrjohnston/ai-video-editor",
+  "license": "MIT",
+  "desc": "Design the first 3 seconds of a talking-head Reel: the topic is clear in the first 1 to 2 seconds with the sound off, and big on-screen text (3 to 5 words, at most 2 lines, inside the safe zone, one or two words in an accent colour) replaces the captions for the whole hook. The text makes one real move into place in the first se",
+  "cat": "Hooks, titles, thumbnails & strategy",
+  "path": "skills/liamrjohnston-ai-video-editor/hook-opening",
+  "tier": "unrated"
+ },
+ {
+  "name": "music",
+  "source": "liamrjohnston-ai-video-editor",
+  "repo": "Liamrjohnston/ai-video-editor",
+  "url": "https://github.com/Liamrjohnston/ai-video-editor",
+  "license": "MIT",
+  "desc": "Put one music bed under the voice of a talking-head Reel: starts after the hook, fades in and out, trimmed or looped to the video length, ducked under speech so the voice always stays on top, then levelled to about -14 LUFS with a true peak under -1 dBTP. Optional second track with a 1 second crossfade. Your own licensed tracks ",
+  "cat": "Audio, music & sound",
+  "path": "skills/liamrjohnston-ai-video-editor/music",
+  "tier": "unrated"
+ },
+ {
+  "name": "sound-effects",
+  "source": "liamrjohnston-ai-video-editor",
+  "repo": "Liamrjohnston/ai-video-editor",
+  "url": "https://github.com/Liamrjohnston/ai-video-editor",
+  "license": "MIT",
+  "desc": "Put a sound effect on every movement in a Reel, at the exact frame it moves, chosen from a curated 45-sound bank (plus any of your own) for what actually fits. One riser after the hook, exact hit counts, no repeats on neighbouring moments, voice always on top. Then audits the encoded video and replaces anything that fails. Use a",
+  "cat": "Audio, music & sound",
+  "path": "skills/liamrjohnston-ai-video-editor/sound-effects",
+  "tier": "unrated"
+ },
+ {
+  "name": "cover",
+  "source": "liamrjohnston-ai-video-editor",
+  "repo": "Liamrjohnston/ai-video-editor",
+  "url": "https://github.com/Liamrjohnston/ai-video-editor",
+  "license": "MIT",
+  "desc": "Make the Reel cover from the Reel itself: find the frame in the first 3 seconds where the big hook text is fully on screen, use that exact frame as the cover, and check the text sits inside the area that survives Instagram's 3:4 profile-grid crop. Nothing is drawn on top: no new title, no boxes, no badges. Writes a 1080x1920 JPG",
+  "cat": "Hooks, titles, thumbnails & strategy",
+  "path": "skills/liamrjohnston-ai-video-editor/cover",
+  "tier": "unrated"
+ },
+ {
+  "name": "style",
+  "source": "liamrjohnston-ai-video-editor",
+  "repo": "Liamrjohnston/ai-video-editor",
+  "url": "https://github.com/Liamrjohnston/ai-video-editor",
+  "license": "MIT",
+  "desc": "Keep a talking-head Reel's layout the same every time, in the style the user picked (Clean and simple, Split screen, or Full cinematic with motion graphics). Codes every line into layout modes (IN BIG, IN SMALL, OUT, FULL), places the speaker and graphics by exact pixels and adds the slow zooms. Captions are the separate caption",
+  "cat": "Short-form, clips & ads",
+  "path": "skills/liamrjohnston-ai-video-editor/style",
+  "tier": "unrated"
+ },
+ {
+  "name": "clipper",
+  "source": "realadii-clipper",
+  "repo": "RealAdii/clipper-skill",
+  "url": "https://github.com/RealAdii/clipper-skill",
+  "license": "MIT",
+  "desc": "Turn a long podcast, interview, panel, livestream or X broadcast into a pack of topical, post-ready short clips, like an AI clipping SaaS but running on your own machine (macOS, Windows or Linux) with no per-minute fees. Downloads the source (X, YouTube, any yt-dlp link, or a local file), transcribes it on-device with Whisper (M",
+  "cat": "Short-form, clips & ads",
+  "path": "skills/realadii-clipper/clipper",
+  "tier": "unrated"
+ },
+ {
+  "name": "edit-footage",
+  "source": "zero-dollar-studio",
+  "repo": "TheNoumanDev/zero-dollar-studio",
+  "url": "https://github.com/TheNoumanDev/zero-dollar-studio",
+  "license": "MIT",
+  "desc": "Turn your own raw talking-head recording (phone or webcam, several takes, flubs, \"um\"s and pauses) into a finished vertical reel for $0, locally. Local tools transcribe it word by word, keep the best take of every line, cut false starts, fillers and dead air, then snipshorts' Remotion composition frames your face in 9:16 and add",
+  "cat": "Orchestrators & pipelines",
+  "path": "skills/zero-dollar-studio/edit-footage",
+  "tier": "unrated"
+ },
+ {
+  "name": "snipshorts",
+  "source": "zero-dollar-studio",
+  "repo": "TheNoumanDev/zero-dollar-studio",
+  "url": "https://github.com/TheNoumanDev/zero-dollar-studio",
+  "license": "MIT",
+  "desc": "Turn a long podcast, interview, talk, Twitch/YouTube stream or gameplay video (GTA 6, GTA V RP, Fortnite) (YouTube link or local video) into vertical Shorts/Reels/TikToks for $0, as a free, open-source OpusClip alternative with no watermark. Claude picks 20-45 s hook-first moments, local tools jump-cut dead air and track the act",
+  "cat": "Short-form, clips & ads",
+  "path": "skills/zero-dollar-studio/snipshorts",
+  "tier": "unrated"
+ },
+ {
+  "name": "make-video",
+  "source": "zero-dollar-studio",
+  "repo": "TheNoumanDev/zero-dollar-studio",
+  "url": "https://github.com/TheNoumanDev/zero-dollar-studio",
+  "license": "MIT",
+  "desc": "Make a finished social video (YouTube Short, Instagram Reel or YouTube long-form) for $0 with Remotion and local AI tools, from a one-line idea to a checked MP4. It covers script writing, voices (Chatterbox, with optional cloning of your own voice), word-synced captions (Whisper), music and SFX written as code (FluidSynth), rend",
+  "cat": "Orchestrators & pipelines",
+  "path": "skills/zero-dollar-studio/make-video",
+  "tier": "unrated"
+ },
+ {
+  "name": "podcast-summary",
+  "source": "zero-dollar-studio",
+  "repo": "TheNoumanDev/zero-dollar-studio",
+  "url": "https://github.com/TheNoumanDev/zero-dollar-studio",
+  "license": "MIT",
+  "desc": "Turn a podcast or interview link into an animated summary video for $0, locally. Whole-sentence clips of the speakers' real voices are cut from the episode (word-snapped, silence-walked, Whisper-checked), and on screen each speaker's real photo cut-out is animated into a talking face from their own voice (JoyVASA + LivePortrait)",
+  "cat": "Long-form (YouTube, podcast, talks, tutorials)",
+  "path": "skills/zero-dollar-studio/podcast-summary",
+  "tier": "unrated"
+ },
+ {
+  "name": "color-grading",
+  "source": "kajisho5-color-grading",
+  "repo": "kajisho5/color-grading-skill",
+  "url": "https://github.com/kajisho5/color-grading-skill",
+  "license": "MIT",
+  "desc": "Deterministic colour grading / colour correction execution Skill for the AI Video Production Ecosystem. Use it when a caller (normally video-production-agent) has already decided which colour treatment to apply to a video and needs it executed safely - HDR (PQ/HLG, BT.2020) to SDR BT.709 tone mapping with an explicit curve, appl",
+  "cat": "Color & finishing",
+  "path": "skills/kajisho5-color-grading/color-grading",
+  "tier": "unrated"
+ },
+ {
+  "name": "auto-captions-skill",
+  "source": "socialmediaskills-auto-captions",
+  "repo": "social-media-skills/auto-captions-skill",
+  "url": "https://github.com/social-media-skills/auto-captions-skill",
+  "license": "MIT",
+  "desc": "Auto captions for videos, made on the user's own computer by their AI agent: transcribes speech with a time for every word (free local Whisper by default, or the user's own Groq or Deepgram key, or existing subtitles), proofreads names and numbers, burns creator-style captions into the video (8 presets: word highlight, bold, pil",
+  "cat": "Captions & subtitles",
+  "path": "skills/socialmediaskills-auto-captions/auto-captions-skill",
+  "tier": "unrated"
+ },
+ {
+  "name": "awa-video-reel",
+  "source": "awa-video-reel",
+  "repo": "Awa67572/awa-video-reel",
+  "url": "https://github.com/Awa67572/awa-video-reel",
+  "license": "MIT",
+  "desc": "Edit any video up to 1 minute so the visuals and sound match what is being said. It transcribes the video, plans an edit from the words (48 face-tracked effects, captions and text cards built in HyperFrames, camera punch-ins, optional Remotion intro and follow cards), adds royalty-free background music that ducks under the voice",
+  "cat": "Short-form, clips & ads",
+  "path": "skills/awa-video-reel/awa-video-reel",
+  "tier": "unrated"
+ },
+ {
+  "name": "youtube",
+  "source": "agricidaniel-claude-youtube",
+  "repo": "AgriciDaniel/claude-youtube",
+  "url": "https://github.com/AgriciDaniel/claude-youtube",
+  "license": "MIT",
+  "desc": "The ultimate YouTube creator skill. Covers channel audits, video SEO, retention-engineered scripts, hook writing, thumbnail briefs, content strategy, content calendars, Shorts optimisation, analytics interpretation, monetisation planning, competitor research, cross-platform repurposing, upload metadata packages, and data-driven ",
+  "cat": "Hooks, titles, thumbnails & strategy",
+  "path": "skills/agricidaniel-claude-youtube/youtube",
+  "tier": "unrated"
  }
 ]
