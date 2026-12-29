@@ -78,3 +78,7 @@
 - ugc-creator (vidmoat) Short-form, clips & ads
 - heditor (pycodebr-heditor) Talking-head reel formats
 - talking-head-b-roll (iart-motion-skills) Talking-head reel formats
+
+## Round 2 core additions (reviewed, not run)
+
+`editor` (MakeMyClip, local ffmpeg+whisper.cpp), `recut`, `video-edit`, `video-editing-skill`, `edit-dead-space`. Hosted-service parts were removed. Test each on a sample clip before client work; several run npx/pip installs, so approve those one by one.

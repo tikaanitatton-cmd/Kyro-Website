@@ -4987,7 +4987,7 @@
   "desc": "Use when the user has 2+ recordings of the same event (each with a `.sync.json` sidecar from wjs-syncing-multicam) and wants them combined into a single MP4 — auto-switching between cams second-by-second on audio energy, with optional picture-in-picture inset. Triggers — \"auto-edit multicam\", \"做个剪辑\", \"切几个机位\", \"把这几个视频合成一个\", \"comb",
   "cat": "Cut craft, pacing & B-roll",
   "path": "skills/jianshuo-video/wjs-editing-multicam",
-  "tier": "unrated"
+  "tier": "niche"
  },
  {
   "name": "wjs-syncing-multicam",
@@ -4998,7 +4998,7 @@
   "desc": "Use when the user has 2+ video / audio recordings of the same event captured by different devices (cameras, phones, separate audio recorders) and wants them aligned to a single common timeline. Outputs only a lightweight `.sync.json` sidecar per input — original files are never re-encoded. Triggers — \"多机位同步\", \"对齐这几个机位\", \"match c",
   "cat": "FFmpeg & NLE tooling (Resolve, FCP XML)",
   "path": "skills/jianshuo-video/wjs-syncing-multicam",
-  "tier": "unrated"
+  "tier": "niche"
  },
  {
   "name": "wjs-burning-subtitles",
@@ -5009,7 +5009,7 @@
   "desc": "Use when the user has a video + an SRT and wants the subtitles either burned into the pixels (libass, always-visible) or soft-muxed as a togglable track. Also handles the final composite step for the localization pipeline — burn subs, mix a dub track, and keep the original audio as a low-volume bed, all in ONE ffmpeg encode (no ",
   "cat": "Captions & subtitles",
   "path": "skills/jianshuo-video/wjs-burning-subtitles",
-  "tier": "unrated"
+  "tier": "useful"
  },
  {
   "name": "wjs-reframing-video",
@@ -5020,7 +5020,7 @@
   "desc": "Use when the user wants to convert a video between horizontal and vertical orientations while preserving the inverted aspect ratio (16:9 ↔ 9:16, 4:3 ↔ 3:4, 21:9 ↔ 9:21). The skill crops a narrow band from the source and tracks the active speaker — the person whose mouth is moving — via MediaPipe face landmarks and mouth-aspect-r",
   "cat": "Short-form, clips & ads",
   "path": "skills/jianshuo-video/wjs-reframing-video",
-  "tier": "unrated"
+  "tier": "useful"
  },
  {
   "name": "wjs-segmenting-video",
@@ -5031,7 +5031,7 @@
   "desc": "Use when the user has a long-form video (interview / lecture / podcast / conversation) and a transcript SRT, and wants to extract 3–6 stand-alone topical short clips from it. This skill ONLY cuts and crops — it produces raw clips + per-clip SRTs as a hand-off package for downstream post-production (`/wjs-overlaying-video`). Trig",
   "cat": "Short-form, clips & ads",
   "path": "skills/jianshuo-video/wjs-segmenting-video",
-  "tier": "unrated"
+  "tier": "niche"
  },
  {
   "name": "wjs-translating-subtitles",
@@ -5042,7 +5042,7 @@
   "desc": "Use when the user has an SRT (or transcript text) in one language and wants it translated to another, with punctuation-bounded re-segmentation so cues end at real sentence breaks. Simplified Chinese (zh-CN) and English (en) are first-class targets; other targets follow the same rules. Outputs a target-language SRT or bilingual S",
   "cat": "Captions & subtitles",
   "path": "skills/jianshuo-video/wjs-translating-subtitles",
-  "tier": "unrated"
+  "tier": "niche"
  },
  {
   "name": "wjs-transcribing-audio",
@@ -5053,29 +5053,7 @@
   "desc": "Use when the user has audio or video and wants a timestamped transcript (SRT) in the source language. Routes by source language — Chinese defaults to Volcano (豆包) ASR; other languages (Spanish, English, Portuguese, French, Italian, Japanese, Korean, etc.) use OpenAI Whisper API with word-level timestamps and self-assembled cues.",
   "cat": "FFmpeg & NLE tooling (Resolve, FCP XML)",
   "path": "skills/jianshuo-video/wjs-transcribing-audio",
-  "tier": "unrated"
- },
- {
-  "name": "wjs-dubbing-video",
-  "source": "jianshuo-video",
-  "repo": "jianshuo/claude-skills",
-  "url": "https://github.com/jianshuo/claude-skills",
-  "license": "MIT",
-  "desc": "Use when the user has a video + a target-language SRT and wants the video to actually speak that language — generates a time-aligned TTS voice dub. Routes by voice ID — Volcano (豆包) TTS for Chinese, edge-tts neural for any language. Defaults to one voice (single-speaker); opt-in multi-speaker via visual diarization. Outputs `*_<",
-  "cat": "Audio, music & sound",
-  "path": "skills/jianshuo-video/wjs-dubbing-video",
-  "tier": "unrated"
- },
- {
-  "name": "wjs-localizing-video",
-  "source": "jianshuo-video",
-  "repo": "jianshuo/claude-skills",
-  "url": "https://github.com/jianshuo/claude-skills",
-  "license": "MIT",
-  "desc": "Thin orchestrator for the end-to-end video localization pipeline. Routes to the four focused sub-skills — /wjs-transcribing-audio, /wjs-translating-subtitles, /wjs-dubbing-video, /wjs-burning-subtitles. Use when the user asks for full localization in one go (\"帮我把这个西班牙语视频做成中文字幕+配音\", \"translate and dub this video\", \"做完整的本地化\"). For",
-  "cat": "Orchestrators & pipelines",
-  "path": "skills/jianshuo-video/wjs-localizing-video",
-  "tier": "unrated"
+  "tier": "niche"
  },
  {
   "name": "wjs-overlaying-video",
@@ -5086,7 +5064,7 @@
   "desc": "Use when the user has one or more video clips and wants to add post-production on top — AI-generated cover as first frame, HTML/CSS captions synced to SRT, kinetic illustration overlays at hook moments, chapter chips, end-card CTA, or any other timed motion graphics. Most often used as the downstream of `/wjs-segmenting-video` —",
   "cat": "Motion graphics & programmatic video",
   "path": "skills/jianshuo-video/wjs-overlaying-video",
-  "tier": "unrated"
+  "tier": "niche"
  },
  {
   "name": "editor",
@@ -5097,7 +5075,7 @@
   "desc": "Local, open-source video editor that agents drive with FFmpeg and whisper.cpp. Use when the user wants to edit a video file - cut out silence, pauses or dead air; remove repeated takes or cut words using the transcript; add captions or subtitles; make a vertical 9:16 (Shorts, Reels, TikTok), square or 4:5 version, or get a video",
   "cat": "Orchestrators & pipelines",
   "path": "skills/makemyclip-editor/editor",
-  "tier": "unrated"
+  "tier": "core"
  },
  {
   "name": "recut",
@@ -5108,7 +5086,7 @@
   "desc": "Complete video editor, motion designer and sound designer with a memory. Learns any creator's style from their videos frame by frame and sound by sound, stores it, and edits the user's clips in it. Handles reels, ads, talking heads, podcasts, launch and promo films from a script, captions, colour, sound, beat cuts and delivery. ",
   "cat": "Orchestrators & pipelines",
   "path": "skills/romeoonchain-recut/recut",
-  "tier": "unrated"
+  "tier": "core"
  },
  {
   "name": "video-edit",
@@ -5119,7 +5097,7 @@
   "desc": "Edit talking-head, tutorial, explainer and Short videos with Claude Code. Word-accurate cuts from raw takes, motion graphics built as HTML + GSAP (optionally three.js) pages locked to the spoken words, sound effects synthesized in Python, honest loudness handling and frame-exact rendering. On first use it asks for the creator's ",
   "cat": "Long-form (YouTube, podcast, talks, tutorials)",
   "path": "skills/yildizdikme-video-edit/video-edit",
-  "tier": "unrated"
+  "tier": "core"
  },
  {
   "name": "reverse-engineer",
@@ -5130,7 +5108,7 @@
   "desc": "Reverse-engineer the editing style of any reference video (YouTube / Reels / TikTok URL or a local file) and turn it into the first iteration of a new editing skill. Measures pacing (cuts, shot lengths), motion, faces/layout, colour, loudness and speech pace, builds shot-by-shot contact sheets for the agent to study, then scaffo",
   "cat": "Orchestrators & pipelines",
   "path": "skills/kevinbadi-open-edits/reverse-engineer",
-  "tier": "unrated"
+  "tier": "niche"
  },
  {
   "name": "fireship-style-short",
@@ -5141,7 +5119,7 @@
   "desc": "Vertical (9:16, 1080x1920) short-form version of the Fireship \"Code Report\" editor for Shorts / Reels / TikTok, 30 to 60 s over a voiceover or any audio overlay. Faceless, 100% B-roll that LITERALLY shows each line (real news/event footage as full-width bands over a blurred fill, Wikipedia/doc highlighter cards, real tweet cards",
   "cat": "Short-form, clips & ads",
   "path": "skills/kevinbadi-open-edits/fireship-style-short",
-  "tier": "unrated"
+  "tier": "niche"
  },
  {
   "name": "longform-animated-talking-head",
@@ -5152,7 +5130,7 @@
   "desc": "Edit a LANDSCAPE (16:9, YouTube long-form) talking-head clip Kevin records at his desk into a fast-paced animated hyper-edit — 1920x1080, split layout by default (animation slot left, his head in a ringed card right) with full-bleed and hero-slot layouts as accents, motion-graphic cards, real logos, Giphy reaction GIFs, YouTube ",
   "cat": "Long-form (YouTube, podcast, talks, tutorials)",
   "path": "skills/kevinbadi-open-edits/longform-animated-talking-head",
-  "tier": "unrated"
+  "tier": "niche"
  },
  {
   "name": "fireship-style-edit",
@@ -5163,29 +5141,7 @@
   "desc": "Edit or build a FACELESS, Fireship \"Code Report\"-style tech news video (16:9, 1920x1080) — narrator never on screen, 100% B-roll that LITERALLY shows what each line says (footage of the actual person/event via fetch_footage.py, real article/doc screenshots with an orange highlighter sweep, tweet cards with X mark + profile pictu",
   "cat": "Long-form (YouTube, podcast, talks, tutorials)",
   "path": "skills/kevinbadi-open-edits/fireship-style-edit",
-  "tier": "unrated"
- },
- {
-  "name": "split-animated-talking-head",
-  "source": "kevinbadi-open-edits",
-  "repo": "kevinbadi/open-edits",
-  "url": "https://github.com/kevinbadi/open-edits",
-  "license": "MIT",
-  "desc": "Turn a user-supplied talking-head clip (webcam, phone selfie, or recorded speaker) plus an optional script or source URL into a split-format vertical short — custom-generated animations in the top ~50%, the provided talking-head cropped into a taller rounded band across the bottom, kinetic captions synced to the clip's own voice",
-  "cat": "Short-form, clips & ads",
-  "path": "skills/kevinbadi-open-edits/split-animated-talking-head",
-  "tier": "unrated"
- },
- {
-  "name": "split-animated-short",
-  "source": "kevinbadi-open-edits",
-  "repo": "kevinbadi/open-edits",
-  "url": "https://github.com/kevinbadi/open-edits",
-  "license": "MIT",
-  "desc": "Turn a video script OR a source video URL (IG reel / YouTube / TikTok) into a 55/45 split-format vertical short — custom-generated animations in the top 55%, the AI persona (Megan/Danny) talking in a rounded band across the bottom 45%, narration + kinetic captions synced to the persona's voice. Zero source pixels used. Trigger w",
-  "cat": "Short-form, clips & ads",
-  "path": "skills/kevinbadi-open-edits/split-animated-short",
-  "tier": "unrated"
+  "tier": "niche"
  },
  {
   "name": "video-editing",
@@ -5196,7 +5152,7 @@
   "desc": "Turn an approved script, provided talking-head/voiceover media, and gathered assets into a polished, creator-grade vertical (9:16) short rendered with HyperFrames. Encodes a non-negotiable init→preview→lint→render→verify workflow; a reusable editorial house look (mixed serif/sans headlines, paper-stage and dark-grid grounds, sta",
   "cat": "Short-form, clips & ads",
   "path": "skills/nopefallacy-vertical-video/video-editing",
-  "tier": "unrated"
+  "tier": "useful"
  },
  {
   "name": "video-editing-skill",
@@ -5207,7 +5163,7 @@
   "desc": "Video editing skill: edit a talking-head video (YouTube video, course lesson, product demo, podcast on camera, vlog) the way an editor would. Transcribes with word timestamps (free local faster-whisper, your own Groq or OpenAI key, or an existing SRT/VTT), removes silences, \"um\"s and \"uh\"s, stutters and retakes (keeps the last t",
   "cat": "Long-form (YouTube, podcast, talks, tutorials)",
   "path": "skills/socialmediaskills-video-editing/video-editing-skill",
-  "tier": "unrated"
+  "tier": "core"
  },
  {
   "name": "edit",
@@ -5218,7 +5174,7 @@
   "desc": "Edit a long YouTube video (or a reel) in code from the creator's voiceover - word screens, website and app screens with markers, b-roll, GIFs and memes, versus cards, bars, gauges, flows, node diagrams, maps, re-created chats and terminals - in their own design system, rendered with HyperFrames. Use when the creator says \"edit t",
   "cat": "Long-form (YouTube, podcast, talks, tutorials)",
   "path": "skills/mohcen56-ytb-edit-kit/edit",
-  "tier": "unrated"
+  "tier": "niche"
  },
  {
   "name": "design-system",
@@ -5229,7 +5185,7 @@
   "desc": "Grill the creator until they have their own visual system for videos and thumbnails - colors, fonts, text style, captions, sound rules, editing pace and things they never do - then write it to brand/design.md and brand/design.json, which the other skills and tools read. If the creator already made a brand somewhere in the projec",
   "cat": "Long-form (YouTube, podcast, talks, tutorials)",
   "path": "skills/mohcen56-ytb-edit-kit/design-system",
-  "tier": "unrated"
+  "tier": "useful"
  },
  {
   "name": "script-and-audio",
@@ -5240,7 +5196,7 @@
   "desc": "Write or tighten a YouTube script so it edits cleanly in code (short beats, clear turns, concrete examples, line-to-visual plan) and prepare/cut the voiceover audio (transcribe, catch Whisper skipped spans, tighten pauses, check WPM and loudness). Use before `edit` when starting from a topic, a rough draft, or a raw voiceover.",
   "cat": "Long-form (YouTube, podcast, talks, tutorials)",
   "path": "skills/mohcen56-ytb-edit-kit/script-and-audio",
-  "tier": "unrated"
+  "tier": "useful"
  },
  {
   "name": "transcribe",
@@ -5251,7 +5207,7 @@
   "desc": "Transcribe audio or video files to text with timestamps. Produces word-level Caption JSON through the official remotion-captions flow (npx remotion whisper transcribe, or ElevenLabs Scribe via @remotion/elevenlabs when local transcription can't run), plus an SRT export generated from those captions and plain text, for use with R",
   "cat": "Captions & subtitles",
   "path": "skills/dojo-remotion-superpowers/transcribe",
-  "tier": "unrated"
+  "tier": "useful"
  },
  {
   "name": "add-captions",
@@ -5262,7 +5218,7 @@
   "desc": "Add TikTok-style, karaoke, YouTube or minimal captions to your Remotion video. Gets word-level captions through the official remotion-captions flow (npx remotion whisper transcribe, or ElevenLabs Scribe via @remotion/elevenlabs when local transcription can't run), or imports the user's SRT with parseSrt, installs the official ca",
   "cat": "Captions & subtitles",
   "path": "skills/dojo-remotion-superpowers/add-captions",
-  "tier": "unrated"
+  "tier": "useful"
  },
  {
   "name": "add-transitions",
@@ -5273,7 +5229,7 @@
   "desc": "Add professional scene transitions to your Remotion video. Choose from fade, slide, wipe, flip, clock-wipe and light-leak overlays — with spring or linear timing.",
   "cat": "Motion graphics & programmatic video",
   "path": "skills/dojo-remotion-superpowers/add-transitions",
-  "tier": "unrated"
+  "tier": "niche"
  },
  {
   "name": "create-short",
@@ -5284,40 +5240,7 @@
   "desc": "Create a short-form vertical video (TikTok, Instagram Reels, YouTube Shorts). Optimized 9:16 pipeline with a live Studio preview, auto-captions, hook-first structure, and background music mood selection; renders to MP4 only when you ask.",
   "cat": "Short-form, clips & ads",
   "path": "skills/dojo-remotion-superpowers/create-short",
-  "tier": "unrated"
- },
- {
-  "name": "review-video",
-  "source": "dojo-remotion-superpowers",
-  "repo": "DojoCodingLabs/remotion-superpowers",
-  "url": "https://github.com/DojoCodingLabs/remotion-superpowers",
-  "license": "MIT",
-  "desc": "Review a Remotion video with AI vision. Starts with a cheap local check of rendered still frames, then has TwelveLabs watch the full render and score it against a JSON rubric (pacing, composition, text legibility, audio sync and more) with timestamped fixes, applies the fixes and re-reviews. The feedback loop that closes the pro",
-  "cat": "Orchestrators & pipelines",
-  "path": "skills/dojo-remotion-superpowers/review-video",
-  "tier": "unrated"
- },
- {
-  "name": "jianying-editor",
-  "source": "harveyzhang-jianying-editor",
-  "repo": "harveyzhang/jianying-editor-skill",
-  "url": "https://github.com/harveyzhang/jianying-editor-skill",
-  "license": "MIT",
-  "desc": "面向主流 AI Agents（Claude Code、Codex、Antigravity、Cursor、Trae、OpenCode）的剪映 / CapCut 自动化剪辑 Skill，提供高级 Python 封装 (JyWrapper)，支持跨平台草稿生成（Windows/macOS）、CapCut macOS 实验性兼容、素材自包含导入、Edge TTS 配音与字幕对齐、Web 动效录屏合成及 Windows 5.9 及以下自动导出。",
-  "cat": "FFmpeg & NLE tooling (Resolve, FCP XML)",
-  "path": "skills/harveyzhang-jianying-editor/jianying-editor",
-  "tier": "unrated"
- },
- {
-  "name": "motion-design",
-  "source": "howseen-motion-design",
-  "repo": "howseen-ai/claude-motion-design",
-  "url": "https://github.com/howseen-ai/claude-motion-design",
-  "license": "MIT",
-  "desc": "Code-only motion design pipeline (no After Effects) for Raphaël / Howseen: launch films, showreels, product promos, LinkedIn/X videos, meme clips. Use when asked to make a motion design video, a promo/launch film, a showreel, \"remake this video\", a video from a prompt (e.g. \"make a 15s motion graphics video…\"), to change a video",
-  "cat": "Motion graphics & programmatic video",
-  "path": "skills/howseen-motion-design/motion-design",
-  "tier": "unrated"
+  "tier": "useful"
  },
  {
   "name": "edit",
@@ -5328,6 +5251,6 @@
   "desc": "Edit talking-head and short-form video end to end: cut dead space, ums and retakes, add word-timed captions, dynamic visuals and stop motion, then finish the audio at -14 LUFS and export for Reels, TikTok and Shorts. Combines the HyperFrames, Remotion and video-use editing skills with local ffmpeg tools. Use whenever someone wan",
   "cat": "Orchestrators & pipelines",
   "path": "skills/jakeschincariol-master-skills/edit",
-  "tier": "unrated"
+  "tier": "core"
  }
 ]
