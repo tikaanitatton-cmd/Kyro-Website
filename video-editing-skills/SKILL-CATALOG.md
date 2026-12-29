@@ -911,9 +911,9 @@ Also added as a slash command (not a skill): `commands/external/aroll-davinci.md
 
 ## Added in round 3 (16 skills, 7 repositories, all MIT)
 
-Descriptions only, not reviewed or run (tier `unrated`). Reviewing `color-grading` (fills the thin colour category), `clipper` and the Liamrjohnston `cut` skill first is suggested. The WoopSocial posting files were removed. yt-dlp appears in several skills: use it only on your own or licensed videos. `color-grading` mentions `rm -rf /` only as a blocked command in its safety tests.
+Mostly unreviewed (tier `unrated`). Reviewed by reading: `cut` promoted to core (rigorous local take-picking, dropout repair, join checks); `clipper` and `color-grading` rated useful (clipper: its Drive/Google Doc upload scripts were removed; color-grading: a strict typed-JSON executor that needs the ffmpeg-skill engine in this pack). The WoopSocial posting files were removed. yt-dlp appears in several skills: use it only on your own or licensed videos. `color-grading` mentions `rm -rf /` only as a blocked command in its safety tests.
 
-- **cut** [unrated] (Liamrjohnston/ai-video-editor, MIT): Cut raw talking-head footage into a tight spoken edit. Finds the best complete take of every line, removes every bit of dead air down to the frame, never clips the end of a word or chops a breath in half, and checks every join for
+- **cut** [core] (Liamrjohnston/ai-video-editor, MIT): Cut raw talking-head footage into a tight spoken edit. Finds the best complete take of every line, removes every bit of dead air down to the frame, never clips the end of a word or chops a breath in half, and checks every join for
   Path: `skills/liamrjohnston-ai-video-editor/cut`
 - **captions** [unrated] (Liamrjohnston/ai-video-editor, MIT): Make the captions for a talking-head Reel: two or three words a screen and never more than three visible, built from the cut's word timings, placed where they read best in each layout (just above the head, in the split-screen seam
   Path: `skills/liamrjohnston-ai-video-editor/captions`
@@ -927,7 +927,7 @@ Descriptions only, not reviewed or run (tier `unrated`). Reviewing `color-gradin
   Path: `skills/liamrjohnston-ai-video-editor/cover`
 - **style** [unrated] (Liamrjohnston/ai-video-editor, MIT): Keep a talking-head Reel's layout the same every time, in the style the user picked (Clean and simple, Split screen, or Full cinematic with motion graphics). Codes every line into layout modes (IN BIG, IN SMALL, OUT, FULL), places
   Path: `skills/liamrjohnston-ai-video-editor/style`
-- **clipper** [unrated] (RealAdii/clipper-skill, MIT): Turn a long podcast, interview, panel, livestream or X broadcast into a pack of topical, post-ready short clips, like an AI clipping SaaS but running on your own machine (macOS, Windows or Linux) with no per-minute fees. Downloads
+- **clipper** [useful] (RealAdii/clipper-skill, MIT): Turn a long podcast, interview, panel, livestream or X broadcast into a pack of topical, post-ready short clips, like an AI clipping SaaS but running on your own machine (macOS, Windows or Linux) with no per-minute fees. Downloads
   Path: `skills/realadii-clipper/clipper`
 - **edit-footage** [unrated] (TheNoumanDev/zero-dollar-studio, MIT): Turn your own raw talking-head recording (phone or webcam, several takes, flubs, "um"s and pauses) into a finished vertical reel for $0, locally. Local tools transcribe it word by word, keep the best take of every line, cut false 
   Path: `skills/zero-dollar-studio/edit-footage`
@@ -937,7 +937,7 @@ Descriptions only, not reviewed or run (tier `unrated`). Reviewing `color-gradin
   Path: `skills/zero-dollar-studio/make-video`
 - **podcast-summary** [unrated] (TheNoumanDev/zero-dollar-studio, MIT): Turn a podcast or interview link into an animated summary video for $0, locally. Whole-sentence clips of the speakers' real voices are cut from the episode (word-snapped, silence-walked, Whisper-checked), and on screen each speake
   Path: `skills/zero-dollar-studio/podcast-summary`
-- **color-grading** [unrated] (kajisho5/color-grading-skill, MIT): Deterministic colour grading / colour correction execution Skill for the AI Video Production Ecosystem. Use it when a caller (normally video-production-agent) has already decided which colour treatment to apply to a video and need
+- **color-grading** [useful] (kajisho5/color-grading-skill, MIT): Deterministic colour grading / colour correction execution Skill for the AI Video Production Ecosystem. Use it when a caller (normally video-production-agent) has already decided which colour treatment to apply to a video and need
   Path: `skills/kajisho5-color-grading/color-grading`
 - **auto-captions-skill** [unrated] (social-media-skills/auto-captions-skill, MIT): Auto captions for videos, made on the user's own computer by their AI agent: transcribes speech with a time for every word (free local Whisper by default, or the user's own Groq or Deepgram key, or existing subtitles), proofreads 
   Path: `skills/socialmediaskills-auto-captions/auto-captions-skill`

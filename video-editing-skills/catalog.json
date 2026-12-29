@@ -5262,7 +5262,7 @@
   "desc": "Cut raw talking-head footage into a tight spoken edit. Finds the best complete take of every line, removes every bit of dead air down to the frame, never clips the end of a word or chops a breath in half, and checks every join for picture jumps, mic dropouts and voice level. Use first, on the raw recording.",
   "cat": "Cut craft, pacing & B-roll",
   "path": "skills/liamrjohnston-ai-video-editor/cut",
-  "tier": "unrated"
+  "tier": "core"
  },
  {
   "name": "captions",
@@ -5339,7 +5339,7 @@
   "desc": "Turn a long podcast, interview, panel, livestream or X broadcast into a pack of topical, post-ready short clips, like an AI clipping SaaS but running on your own machine (macOS, Windows or Linux) with no per-minute fees. Downloads the source (X, YouTube, any yt-dlp link, or a local file), transcribes it on-device with Whisper (M",
   "cat": "Short-form, clips & ads",
   "path": "skills/realadii-clipper/clipper",
-  "tier": "unrated"
+  "tier": "useful"
  },
  {
   "name": "edit-footage",
@@ -5394,7 +5394,7 @@
   "desc": "Deterministic colour grading / colour correction execution Skill for the AI Video Production Ecosystem. Use it when a caller (normally video-production-agent) has already decided which colour treatment to apply to a video and needs it executed safely - HDR (PQ/HLG, BT.2020) to SDR BT.709 tone mapping with an explicit curve, appl",
   "cat": "Color & finishing",
   "path": "skills/kajisho5-color-grading/color-grading",
-  "tier": "unrated"
+  "tier": "useful"
  },
  {
   "name": "auto-captions-skill",

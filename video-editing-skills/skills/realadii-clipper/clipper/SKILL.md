@@ -5,6 +5,8 @@ description: Turn a long podcast, interview, panel, livestream or X broadcast in
 
 # clipper
 
+> Pack note: steps 7 (Drive upload, public links) and 8 (Google Doc) were removed with their scripts. Stop after step 6 (package) and hand the folder to the user. Never upload or share publicly without approval.
+
 Long video in, post-ready clip pack out. Built for the Eli Ben-Sasson clip packs (The Block, Oct 2026, and "What If Bitcoin Can't Survive Quantum?", Nov 2026) and works on any long-form talk: video podcasts, interviews, panels and X broadcasts.
 
 ```

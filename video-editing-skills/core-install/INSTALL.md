@@ -82,3 +82,5 @@
 ## Round 2 core additions (reviewed, not run)
 
 `editor` (MakeMyClip, local ffmpeg+whisper.cpp), `recut`, `video-edit`, `video-editing-skill`, `edit-dead-space`. Hosted-service parts were removed. Test each on a sample clip before client work; several run npx/pip installs, so approve those one by one.
+
+Also added: `cut-tight-spoken` (the Liamrjohnston `cut` skill): local take picking, mic-dropout repair, join-jump checks. Its SKILL.md paths assume `.claude/skills/cut/scripts/`; if you rename the folder, adjust them.
