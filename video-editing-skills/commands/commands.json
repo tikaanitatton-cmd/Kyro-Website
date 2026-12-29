@@ -1,0 +1,466 @@
+[
+ {
+  "group": "1. Plan and intake",
+  "name": "edit-brief",
+  "desc": "Ask the intake questions and write a one-page edit brief",
+  "hint": "[footage folder or project name]",
+  "skills": "video-editing-playbook",
+  "body": "Ask (all at once, short): goal, platform(s), target length, audience, the title/thumbnail promise, anything private or legally sensitive, spellings of names/brands, deadline, who approves.\nThen write edit-out/brief.md: goal, platform and specs, length, audience, promise in one sentence, must-keep moments, must-avoid, spellings, delivery list. Flag missing answers instead of guessing. Do not start editing until the brief is confirmed."
+ },
+ {
+  "group": "1. Plan and intake",
+  "name": "edit-plan",
+  "desc": "Turn a brief plus transcript into a story outline and edit plan",
+  "hint": "[brief.md and transcript path]",
+  "skills": "video-editing-playbook, doc-storyteller, storytelling-hooks",
+  "body": "Read the brief and transcript. Produce edit-out/plan.md: (1) hook candidate and where it comes from, (2) section map with timecodes and one-line purpose each, (3) payoff, (4) what gets cut and why, (5) B-roll/graphics needs, (6) risks. Story first; rough cut comes after approval. Long-form: promise by 0:20-0:30, a new beat by ~3:00 and ~6:00. Short-form: hook by 1-3 s, one idea, end on payoff."
+ },
+ {
+  "group": "1. Plan and intake",
+  "name": "edit-checklist",
+  "desc": "Run the universal pre-export checklist on a draft",
+  "hint": "[draft video]",
+  "skills": "editing-coach",
+  "body": "Check the draft against: hook lands in time; pacing varies (no uniform rhythm); every cut hides or has a reason; audio loudness and no clicks at joins; captions accurate (names, numbers); text inside safe zones; B-roll matches the words; colour consistent; ending lands within seconds of the payoff; no private data on screen; music/footage rights known. Report pass/fail per item with timecodes for each fail and the smallest fix."
+ },
+ {
+  "group": "2. Ingest and analysis",
+  "name": "probe",
+  "desc": "Probe media files and flag problems (VFR, rotation, odd codecs)",
+  "hint": "[file or folder]",
+  "skills": "ffmpeg-editing",
+  "body": "For each file run: ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,avg_frame_rate,pix_fmt,sample_rate,channels:stream_tags=rotate:format=duration,bit_rate -of json FILE\nReport a table. Flag: variable frame rate (r_frame_rate != avg_frame_rate), rotation tags, mixed fps/resolution/sample rates, 10-bit or HDR, missing audio, very high bitrate. Recommend fixes (e.g. ffmpeg -i in -vsync cfr -r 30 out.mp4) but do not apply them without asking."
+ },
+ {
+  "group": "2. Ingest and analysis",
+  "name": "contact-sheet",
+  "desc": "Make contact sheets so you can see the footage",
+  "hint": "[file] [seconds per tile, default 5]",
+  "skills": "ffmpeg-editing",
+  "body": "ffmpeg -i FILE -vf \"fps=1/N,scale=320:-1,tile=6x6:padding=4\" -frames:v 1 edit-out/contact_01.png (split into several sheets for long files). View them and describe: usable sections, retakes, bad focus/exposure, B-roll candidates, places with on-screen private data. Output a short log keyed by timecode."
+ },
+ {
+  "group": "2. Ingest and analysis",
+  "name": "transcribe",
+  "desc": "Word-level local transcript (JSON + SRT), reused by every later step",
+  "hint": "[file] [language]",
+  "skills": "ffmpeg-editing, caption-styling",
+  "body": "Transcribe locally with faster-whisper (word_timestamps=True, vad_filter=True). Extract audio first: ffmpeg -i FILE -vn -ac 1 -ar 16000 edit-out/audio.wav. If decoding errors appear, pass the audio as a numpy float32 array instead of a path. Save edit-out/transcript.json (words with start/end/prob), transcript.srt and transcript.txt. Mark words under 0.6 probability and every proper noun for human check. Never send audio to a cloud service without asking."
+ },
+ {
+  "group": "2. Ingest and analysis",
+  "name": "scene-detect",
+  "desc": "List scene changes and silences with timecodes",
+  "hint": "[file]",
+  "skills": "ffmpeg-editing",
+  "body": "Scenes: ffmpeg -i FILE -vf \"select='gt(scene,0.3)',showinfo\" -f null - 2>&1 | grep pts_time\nSilences: ffmpeg -i FILE -af silencedetect=noise=-35dB:d=0.4 -f null - 2>&1 | grep silence_\nMerge into edit-out/map.md: one timeline with scene starts and silence spans. Use real silence from the waveform, not Whisper word end-times, when choosing cut points."
+ },
+ {
+  "group": "2. Ingest and analysis",
+  "name": "find-retakes",
+  "desc": "Group retakes and propose the best take of each line",
+  "hint": "[transcript path]",
+  "skills": "cut-mistakes, ghost-editor",
+  "body": "Group near-duplicate sentences in the transcript into retake clusters. Default pick is the last fluent take. List each cluster with timecodes, what differs (stumble, energy, background noise), and your pick. This step is review-gated: emphatic repetition looks like a stutter, so never auto-delete; present the list and wait for approval."
+ },
+ {
+  "group": "2. Ingest and analysis",
+  "name": "proxy",
+  "desc": "Make half-size proxies and a draft render for fast review",
+  "hint": "[file] [fps]",
+  "skills": "ffmpeg-editing",
+  "body": "ffmpeg -i FILE -vf scale=-2:540 -c:v libx264 -preset veryfast -crf 24 -c:a aac -b:a 128k edit-out/proxy_FILE.mp4\nEdit against proxies, keep a mapping to the originals, and only render full resolution at the end. Always review a half-size draft before the final render."
+ },
+ {
+  "group": "3. Rough cut and pacing",
+  "name": "rough-cut",
+  "desc": "Transcript-driven rough cut as an edit decision list",
+  "hint": "[transcript path] [plan.md]",
+  "skills": "aroll-draft, editor-handoff",
+  "body": "From the transcript and plan, build edit-out/edl.json: ordered clips with source file, in, out, reason. Snap every cut to silence (pad 150-300 ms around speech). Keep the last fluent take. Render a half-size draft by concatenating with 10-30 ms audio fades at each cut. Report total length vs target and the five biggest cuts so the human can veto them."
+ },
+ {
+  "group": "3. Rough cut and pacing",
+  "name": "cut-silence",
+  "desc": "Remove dead air with safe thresholds",
+  "hint": "[file] [aggressiveness: light|normal|tight]",
+  "skills": "cut-silences, dead-air-cleanup",
+  "body": "Detect silence (silencedetect noise -35 dB). Collapse pauses over ~0.5 s to ~0.25 s; keep 150-300 ms room around speech; keep deliberate pauses before punchlines (600-900 ms); podcasts and interviews tolerate up to ~0.9 s. Apply 10-30 ms equal-power fades at every join. Output a cut list and a draft so the human can hear it before committing."
+ },
+ {
+  "group": "3. Rough cut and pacing",
+  "name": "remove-fillers",
+  "desc": "Find filler words and false starts (review-gated)",
+  "hint": "[transcript path]",
+  "skills": "cut-mistakes",
+  "body": "List um/uh/er/you know/like and false starts with timecodes and surrounding words. Mark which are safe to cut (isolated fillers) and which change meaning. Present the list; cut only what the human approves. Never splice words into a statement the speaker did not make."
+ },
+ {
+  "group": "3. Rough cut and pacing",
+  "name": "tighten",
+  "desc": "Pacing pass against shot-length targets",
+  "hint": "[draft video] [long|short]",
+  "skills": "pacing, retention-editor",
+  "body": "Measure shot lengths. Long-form talking head + B-roll: average 3-6 s, a visual change at least every 5-20 s. Short-form: a change every ~1.5-4 s, average 1.5-3 s. Flag stretches that are uniform, static, or over target, and propose specific changes (cut, punch-in, B-roll, caption pop). Vary rhythm: uniform pacing is the failure mode. Apply nothing until approved."
+ },
+ {
+  "group": "3. Rough cut and pacing",
+  "name": "hide-jump-cuts",
+  "desc": "Rotate punch-ins, cutaways and dissolves to hide jump cuts",
+  "hint": "[draft video]",
+  "skills": "talking-head-b-roll, editing-coach",
+  "body": "For each jump cut choose a different cover: punch-in 1.10-1.20x (short-form 1.07-1.12x, not closer than ~2.4 s apart), cutaway to B-roll, other angle, or a very short dissolve. Never the same punch-in twenty times. Output a per-cut table (timecode, cover, scale). Keep face-only shots a minority in short-form."
+ },
+ {
+  "group": "3. Rough cut and pacing",
+  "name": "jl-cuts",
+  "desc": "Add J and L cuts so dialogue flows across shots",
+  "hint": "[draft video]",
+  "skills": "j-l-cuts",
+  "body": "For each dialogue cut, lead the next line's audio under the previous shot (J) or let the previous audio run over the next picture (L) by 0.3-1 s. Never leave digital silence at a join: lay room tone. Check the result by listening to every join at half speed."
+ },
+ {
+  "group": "3. Rough cut and pacing",
+  "name": "broll-plan",
+  "desc": "Plan B-roll against the words it illustrates",
+  "hint": "[transcript path] [available footage folder]",
+  "skills": "talking-head-b-roll, aroll-draft",
+  "body": "For each B-roll slot give: timecode, the exact words it covers, the clip (or a shot description if none exists), duration, entry point. B-roll starts on or just before the word it illustrates and must show exactly what is said. If nothing fits, leave it out. Any stretch over ~15 s with none needs a reason. Flag what must be filmed or sourced."
+ },
+ {
+  "group": "3. Rough cut and pacing",
+  "name": "multicam",
+  "desc": "Plan and cut multicam by speaker change",
+  "hint": "[camera files] [sync method]",
+  "skills": "interview-editor, podcast-editor",
+  "body": "Sync angles (audio waveform or clap). Match camera colour first. Switch only on a real speaker change and hold at least 2 s (default ~4 s). Use the wide shot for crosstalk and laughter. Output an angle-switch list and a half-size draft."
+ },
+ {
+  "group": "3. Rough cut and pacing",
+  "name": "chapters",
+  "desc": "YouTube chapters from a transcript",
+  "hint": "[transcript path]",
+  "skills": "youtube-editor, longform-retention",
+  "body": "Make chapters: first at 00:00, at least 3, each at least 10 s, short specific titles that promise something. Output the pasteable list (MM:SS Title) and note the retention role of each (hook, re-hook, payoff). End within seconds of the payoff; no long outro."
+ },
+ {
+  "group": "4. Audio",
+  "name": "audio-diagnose",
+  "desc": "Measure loudness, noise floor, clipping and problems",
+  "hint": "[file]",
+  "skills": "audio-cleanup",
+  "body": "Run: ffmpeg -i FILE -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - and astats for peak/noise floor. Report integrated LUFS, true peak, LRA, noise floor, clipping, hum, reverb, sibilance and sudden level jumps. Recommend the order: clean, level, EQ and compress, music, SFX, master."
+ },
+ {
+  "group": "4. Audio",
+  "name": "audio-clean",
+  "desc": "Voice clean-up chain (high-pass, denoise, dereverb)",
+  "hint": "[file] [strength: light|normal]",
+  "skills": "audio-cleanup",
+  "body": "Start gentle: highpass=f=80, afftdn=nf=-25 (light denoise), optional deesser and dereverb. Render a before/after 20 s sample first and compare; stop when artefacts appear (watery or robotic voice). Never over-clean. Keep the original."
+ },
+ {
+  "group": "4. Audio",
+  "name": "loudnorm",
+  "desc": "Two-pass loudness normalisation to a platform target",
+  "hint": "[file] [youtube|social|podcast]",
+  "skills": "audio-cleanup",
+  "body": "Targets: YouTube/social -14 LUFS, true peak -1 to -1.5 dBTP; podcast audio and courses -16 LUFS. Pass 1 measure, pass 2 apply with measured_* values and linear=true. Normalise by loudness, never by peak, and measure the exact file you will upload. Report before/after."
+ },
+ {
+  "group": "4. Audio",
+  "name": "duck-music",
+  "desc": "Duck music under speech",
+  "hint": "[video] [music file]",
+  "skills": "audio-ducking",
+  "body": "Mix music roughly 15-25 dB under the voice and sidechain-duck it under every spoken line: sidechaincompress=threshold=0.03:ratio=8:attack=20:release=400. Change music at section boundaries, not mid-sentence. Fade the music tail 1-2 s at the end. Check on phone speakers and headphones."
+ },
+ {
+  "group": "4. Audio",
+  "name": "sfx-pass",
+  "desc": "Place sound effects only where they help",
+  "hint": "[video] [style: light|punchy]",
+  "skills": "sound-designer",
+  "body": "Add sparse SFX aligned to the visual hit (within ~2 frames): whooshes on moves, hits on text pops, risers into drops. None in conversations, talks or documentaries. Keep SFX below the voice. List every SFX with timecode and file so it can be reviewed."
+ },
+ {
+  "group": "4. Audio",
+  "name": "room-tone",
+  "desc": "Fill gaps and joins with room tone",
+  "hint": "[file]",
+  "skills": "audio-cleanup",
+  "body": "Find 2-5 s of clean room noise in the recording, loop it with a crossfade, and lay it under every silent gap and edit join so there is never digital silence. Match its level to the original noise floor."
+ },
+ {
+  "group": "5. Captions and accessibility",
+  "name": "captions",
+  "desc": "Burn in animated word-level captions",
+  "hint": "[video] [transcript.json] [style]",
+  "skills": "caption-styling, caption-animation, subtle",
+  "body": "From the word-level transcript: 1-4 words per caption, one accent colour on the active word, never over the face, inside the safe zone. Verify every name and number by hand before rendering. Render a 10 s test, check it, then render the full video. Also export an SRT sidecar. If there is no transcript, there are no captions: never invent text."
+ },
+ {
+  "group": "5. Captions and accessibility",
+  "name": "srt",
+  "desc": "Export clean SRT/VTT sidecars and check the limits",
+  "hint": "[transcript path] [vertical|landscape]",
+  "skills": "accessibility-pack",
+  "body": "Rules: max 2 lines per cue, ~32 characters per line vertical (42 landscape), reading speed up to ~17-20 characters/s, cue length 1-6 s, break at clause boundaries. Report any cue that breaks a limit and fix it. Long-form YouTube normally uses a sidecar, not burned-in captions."
+ },
+ {
+  "group": "5. Captions and accessibility",
+  "name": "caption-check",
+  "desc": "Proofread captions against the audio",
+  "hint": "[srt or transcript]",
+  "skills": "accessibility-lead",
+  "body": "Check names, brands, numbers, prices, places and technical terms against the brief's spellings. List uncertain words with timecodes for a human to confirm. Fix punctuation and line breaks. Never change meaning."
+ },
+ {
+  "group": "5. Captions and accessibility",
+  "name": "safe-zone",
+  "desc": "Check text and faces against vertical safe zones",
+  "hint": "[1080x1920 video]",
+  "skills": "short-form-edit",
+  "body": "Keep text and faces roughly between 13% and 75% of the height and out of the right 13-14% (button column). Design to the stricter union of TikTok, Reels and Shorts. Overlay a guide on a few frames, list anything outside it with timecodes, and propose the move."
+ },
+ {
+  "group": "6. Short-form (Reels, TikTok, Shorts, ads)",
+  "name": "hook-lab",
+  "desc": "Write and rank hooks for a short",
+  "hint": "[topic or footage] [number of variants, default 5]",
+  "skills": "viral-hooks, storytelling-hooks",
+  "body": "Give N hooks, each as: on-screen text (frame one), spoken line, first visual, why it stops the scroll. Be specific to the footage: no greetings, no logo intro, no fade from black. Rank them and recommend two to test. Use only facts the client supplied."
+ },
+ {
+  "group": "6. Short-form (Reels, TikTok, Shorts, ads)",
+  "name": "shorts-from-long",
+  "desc": "Mine short clips from a long video",
+  "hint": "[long video] [transcript path] [count]",
+  "skills": "clip-miner-pro, clip-forge, agricidaniel-shorts",
+  "body": "Score candidate clips on hook, retention, value, shareability and standalone sense. Snap boundaries to silence, pad ~0.15-0.3 s, never start on a sentence beginning \"so/and/for example\". Length sweet spot 20-40 s. Present the top N with timecodes and reasons; render only the approved ones, each reframed to 9:16 with captions."
+ },
+ {
+  "group": "6. Short-form (Reels, TikTok, Shorts, ads)",
+  "name": "reel-edit",
+  "desc": "Full short-form edit from raw footage",
+  "hint": "[footage folder] [idea]",
+  "skills": "short-form-edit, retention-reel, shortform-strategist",
+  "body": "Structure by length: hook 0-6%, setup to ~18%, body one idea per 3-6 s beat, payoff to ~92%, last 2 s one CTA or loop back. Change something every ~1.5-4 s. Sound-off first: burned captions and the hook in text by frame one. Draft at half size, review, then render. One idea per short."
+ },
+ {
+  "group": "6. Short-form (Reels, TikTok, Shorts, ads)",
+  "name": "loop-ending",
+  "desc": "Make a seamless loop or a strong last two seconds",
+  "hint": "[draft video]",
+  "skills": "retention-reel",
+  "body": "Either end on the payoff and cut immediately, or design the last frame/sound to match the first so it loops. Remove outros and long CTAs: one action only. Check the audio loop point for clicks."
+ },
+ {
+  "group": "6. Short-form (Reels, TikTok, Shorts, ads)",
+  "name": "ugc-ads",
+  "desc": "Build an ad test matrix (hooks x bodies x CTAs)",
+  "hint": "[product/service] [facts supplied by client]",
+  "skills": "ugc-ad-matrix, ugc-creator",
+  "body": "Make 3-5 hooks x a few bodies/CTAs. Product in use within ~2 s, one next action, only facts the client supplied (no invented prices, claims or results). Name every variant (H1-B2-C1) and list it in a table so results can be compared."
+ },
+ {
+  "group": "6. Short-form (Reels, TikTok, Shorts, ads)",
+  "name": "reframe-vertical",
+  "desc": "Reframe landscape footage to 9:16",
+  "hint": "[video] [subject to follow]",
+  "skills": "reframing",
+  "body": "Crop 16:9 to 9:16 around the subject: scale to full height and pan the crop window smoothly to follow the face or product (no sudden jumps). Check that nothing important is cut off and that text stays in safe zones. For wide shots consider a blurred-background fit instead of a hard crop."
+ },
+ {
+  "group": "6. Short-form (Reels, TikTok, Shorts, ads)",
+  "name": "beat-sync",
+  "desc": "Cut on the beat of a track",
+  "hint": "[audio track] [footage folder]",
+  "skills": "beat-sync-editing",
+  "body": "Analyse the track (tempo, beat times, drop). Put cuts on beats or half-beats, big changes on the drop, hold shots 1-4 beats. Output a beat grid and a cut list; render a draft and check the sync by eye frame by frame around the drop. Music rights: warn that commercial tracks may be muted on platforms."
+ },
+ {
+  "group": "7. Long-form (YouTube, podcast, tutorial)",
+  "name": "yt-package",
+  "desc": "Title, thumbnail promise, description and chapters",
+  "hint": "[topic] [transcript path]",
+  "skills": "youtube-editor, youtube-thumbnails",
+  "body": "Give 5 title options, the thumbnail promise (one idea, readable on mobile), a description (first two lines carry the value), chapters, and tags. The first frame of the video must confirm the thumbnail promise. Never promise what the video does not deliver."
+ },
+ {
+  "group": "7. Long-form (YouTube, podcast, tutorial)",
+  "name": "rehook",
+  "desc": "Find and write retention re-hooks",
+  "hint": "[draft video] [analytics if any]",
+  "skills": "longform-retention",
+  "body": "Plan a new beat by ~3:00 and ~6:00, then every 1-3 minutes, and a re-hook around 40-60% of runtime. Mark dips from analytics if available. For each: timecode, device (open loop, reveal, change of scene, question), the line or visual. Check against the creator's own retention data."
+ },
+ {
+  "group": "7. Long-form (YouTube, podcast, tutorial)",
+  "name": "podcast-edit",
+  "desc": "Podcast or interview edit workflow",
+  "hint": "[raw recording(s)]",
+  "skills": "podcast-editor, podcast-episode, interview-editor",
+  "body": "Sync tracks, clean each voice, level, cut dead air gently (pauses up to ~0.9 s are fine), remove obvious mistakes review-gated, add intro/outro, master to -16 LUFS, export audio plus chapters and a transcript. Keep natural rhythm; do not over-tighten."
+ },
+ {
+  "group": "7. Long-form (YouTube, podcast, tutorial)",
+  "name": "tutorial-edit",
+  "desc": "Screen-recording tutorial edit",
+  "hint": "[screen recording] [voiceover]",
+  "skills": "tutorial-screen",
+  "body": "Cut dead time, speed up waiting, add zooms to the active area, cursor emphasis and step callouts, keep UI text readable, blur private data on screen. Chapter every step. Keep zoom moves smooth and not constant."
+ },
+ {
+  "group": "7. Long-form (YouTube, podcast, tutorial)",
+  "name": "video-essay",
+  "desc": "Structure and edit a video essay or documentary",
+  "hint": "[script or transcript]",
+  "skills": "video-essay, video-essayist, doc-storyteller",
+  "body": "Outline: thesis, chapters, evidence per chapter, re-hooks, payoff. Plan visuals for every claim, credit borrowed clips, disclose sponsorship or free product. Draft first with placeholders, then replace with finals."
+ },
+ {
+  "group": "8. Colour and finishing",
+  "name": "color-match",
+  "desc": "Match shots and cameras, then add one restrained look",
+  "hint": "[footage]",
+  "skills": "colour-grade, colourist, finishing-pro",
+  "body": "Correct exposure and white balance first, match shots and cameras, then apply one restrained look. Skin tones first. Accurate colour for UI and product. Do not crush blacks or clip highlights. Compare shots side by side on a split-screen before finalising."
+ },
+ {
+  "group": "8. Colour and finishing",
+  "name": "stabilize",
+  "desc": "Stabilise shaky clips within a crop budget",
+  "hint": "[clip] [max crop %]",
+  "skills": "stabilize-clips",
+  "body": "Two-pass vidstab: vidstabdetect then vidstabtransform with a small smoothing value; keep the crop under ~5-8%. Warn when the result looks floaty or warps. Do not stabilise footage that is meant to feel handheld."
+ },
+ {
+  "group": "8. Colour and finishing",
+  "name": "speed-ramp",
+  "desc": "Speed ramps and slow motion",
+  "hint": "[clip] [moments]",
+  "skills": "motion-graphics",
+  "body": "Use setpts for speed changes and minterpolate only when the source fps allows; ramp smoothly in and out around the moment. Slow motion needs 60 fps source or it will stutter. Keep audio pitch sensible (atempo) or mute with music."
+ },
+ {
+  "group": "8. Colour and finishing",
+  "name": "finish-pass",
+  "desc": "Final polish pass before export",
+  "hint": "[draft video]",
+  "skills": "finishing-pro",
+  "body": "Check ending timing, first frame, last frame, black frames, logo/lower-third safe areas, audio fades, subtle film grain or sharpening only if needed, consistent loudness. List what you changed."
+ },
+ {
+  "group": "9. Motion graphics and video from scratch",
+  "name": "lower-third",
+  "desc": "Animated name/title lower third",
+  "hint": "[name] [title] [brand colours]",
+  "skills": "motion-graphics, hyperframes",
+  "body": "Build with the HTML video engine (video-from-scratch-skills/html-video-engine). Slide in on 0.4 s ease-out, hold, slide out. Stay inside safe areas, readable at phone size. Render with a transparent background (render.js --seq with an overlay page) and composite."
+ },
+ {
+  "group": "9. Motion graphics and video from scratch",
+  "name": "title-card",
+  "desc": "Title or end card with a single call to action",
+  "hint": "[text] [brand]",
+  "skills": "motion-graphics, motion-and-kinetic-type",
+  "body": "One idea, big type, one action. Do not invent contact details; use placeholders and list them for the client to supply. Keep the last frame fully covered (no flash overlapping the card)."
+ },
+ {
+  "group": "9. Motion graphics and video from scratch",
+  "name": "html-video",
+  "desc": "Build a deterministic HTML/JS video scene and render it",
+  "hint": "[idea] [duration] [format]",
+  "skills": "video-from-scratch, html-video-engine",
+  "body": "Use video-from-scratch-skills/html-video-engine: a page exposing window.__seek(t), __ready and __duration. Render: node html-video-engine/scripts/render.js scene.html out.mp4 --fps 30. For three.js pages serve the folder over http and render in parallel chunks (--from/--to). Review stills before the full render."
+ },
+ {
+  "group": "9. Motion graphics and video from scratch",
+  "name": "3d-ad",
+  "desc": "Build or render a 3D product/car ad",
+  "hint": "[subject] [soundtrack]",
+  "skills": "webgl-3d-showroom, soundtrack-first-edit",
+  "body": "Web preview: video-from-scratch-skills/example/car-3d (three.js). Photoreal: the Blender (Cycles) version in example/car-3d/blender (see its README). Build around the soundtrack: cuts on beats, the paint/product change on the drop, type behind the subject. Be honest about model quality and licences."
+ },
+ {
+  "group": "9. Motion graphics and video from scratch",
+  "name": "soundtrack-first",
+  "desc": "Build the whole video around a soundtrack",
+  "hint": "[audio file]",
+  "skills": "soundtrack-first-edit, audio-sfx-music-mix",
+  "body": "Analyse the track (BPM, beats, drop), choose the 15-20 s window, set cut times on beats, plan SFX (riser, hits, whooshes), then design visuals to the grid. Warn that commercial music may be muted by platforms. Never commit the audio file to git; deliver the MP4 only."
+ },
+ {
+  "group": "9. Motion graphics and video from scratch",
+  "name": "photo-to-video",
+  "desc": "Turn still photos into a video with real motion",
+  "hint": "[photos folder] [length]",
+  "skills": "photo-to-video",
+  "body": "Add purposeful camera moves (push-in, parallax, slow pan), cut on beats if there is music, keep a consistent grade, caption the key line. Do not use fake stock to imply real work: only use photos the client supplied or licensed."
+ },
+ {
+  "group": "10. Delivery and QA",
+  "name": "export",
+  "desc": "Export with the right preset for a platform",
+  "hint": "[video] [youtube|reels|tiktok|shorts|web]",
+  "skills": "ffmpeg-editing",
+  "body": "Defaults: H.264 high profile, yuv420p, 30 fps (or source), -crf 16-20, AAC 192-256 kbps 48 kHz, -movflags +faststart, BT.709 tags. Vertical 1080x1920 for Reels/TikTok/Shorts; 1920x1080 or higher for YouTube. Loudness -14 LUFS. Check platform file-size and length caps live; they change. Report the exact command used."
+ },
+ {
+  "group": "10. Delivery and QA",
+  "name": "qa",
+  "desc": "Automated QA: black frames, freezes, loudness, specs",
+  "hint": "[video]",
+  "skills": "video-qa",
+  "body": "Run video-from-scratch-skills/video-qa/scripts/qa.sh VIDEO qa/ and read its report: black frames, frozen frames, loudness and peak, resolution/fps/duration, audio/video length mismatch. Then look at a contact sheet. State clearly what was checked (stills and levels) and what was not (real playback)."
+ },
+ {
+  "group": "10. Delivery and QA",
+  "name": "compress",
+  "desc": "Shrink a file to a size cap without wrecking it",
+  "hint": "[video] [max MB]",
+  "skills": "ffmpeg-editing",
+  "body": "Compute the target bitrate from duration and the cap (reserve audio), two-pass x264, keep resolution unless needed. Verify the output size and check a contact sheet for blocking in dark areas."
+ },
+ {
+  "group": "10. Delivery and QA",
+  "name": "versions",
+  "desc": "Version outputs and write a changelog",
+  "hint": "[project folder]",
+  "skills": "editor-handoff",
+  "body": "Name outputs project_v1, v2... Keep a CHANGES.md: what changed, why, who asked. Keep the EDL and project files next to each version so any version can be rebuilt."
+ },
+ {
+  "group": "10. Delivery and QA",
+  "name": "thumbnail",
+  "desc": "Pick the thumbnail frame and write the brief",
+  "hint": "[video] [promise]",
+  "skills": "youtube-thumbnails",
+  "body": "Pull candidate frames (sharp, expressive, one focal point), propose text of 1-4 words, readable at small size. The thumbnail must match what the video delivers. List 3 options with reasons."
+ },
+ {
+  "group": "10. Delivery and QA",
+  "name": "publish-checklist",
+  "desc": "Pre-publish checklist (never publish without approval)",
+  "hint": "[video]",
+  "skills": "editing-coach",
+  "body": "Title, description, chapters, tags, captions sidecar, thumbnail, end screen, sponsorship/affiliate disclosure, music rights, links working. Present the filled checklist to the human. Do not upload or publish."
+ },
+ {
+  "group": "11. Safety, rights and ethics",
+  "name": "ethics-check",
+  "desc": "Check edits for deception, privacy and disclosure problems",
+  "hint": "[draft video]",
+  "skills": "video-editing-playbook",
+  "body": "Check: no words spliced into statements the person did not make; sponsored or free product disclosed; private data (faces of bystanders, plates, addresses, screens) blurred; borrowed clips credited; before/after claims truthful and the same conditions; no invented testimonials or numbers. List findings with timecodes."
+ },
+ {
+  "group": "11. Safety, rights and ethics",
+  "name": "rights-check",
+  "desc": "Audit music, footage and fonts for licence problems",
+  "hint": "[project folder]",
+  "skills": "video-editing-playbook",
+  "body": "List every music track, clip, font, image and 3D model with source and licence. Flag anything unlicensed, commercial music used in ads (platforms may mute or claim it), CC-BY items missing credits, and real brands/trademarks. Produce a credits block for the description."
+ }
+]
