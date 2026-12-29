@@ -1,6 +1,6 @@
 # Skill catalog
 
-430 skills from 66 repositories, bundled in `skills/<source-folder>/<skill>/SKILL.md`. Tier = core (start here), useful, niche, unrated (not individually reviewed; description only).
+430 skills from 64 repositories, bundled in `skills/<source-folder>/<skill>/SKILL.md`. Tier = core (start here), useful, niche, unrated (not individually reviewed; description only).
 
 
 ## Orchestrators & pipelines (47)
